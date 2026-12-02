@@ -23,7 +23,7 @@ load_env_file()
 from .fixtures import DATA_TOOLS, EVALUATION_CASES, SKILLS, TASKS, TRAINING_TASKS, make_catalog
 from .hydra import HydraClient, HydraError
 from .registry import inspect_tools, seed_catalog, seed_olist_entities
-from .developer_catalog import register_catalog_tools
+from .developer_catalog import register_catalog_tools, replace_catalog_conditional_dependencies
 from .catalog_retrieval import retrieve_catalog_context
 from .router import candidate_skills, classify, execute_fixture, expanded_flat_retrieve, flat_candidates, flat_retrieve, route_graph, route_graph_candidates, tool_json
 from .olist_store import DEFAULT_DB, available as olist_available, dataset_status, list_orders, lookup_order
@@ -106,11 +106,22 @@ class RegisterToolsRequest(BaseModel):
     tools: list[RegisterToolDefinition] = Field(min_length=1, max_length=200)
 
 
+class ConditionalDependencyDefinition(BaseModel):
+    source_tool_id: str = Field(min_length=1, max_length=160)
+    required_tool_id: str = Field(min_length=1, max_length=160)
+    condition: Literal["context7_library_id_missing"]
+
+
+class ConditionalDependenciesRequest(BaseModel):
+    relations: list[ConditionalDependencyDefinition] = Field(default_factory=list, max_length=200)
+
+
 class CatalogRetrievalRequest(BaseModel):
     task: str = Field(min_length=8, max_length=1200)
     max_tools: int = Field(default=8, ge=1, le=50)
     known_tool_ids: list[str] = Field(default_factory=list, max_length=50)
     exclude_tool_ids: list[str] = Field(default_factory=list, max_length=50)
+    strategy: Literal["static", "v2"] = "static"
 
 
 class RunRequest(BaseModel):
@@ -265,6 +276,34 @@ async def register_tools(catalog: str, request: Request, body: RegisterToolsRequ
         raise as_http_error(exc) from exc
 
 
+@app.post("/api/v1/catalogs/{catalog}/conditional-dependencies")
+async def register_conditional_dependencies(catalog: str, request: Request, body: ConditionalDependenciesRequest):
+    """Replace retrieval-time conditional prerequisite rules for a local catalog."""
+    if not _local_catalog_registration_allowed(request):
+        raise HTTPException(status_code=403, detail="Developer catalog writes are disabled; enable trusted loopback development mode.")
+    try:
+        return await replace_catalog_conditional_dependencies(db,catalog,[x.model_dump() for x in body.relations])
+    except ValueError as exc:
+        raise HTTPException(status_code=422,detail=str(exc)) from exc
+    except Exception as exc:
+        raise as_http_error(exc) from exc
+
+
+@app.get("/api/v1/catalogs/{catalog}/relations")
+async def catalog_relations(catalog: str):
+    """Read back catalog dependency metadata for local, offline evaluation."""
+    try:
+        _,hard,_=await db.query("MATCH (a:Tool {catalog:$catalog})-[:DEPENDS_ON]->(b:Tool) "
+            "RETURN a.key AS source,b.key AS target LIMIT 20000",{"catalog":catalog})
+        _,conditional,_=await db.query("MATCH (a:Tool {catalog:$catalog})-[:CONDITIONAL_DEPENDS_ON_CONTEXT7_LIBRARY_ID_MISSING]->(b:Tool) "
+            "RETURN a.key AS source,b.key AS target LIMIT 20000",{"catalog":catalog})
+        return {"catalog":catalog,"dependencies":[[str(a),str(b)] for a,b in hard],
+            "conditional_dependencies":[{"source_tool_id":str(a),"required_tool_id":str(b),
+                "condition":"context7_library_id_missing"} for a,b in conditional]}
+    except Exception as exc:
+        raise as_http_error(exc) from exc
+
+
 @app.post("/api/v1/catalogs/{catalog}/retrieve")
 async def retrieve_developer_catalog(catalog: str, body: CatalogRetrievalRequest):
     """Return bounded graph context for one explicitly selected developer catalog."""
@@ -287,6 +326,11 @@ async def retrieve_developer_catalog(catalog: str, body: CatalogRetrievalRequest
             "MATCH (a:Tool {catalog: $catalog})-[:DEPENDS_ON]->(b:Tool) RETURN a.key AS source,b.key AS target LIMIT 1000",
             {"catalog": catalog})
         dependencies = [(str(source), str(target)) for source, target in edge_rows]
+        conditional_dependencies=[]
+        if body.strategy=="v2":
+            _,conditional_rows,_=await db.query("MATCH (a:Tool {catalog:$catalog})-[:CONDITIONAL_DEPENDS_ON_CONTEXT7_LIBRARY_ID_MISSING]->(b:Tool {catalog:$catalog}) "
+                "RETURN a.key AS source,b.key AS target LIMIT 1000",{"catalog":catalog})
+            conditional_dependencies=[(str(source),str(target),"context7_library_id_missing") for source,target in conditional_rows]
         _, server_rows, _ = await db.query(
             "MATCH (t:Tool {catalog: $catalog})-[:PROVIDED_BY]->(s:MCPServer) RETURN t.key AS tool,s.key AS server LIMIT 200",
             {"catalog": catalog})
@@ -295,6 +339,14 @@ async def retrieve_developer_catalog(catalog: str, body: CatalogRetrievalRequest
             "MATCH (t:Tool {catalog: $catalog})-[:IN_CATALOG]->(c:Catalog) RETURN t.key AS tool,c.key AS catalog LIMIT 200",
             {"catalog": catalog})
         catalog_edges = [(str(tool), str(key)) for tool, key in catalog_edge_rows]
+        if body.strategy == "v2":
+            from .catalog_retrieval_v2 import local_dense_scores, retrieve_catalog_context_v2
+            dense_scores = local_dense_scores(body.task, tools)
+            return retrieve_catalog_context_v2(catalog=catalog, task=body.task, tools=tools,
+                dependencies=dependencies, servers=servers, catalog_edges=catalog_edges,
+                dense_scores=dense_scores, max_tools=body.max_tools,
+                known_tool_ids=body.known_tool_ids, exclude_tool_ids=body.exclude_tool_ids,
+                conditional_dependencies=conditional_dependencies)
         return retrieve_catalog_context(catalog=catalog, task=body.task, tools=tools,
             dependencies=dependencies, servers=servers, catalog_edges=catalog_edges, max_tools=body.max_tools,
             known_tool_ids=body.known_tool_ids, exclude_tool_ids=body.exclude_tool_ids)

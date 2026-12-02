@@ -80,11 +80,12 @@ def _normalize_retrieval(payload: dict[str, Any], task: str, order_id: str | Non
     # the actual graph relationships returned by the backend.
     edge_dependencies: list[ToolDependency] = list(dependencies)
     for edge in edges:
-        if not isinstance(edge, dict) or edge.get("type") != "DEPENDS_ON":
+        if not isinstance(edge, dict) or edge.get("type") not in {"DEPENDS_ON", "CONDITIONAL_DEPENDS_ON"}:
             continue
         source, target = edge.get("from"), edge.get("to")
         if source is not None and target is not None:
-            edge_dependencies.append(ToolDependency(source_tool_id=str(source), required_tool_id=str(target)))
+            edge_dependencies.append(ToolDependency(source_tool_id=str(source), required_tool_id=str(target),
+                relationship=str(edge.get("type"))))
     unique_dependencies = {(dep.source_tool_id, dep.required_tool_id): dep for dep in edge_dependencies}
     dependencies = list(unique_dependencies.values())
 
@@ -176,15 +177,21 @@ class ContextGraph:
 
     def retrieve(self, task: str, *, order_id: str | None = None, catalog: str | None = None,
                  max_tools: int = 8, known_tool_ids: list[str] | None = None,
-                 exclude_tool_ids: list[str] | None = None) -> RetrievalResult:
+                 exclude_tool_ids: list[str] | None = None,
+                 strategy: str = "static") -> RetrievalResult:
         if not 8 <= len(task) <= 1200:
             raise ValueError("task must contain 8–1200 characters")
+        if strategy not in {"static", "v2"}:
+            raise ValueError("strategy must be 'static' or 'v2'")
+        if strategy != "static" and catalog is None:
+            raise ValueError("experimental retrieval strategies require an explicit catalog")
         if catalog is not None:
             if order_id is not None:
                 raise ValueError("order_id is only supported by the Olist demo retrieval path")
             endpoint = f"/api/v1/catalogs/{quote(catalog, safe='')}/retrieve"
             payload = self._transport.post(endpoint, {"task": task, "max_tools": max_tools,
-                "known_tool_ids": known_tool_ids or [], "exclude_tool_ids": exclude_tool_ids or []})
+                "known_tool_ids": known_tool_ids or [], "exclude_tool_ids": exclude_tool_ids or [],
+                "strategy": strategy})
             return _normalize_retrieval(payload, task, None, endpoint)
         if known_tool_ids or exclude_tool_ids or max_tools != 8:
             raise ValueError("catalog is required for max_tools, known_tool_ids, and exclude_tool_ids")
@@ -261,15 +268,21 @@ class AsyncContextGraph:
 
     async def retrieve(self, task: str, *, order_id: str | None = None, catalog: str | None = None,
                        max_tools: int = 8, known_tool_ids: list[str] | None = None,
-                       exclude_tool_ids: list[str] | None = None) -> RetrievalResult:
+                       exclude_tool_ids: list[str] | None = None,
+                       strategy: str = "static") -> RetrievalResult:
         if not 8 <= len(task) <= 1200:
             raise ValueError("task must contain 8–1200 characters")
+        if strategy not in {"static", "v2"}:
+            raise ValueError("strategy must be 'static' or 'v2'")
+        if strategy != "static" and catalog is None:
+            raise ValueError("experimental retrieval strategies require an explicit catalog")
         if catalog is not None:
             if order_id is not None:
                 raise ValueError("order_id is only supported by the Olist demo retrieval path")
             endpoint = f"/api/v1/catalogs/{quote(catalog, safe='')}/retrieve"
             payload = await self._transport.post(endpoint, {"task": task, "max_tools": max_tools,
-                "known_tool_ids": known_tool_ids or [], "exclude_tool_ids": exclude_tool_ids or []})
+                "known_tool_ids": known_tool_ids or [], "exclude_tool_ids": exclude_tool_ids or [],
+                "strategy": strategy})
             return _normalize_retrieval(payload, task, None, endpoint)
         if known_tool_ids or exclude_tool_ids or max_tools != 8:
             raise ValueError("catalog is required for max_tools, known_tool_ids, and exclude_tool_ids")

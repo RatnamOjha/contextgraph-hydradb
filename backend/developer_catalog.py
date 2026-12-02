@@ -233,3 +233,49 @@ async def register_catalog_tools(db: HydraClient, catalog: str, raw_tools: list[
         "registered": [{"id": _tool_key(catalog, tool["name"]), "name": tool["name"],
             "server": tool["server"], "prerequisites": sorted(set(effective_dependencies.get(_tool_key(catalog, tool["name"]), [])))}
             for tool in tools]}
+
+
+async def replace_catalog_conditional_dependencies(db: HydraClient, catalog: str,
+        relations: list[dict[str, str]]) -> dict[str, Any]:
+    """Replace explicitly conditional prerequisite relations for one local catalog."""
+    if not _IDENTIFIER.fullmatch(catalog):
+        raise ValueError("catalog must be a stable identifier")
+    normalized=[]; seen=set()
+    # HydraDB's current mutation subset permits batched CREATE only for a
+    # fixed relationship type without properties. Encode the supported
+    # condition in the relationship type so it remains explicit in storage.
+    relation_type="CONDITIONAL_DEPENDS_ON_CONTEXT7_LIBRARY_ID_MISSING"
+    for relation in relations:
+        source=relation.get("source_tool_id",""); target=relation.get("required_tool_id","")
+        condition=relation.get("condition","")
+        if not source.startswith(catalog+".") or not target.startswith(catalog+"."):
+            raise ValueError("conditional prerequisite tools must belong to the selected catalog")
+        if condition != "context7_library_id_missing":
+            raise ValueError("unsupported conditional prerequisite condition")
+        pair=(source,target)
+        if pair in seen: raise ValueError("duplicate conditional prerequisite")
+        seen.add(pair); normalized.append({"source":source,"target":target,"condition":condition})
+    keys=sorted({x for row in normalized for x in (row["source"],row["target"])})
+    # The hosted HydraDB query subset only supports one-hop relationship
+    # mutations outside batch UNWIND. Resolve node existence by ID first,
+    # then issue a separate one-hop relationship mutation per edge.
+    for key in keys:
+        tool_id=HydraClient.id_for("Tool",key)
+        _,found,_=await db.query("MATCH (t:Tool {id:$id}) RETURN t.key AS key LIMIT 2",{"id":tool_id})
+        if len(found)!=1 or not found[0] or str(found[0][0])!=key:
+            raise ValueError("conditional prerequisite references an unknown catalog tool: "+key)
+    sources=sorted({row["source"] for row in normalized})
+    for source in sources:
+        await db.query(f"MATCH (t:Tool {{id:$id}})-[r:{relation_type}]->() DELETE r",
+            {"id":HydraClient.id_for("Tool",source)})
+    if normalized:
+        await db.query(f"UNWIND $rows AS row CREATE (a {{id: row.source}})-[:{relation_type}]->(b {{id: row.target}})",
+            {"rows":[{"source":HydraClient.id_for("Tool",r["source"]),
+                      "target":HydraClient.id_for("Tool",r["target"])} for r in normalized]})
+    _,readback,_=await db.query(f"MATCH (a:Tool {{catalog:$catalog}})-[:{relation_type}]->(b:Tool {{catalog:$catalog}}) "
+        "RETURN a.key AS source,b.key AS target ORDER BY a.key,b.key LIMIT 1000",{"catalog":catalog})
+    actual=sorted((str(a),str(b),"context7_library_id_missing") for a,b in readback)
+    expected=sorted((r["source"],r["target"],r["condition"]) for r in normalized)
+    if actual != expected:
+        raise RuntimeError("conditional prerequisite readback does not match the submitted catalog state")
+    return {"catalog":catalog,"conditional_dependencies":[{"source_tool_id":a,"required_tool_id":b,"condition":c} for a,b,c in actual],"count":len(actual)}
