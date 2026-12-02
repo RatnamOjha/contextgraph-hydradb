@@ -129,8 +129,11 @@ def test_catalog_retrieval_strategy_is_opt_in_and_forwarded():
         seen.append(json.loads(request.content))
         return httpx.Response(200, json={**GRAPH, "catalog": "ops"})
     with ContextGraph("https://example.test", retries=0, http_client=mock_client(handler)) as cg:
-        cg.retrieve("What is the order status?", catalog="ops", strategy="v2")
+        cg.retrieve("What is the order status?", catalog="ops", strategy="v2",
+            ranking_mode="hybrid", exact_matching=True)
     assert seen[0]["strategy"] == "v2"
+    assert seen[0]["ranking_mode"] == "hybrid"
+    assert seen[0]["exact_matching"] is True
 
 
 def test_experimental_retrieval_strategy_requires_catalog_and_known_mode():
@@ -140,6 +143,8 @@ def test_experimental_retrieval_strategy_requires_catalog_and_known_mode():
             cg.retrieve("Check the latest branch", strategy="v2")
         with pytest.raises(ValueError, match="strategy must"):
             cg.retrieve("Check the latest branch", catalog="ops", strategy="experimental")
+        with pytest.raises(ValueError, match="only available with strategy='v2'"):
+            cg.retrieve("Check the latest branch", catalog="ops", exact_matching=True)
 
 
 def test_conditional_prerequisite_edge_is_exposed_with_its_relationship_type():

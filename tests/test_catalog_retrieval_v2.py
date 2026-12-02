@@ -26,6 +26,26 @@ def test_candidate_ranking_is_stable_and_uses_dense_scores():
     assert a[0][0] == "acme.files.copy_file"
 
 
+def test_v2_dense_reference_is_dense_only_and_exact_matching_is_opt_in():
+    rows=tools(); ids={row["key"] for row in rows}
+    scores={ident:.1 for ident in ids}
+    pure=retrieve_catalog_context_v2(catalog="acme",task="Use copy_file for this task",tools=rows,
+        dependencies=[],servers=[],dense_scores=scores,max_tools=1)
+    exact=retrieve_catalog_context_v2(catalog="acme",task="Use copy_file for this task",tools=rows,
+        dependencies=[],servers=[],dense_scores=scores,max_tools=1,use_exact_matching=True)
+    pure_selected=[node["id"] for node in pure["nodes"] if node["type"]=="Tool"]
+    exact_selected=[node["id"] for node in exact["nodes"] if node["type"]=="Tool"]
+    assert pure_selected != ["acme.files.copy_file"]
+    assert exact_selected == ["acme.files.copy_file"]
+
+
+def test_v2_bm25_mode_ranks_without_dense_scores():
+    rows=tools(); scores={row["key"]:0.0 for row in rows}
+    result=retrieve_catalog_context_v2(catalog="acme",task="Duplicate a file under new name",tools=rows,
+        dependencies=[],servers=[],dense_scores=scores,max_tools=1,mode="bm25")
+    assert [node["id"] for node in result["nodes"] if node["type"]=="Tool"]==["acme.files.copy_file"]
+
+
 def test_prerequisite_expansion_respects_budget_known_and_excluded():
     rows = tools()
     ids = {row["key"] for row in rows}

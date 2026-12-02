@@ -122,6 +122,8 @@ class CatalogRetrievalRequest(BaseModel):
     known_tool_ids: list[str] = Field(default_factory=list, max_length=50)
     exclude_tool_ids: list[str] = Field(default_factory=list, max_length=50)
     strategy: Literal["static", "v2"] = "static"
+    ranking_mode: Literal["dense", "bm25", "hybrid"] = "dense"
+    exact_matching: bool = False
 
 
 class RunRequest(BaseModel):
@@ -341,12 +343,14 @@ async def retrieve_developer_catalog(catalog: str, body: CatalogRetrievalRequest
         catalog_edges = [(str(tool), str(key)) for tool, key in catalog_edge_rows]
         if body.strategy == "v2":
             from .catalog_retrieval_v2 import local_dense_scores, retrieve_catalog_context_v2
-            dense_scores = local_dense_scores(body.task, tools)
+            dense_scores = ({str(row["key"]): 0.0 for row in tools} if body.ranking_mode == "bm25"
+                else local_dense_scores(body.task, tools))
             return retrieve_catalog_context_v2(catalog=catalog, task=body.task, tools=tools,
                 dependencies=dependencies, servers=servers, catalog_edges=catalog_edges,
                 dense_scores=dense_scores, max_tools=body.max_tools,
                 known_tool_ids=body.known_tool_ids, exclude_tool_ids=body.exclude_tool_ids,
-                conditional_dependencies=conditional_dependencies)
+                conditional_dependencies=conditional_dependencies, mode=body.ranking_mode,
+                use_exact_matching=body.exact_matching)
         return retrieve_catalog_context(catalog=catalog, task=body.task, tools=tools,
             dependencies=dependencies, servers=servers, catalog_edges=catalog_edges, max_tools=body.max_tools,
             known_tool_ids=body.known_tool_ids, exclude_tool_ids=body.exclude_tool_ids)

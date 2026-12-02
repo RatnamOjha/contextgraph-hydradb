@@ -170,7 +170,8 @@ def retrieve_catalog_context_v2(*, catalog: str, task: str, tools: list[dict[str
         catalog_edges: list[tuple[str, str]] | None = None, dense_scores: dict[str, float],
         max_tools: int = 8, known_tool_ids: list[str] | None = None,
         exclude_tool_ids: list[str] | None = None, mode: str = "dense",
-        conditional_dependencies: list[tuple[str,str,str]] | None = None) -> dict[str, Any]:
+        conditional_dependencies: list[tuple[str,str,str]] | None = None,
+        use_exact_matching: bool = False) -> dict[str, Any]:
     if not 8 <= len(task) <= 1200:
         raise ValueError("task must contain 8–1200 characters")
     if not 1 <= max_tools <= 50:
@@ -184,7 +185,7 @@ def retrieve_catalog_context_v2(*, catalog: str, task: str, tools: list[dict[str
     searchable = [row for row in tools if row["key"] not in known | excluded
         and not (has_library_id and str(row.get("key", "")).endswith("context7.resolve-library-id"))]
     ranks = rank_candidates(task, searchable, dense_scores, mode=mode,
-        candidate_limit=max(max_tools * 4, 20), use_exact=True)
+        candidate_limit=max(max_tools * 4, 20), use_exact=use_exact_matching)
     roots = [ident for ident, _, _ in ranks]
     deps,dependency_types = active_dependency_edges(dependencies,task,conditional_dependencies)
     selected, missing, omitted = close_dependencies(roots, deps, known=known,

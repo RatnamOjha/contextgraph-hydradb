@@ -8,7 +8,7 @@ Retrieval v2 is implemented as an opt-in strategy. Keep the stable static retrie
 
 - `backend/catalog_retrieval.py` and its ranking behavior remain unchanged.
 - The API accepts `strategy: "static" | "v2"`; the default is `static`. The SDK exposes the same opt-in choice as `retrieve(..., strategy="v2")` and `aretrieve(..., strategy="v2")` without changing response models.
-- V2 uses a local FastEmbed `sentence-transformers/all-MiniLM-L6-v2` model, BM25, exact tool-name/capability evidence, deterministic ranking/fusion, then separately applies prerequisite closure. No paid embedding service is used.
+- V2's primary reference is local dense retrieval plus graph prerequisite expansion (`strategy="v2"`, default `ranking_mode="dense"`, `exact_matching=false`). Callers can opt into `ranking_mode="bm25"` or `"hybrid"` and independently enable exact tool-name/capability evidence with `exact_matching=true`. Ranking/fusion runs before, and separately from, prerequisite closure. No paid embedding service is used.
 - `known_tool_ids`, `exclude_tool_ids`, `max_tools`, catalog scoping, bounded traversal, and missing-dependency reporting are retained. Retrieval performs metadata reads only; it does not execute catalog tools.
 - HydraDB holds the catalog-scoped conditional Context7 relation. Because the current HydraDB mutation subset supports fixed relationship types without relationship properties, the stored type is `CONDITIONAL_DEPENDS_ON_CONTEXT7_LIBRARY_ID_MISSING`. The read API maps it to the stable response `{condition: "context7_library_id_missing"}` and retrieval presents it as `CONDITIONAL_DEPENDS_ON`. It is never added to hard `DEPENDS_ON`.
 - The Context7 resolver rule is conditional. If a valid `/owner/library` ID appears in the request, resolver selection and the conditional edge are skipped; otherwise selecting `query-docs` requires `resolve-library-id`.
@@ -114,6 +114,14 @@ PYTHONPATH=. python scripts/retrieval_v2_benchmark.py \
   --url http://127.0.0.1:8012 --catalog contextgraph-external-test \
   --repeats 5 --output results/retrieval-v2
 ```
+
+SDK opt-in example (dense-only ranking plus graph expansion):
+
+```python
+result = graph.retrieve("Find docs for SQLAlchemy", catalog="contextgraph-external-test", strategy="v2")
+```
+
+To request hybrid fusion with exact capability/name evidence, pass `ranking_mode="hybrid", exact_matching=True`.
 
 To reconstruct the historical H01/H02/H05/H07/H09/H11/H14/H15 candidate ranks and scores after the catalog import:
 

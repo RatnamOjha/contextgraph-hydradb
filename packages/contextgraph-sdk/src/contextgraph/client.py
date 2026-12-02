@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import quote
 
 import httpx
@@ -178,20 +178,23 @@ class ContextGraph:
     def retrieve(self, task: str, *, order_id: str | None = None, catalog: str | None = None,
                  max_tools: int = 8, known_tool_ids: list[str] | None = None,
                  exclude_tool_ids: list[str] | None = None,
-                 strategy: str = "static") -> RetrievalResult:
+                 strategy: str = "static", ranking_mode: Literal["dense", "bm25", "hybrid"] = "dense",
+                 exact_matching: bool = False) -> RetrievalResult:
         if not 8 <= len(task) <= 1200:
             raise ValueError("task must contain 8–1200 characters")
         if strategy not in {"static", "v2"}:
             raise ValueError("strategy must be 'static' or 'v2'")
         if strategy != "static" and catalog is None:
             raise ValueError("experimental retrieval strategies require an explicit catalog")
+        if strategy == "static" and (ranking_mode != "dense" or exact_matching):
+            raise ValueError("ranking_mode and exact_matching are only available with strategy='v2'")
         if catalog is not None:
             if order_id is not None:
                 raise ValueError("order_id is only supported by the Olist demo retrieval path")
             endpoint = f"/api/v1/catalogs/{quote(catalog, safe='')}/retrieve"
             payload = self._transport.post(endpoint, {"task": task, "max_tools": max_tools,
                 "known_tool_ids": known_tool_ids or [], "exclude_tool_ids": exclude_tool_ids or [],
-                "strategy": strategy})
+                "strategy": strategy, "ranking_mode": ranking_mode, "exact_matching": exact_matching})
             return _normalize_retrieval(payload, task, None, endpoint)
         if known_tool_ids or exclude_tool_ids or max_tools != 8:
             raise ValueError("catalog is required for max_tools, known_tool_ids, and exclude_tool_ids")
@@ -269,20 +272,23 @@ class AsyncContextGraph:
     async def retrieve(self, task: str, *, order_id: str | None = None, catalog: str | None = None,
                        max_tools: int = 8, known_tool_ids: list[str] | None = None,
                        exclude_tool_ids: list[str] | None = None,
-                       strategy: str = "static") -> RetrievalResult:
+                       strategy: str = "static", ranking_mode: Literal["dense", "bm25", "hybrid"] = "dense",
+                       exact_matching: bool = False) -> RetrievalResult:
         if not 8 <= len(task) <= 1200:
             raise ValueError("task must contain 8–1200 characters")
         if strategy not in {"static", "v2"}:
             raise ValueError("strategy must be 'static' or 'v2'")
         if strategy != "static" and catalog is None:
             raise ValueError("experimental retrieval strategies require an explicit catalog")
+        if strategy == "static" and (ranking_mode != "dense" or exact_matching):
+            raise ValueError("ranking_mode and exact_matching are only available with strategy='v2'")
         if catalog is not None:
             if order_id is not None:
                 raise ValueError("order_id is only supported by the Olist demo retrieval path")
             endpoint = f"/api/v1/catalogs/{quote(catalog, safe='')}/retrieve"
             payload = await self._transport.post(endpoint, {"task": task, "max_tools": max_tools,
                 "known_tool_ids": known_tool_ids or [], "exclude_tool_ids": exclude_tool_ids or [],
-                "strategy": strategy})
+                "strategy": strategy, "ranking_mode": ranking_mode, "exact_matching": exact_matching})
             return _normalize_retrieval(payload, task, None, endpoint)
         if known_tool_ids or exclude_tool_ids or max_tools != 8:
             raise ValueError("catalog is required for max_tools, known_tool_ids, and exclude_tool_ids")
