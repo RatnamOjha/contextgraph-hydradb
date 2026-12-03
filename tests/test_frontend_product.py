@@ -46,3 +46,12 @@ def test_playground_has_accessible_task_input_and_real_retrieval_controls():
     app = (ROOT / "web/app.js").read_text()
     assert 'api(`/api/demo/retrieve/${encodeURIComponent(catalog)}`' in app
     assert "result.edges" in app and "result.missing_dependencies" in app
+
+
+def test_demo_renderer_declares_missing_dependencies_before_displaying_them():
+    app = (ROOT / "web/app.js").read_text()
+    declaration = app.index('const missing=result.missing_dependencies||[],mode=$("#demoStrategy").value;')
+    display = app.index("missingBox.hidden=!missing.length")
+    assert declaration < display
+    assert declaration < app.index("const sdkMode=mode===")
+    assert 'mode==="static"?\'strategy="static"\'' in app
