@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f2e9" />
-    <meta name="description" content="ContextGraph gives customer-support agents the right tools and source-backed context for each order question." />
-    <title>ContextGraph — useful context, with receipts</title>
+    <meta name="description" content="ContextGraph is a graph-aware context retrieval SDK for AI agents. Retrieve the right tools and preserve their prerequisites." />
+    <title>ContextGraph — Give your agents the right tools</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,13 +21,15 @@
         </a>
         <div class="nav-label">WORKSPACE</div>
         <nav class="nav-list" aria-label="Product navigation">
-          <button class="nav-item active" data-page="overview"><span class="nav-icon">✳</span>Ask</button>
+          <button class="nav-item active" data-page="overview"><span class="nav-icon">✳</span>Overview</button>
           <button class="nav-item" data-page="playground"><span class="nav-icon">⌘</span>Playground</button>
-          <button class="nav-item" data-page="graph"><span class="nav-icon">⌘</span>Graph Explorer</button>
-          <button class="nav-item" data-page="learning"><span class="nav-icon">↗</span>Learning Lab</button>
-          <button class="nav-item" data-page="registry"><span class="nav-icon">▤</span>Tool Registry</button>
-          <button class="nav-item" data-page="evaluations"><span class="nav-icon">▥</span>Evaluations</button>
           <button class="nav-item" data-page="docs"><span class="nav-icon">▧</span>Documentation</button>
+          <details class="legacy-nav"><summary>More</summary><div class="legacy-nav-menu">
+            <button class="nav-item" data-page="graph">Graph Explorer</button>
+            <button class="nav-item" data-page="learning">Learning Lab</button>
+            <button class="nav-item" data-page="registry">Tool Registry</button>
+            <button class="nav-item" data-page="evaluations">Evaluations</button>
+          </div></details>
         </nav>
         <div class="sidebar-bottom">
           <div class="system-status"><i id="healthDot"></i><div><b id="healthText">Connecting</b><small>HydraDB graph store</small></div></div>
@@ -44,39 +46,29 @@
         </header>
 
         <section class="page active" id="page-overview">
-          <div class="ask-hero">
-            <div class="ask-copy">
-              <div class="eyebrow"><span class="eyebrow-dot"></span>CONTEXTGRAPH · VERIFIED TOOL ROUTING</div>
-              <h1>Give your agent<br/>the <em>right context.</em></h1>
-              <p>Find the tools a customer question actually needs. Follow their prerequisites. Check the answer against the source record.</p>
-              <div class="heading-actions"><button class="button primary" data-go="playground">Ask about an order <span>↗</span></button><button class="button text-button" data-go="graph">See how routing works <span>→</span></button></div>
-              <div class="ask-proof"><span><i></i>Historical commerce data</span><span><i></i>Evidence checked per objective</span></div>
-            </div>
-            <div class="hero-visual route-visual" aria-label="A product category question follows the order details prerequisite before reading order items">
-              <div class="route-card">
-                <div class="route-card-top"><span class="route-window"><i></i><i></i><i></i></span><span>ROUTING EXAMPLE</span><span class="route-index">STEP 01 / 02</span></div>
-                <div class="route-request"><small>REQUEST</small><b>Which categories were<br/>in this order?</b><span>Historical order · Olist</span></div>
-                <svg class="route-lines" viewBox="0 0 420 210" role="img" aria-label="Dependency graph: order.items depends on order.details">
-                  <path class="route-line main-line" d="M106 36 C180 36 165 105 235 105 S286 174 350 174"/>
-                  <path class="route-line soft-line" d="M106 36 C175 36 170 36 235 36"/>
-                  <circle class="route-glow" cx="235" cy="105" r="31"/>
-                </svg>
-                <div class="route-node task-node"><span>Task</span><b>categories</b></div>
-                <div class="route-node details-node"><span>TOOL · 01</span><b>order.details</b><small>required first</small></div>
-                <div class="route-node items-node"><span>TOOL · 02</span><b>order.items</b><small>answer source</small></div>
-                <div class="route-evidence"><span class="evidence-check">✓</span><div><small>ANSWER CHECK</small><b>Source evidence matched</b></div><span class="evidence-tag">VERIFIED</span></div>
-                <span class="route-stamp">DEPENDENCIES IN ORDER</span>
-              </div>
-              <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-            </div>
+          <div class="product-hero">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>GRAPH-AWARE CONTEXT RETRIEVAL SDK</div>
+            <h1>ContextGraph</h1>
+            <h2>Give your agents the right tools.<br/><em>Not every tool you have.</em></h2>
+            <p>A graph-backed context retrieval SDK for AI agents. Connect your tools, retrieve the capabilities that matter, and preserve dependencies without filling the model's context with irrelevant definitions.</p>
+            <div class="heading-actions"><button class="button primary" data-go="playground">Try Playground <span>↗</span></button><a class="button text-button" href="https://github.com/RatnamOjha/contextgraph-hydradb" target="_blank" rel="noreferrer">View SDK / GitHub ↗</a></div>
           </div>
-          <div class="ask-ribbon"><div><small>THE PRODUCT</small><b>Context for customer-support agents</b></div><span class="ribbon-arrow">↗</span><div><small>THE WEDGE</small><b>Useful context, with receipts</b></div><span class="ribbon-arrow">↗</span><div><small>THE DEMO DATA</small><b id="overviewDataset">Olist historical orders</b></div></div>
-          <div class="section-title ask-section-title"><div><div class="eyebrow">ONE QUESTION · FOUR VISIBLE STEPS</div><h2>From customer request to a checked answer</h2></div><button class="inline-link" data-go="playground">Run the workflow <span>→</span></button></div>
-          <div class="flow-cards ask-flow"><article><span class="step-no">01</span><div class="flow-icon">✳</div><h3>Understand</h3><p>Match the request to a focused task and its likely source.</p></article><div class="flow-arrow">→</div><article><span class="step-no">02</span><div class="flow-icon">⌘</div><h3>Retrieve</h3><p>Follow only the dependency edges needed to supply that source.</p></article><div class="flow-arrow">→</div><article><span class="step-no">03</span><div class="flow-icon">↗</div><h3>Execute</h3><p>Read the selected historical order data in dependency order.</p></article><div class="flow-arrow">→</div><article><span class="step-no">04</span><div class="flow-icon">✓</div><h3>Verify</h3><p>Compare each requested fact with the tool result that supports it.</p></article></div>
-          <div class="ask-bottom"><article class="ask-note"><div class="eyebrow">A BETTER DEFAULT FOR AGENTS</div><h2>Every included tool has a reason.</h2><p>Graph relationships add prerequisite context only when the task needs it. The answer checker keeps a successful tool call separate from a verified answer.</p><button class="inline-link" data-go="learning">See the controlled learning result <span>→</span></button></article><article class="ask-live"><div class="ask-live-mark"><span>↗</span></div><div><small>TRY THE LIVE DEMO</small><b>Ask a real question about a historical order.</b><p>Choose a record, run deterministic execution, and inspect its source evidence.</p></div><button class="button dark-button" data-go="playground">Open Playground <span>→</span></button></article></div>
+          <div class="product-steps"><article><small>01 — CONNECT</small><h3>Bring your capabilities</h3><p>Discover MCP tool metadata or register custom business tools.</p></article><article><small>02 — RETRIEVE</small><h3>Find the relevant tools</h3><p>Use static or opt-in dense retrieval inside a catalog boundary.</p></article><article><small>03 — RESOLVE</small><h3>Keep prerequisites intact</h3><p>Expand declared graph relationships and inspect why each tool was included.</p></article></div>
+          <article class="quickstart panel"><div><div class="eyebrow">PYTHON SDK</div><h2>Start with your existing agent</h2><p>ContextGraph selects and explains tool context. Your host application executes the tools.</p><pre><code>pip install -e '.[dev]'
+./scripts/dev.sh
+from contextgraph import ContextGraph
+with ContextGraph("http://127.0.0.1:8001") as graph:
+    result = graph.retrieve("Check refund eligibility for order 123", catalog="dummy-company")</code></pre></div><button class="button secondary" data-go="docs">Read the quickstart →</button></article>
+          <span id="overviewDataset" hidden>business-agnostic catalogs</span>
         </section>
 
         <section class="page" id="page-playground">
+          <div class="page-heading compact"><div><div class="eyebrow">READ-ONLY CATALOG RETRIEVAL</div><h1>Playground</h1><p>Choose a catalog and task. See the actual bounded result, its prerequisites, and estimated tool-definition context.</p></div><span class="mode-stamp fixture">SDK RETRIEVAL · NO BUSINESS TOOL EXECUTION</span></div>
+          <section class="catalog-playground panel" aria-label="ContextGraph retrieval playground"><div class="catalog-controls"><label>Example catalog<select class="control" id="demoCatalog"></select></label><label>Retrieval mode<select class="control" id="demoStrategy"><option value="static">Static + graph prerequisites</option><option value="dense_graph">Dense + graph prerequisites</option><option value="dense_only">Dense only · comparison</option></select></label><label>Tool budget<input class="control" type="number" id="demoBudget" value="8" min="1" max="8" step="1" aria-label="Maximum selected tool count" /></label></div><label class="field-label" for="demoTask">Task to route</label><textarea class="control demo-task" id="demoTask" rows="2" placeholder="Describe the tools your agent needs…"></textarea><div class="demo-example-row"><label class="example-label" for="demoExample">EXAMPLE TASKS</label><select class="control" id="demoExample"></select><button class="button primary" id="runDemoRetrieval">Retrieve context <span>→</span></button></div><div id="demoNotice" class="demo-notice" role="status">Loading read-only demo catalogs…</div>
+            <div class="demo-comparison" id="demoComparison" hidden><div><small>WITHOUT CONTEXTGRAPH</small><b id="demoFullCount">—</b><span>full catalog · estimated tool-definition tokens</span></div><div class="comparison-arrow">→</div><div><small>WITH CONTEXTGRAPH</small><b id="demoSelectedCount">—</b><span>retrieved tools · estimated tool-definition tokens</span></div><div class="demo-savings"><b id="demoSavings">—</b><span>estimated context difference</span></div></div>
+            <div class="demo-result" id="demoResult" hidden><div class="demo-result-head"><div><small>RETRIEVED CAPABILITY GRAPH</small><h2 id="demoResultTitle">Selected context</h2></div><span id="demoComplete" class="completion-chip">—</span></div><div id="demoGraph" class="demo-graph"></div><div id="demoMissing" class="demo-missing" hidden></div><div class="demo-tool-list"><h3>Selected tool definitions</h3><div id="demoToolList"></div></div><details class="technical-details"><summary>Technical details · serialization · SDK snippet</summary><pre id="demoTechnical"></pre></details></div>
+            <p class="token-caveat">Token figures are estimated from the same serialized tool definitions using UTF-8 bytes ÷ 4. They estimate tool-definition context only, not full prompt tokens, model usage, or billing.</p></section>
+          <details class="legacy-workflow panel"><summary>Open the historical Olist execution demo</summary><p>Legacy deterministic and optional real-agent order workflows are preserved here.</p>
           <div class="page-heading compact"><div><div class="eyebrow">INTERACTIVE EXECUTION</div><h1>Playground</h1><p>Run a task against a historical Olist order and inspect retrieval, tool calls, and evidence verification.</p></div><span class="mode-stamp fixture" id="playModeStamp">DETERMINISTIC FIXTURE</span></div>
           <div class="play-layout"><aside class="panel input-panel"><div class="panel-head"><div><div class="eyebrow">TASK INPUT</div><h2>What should the agent find out?</h2></div><span class="index-label">01 / 02</span></div>
             <label class="field-label" for="orderSelect">Historical order</label><select id="orderSelect" class="control"><option value="">Loading Olist orders…</option></select>
@@ -96,6 +88,7 @@
                 <details class="detail-section"><summary>Actual tool calls <span id="callCount">0 calls</span></summary><div id="callView" class="call-view"></div></details>
                 <details class="detail-section"><summary>Execution trace <span>backend-reported</span></summary><div id="traceView" class="trace-view"></div></details>
               </div></article></section></div>
+          </details>
         </section>
 
         <section class="page" id="page-graph">
@@ -130,7 +123,9 @@
 
         <section class="page" id="page-docs">
           <div class="page-heading compact"><div><div class="eyebrow">PRODUCT GUIDE</div><h1>Documentation</h1><p>How ContextGraph routes tools, executes tasks, and verifies answers.</p></div></div>
-          <div class="docs-layout"><nav class="docs-nav"><a href="#what">What it does</a><a href="#architecture">Architecture</a><a href="#playbook">Using the Playground</a><a href="#dependencies">Dependency retrieval</a><a href="#evidence">Verification</a><a href="#experiments">Learning experiments</a><a href="#limits">Limitations</a></nav><article class="panel docs-content"><section id="what"><div class="eyebrow">OVERVIEW</div><h2>Context for agents, selected by relationships</h2><p>ContextGraph reads task-to-skill, skill-to-tool, and tool-to-prerequisite relationships from HydraDB. It exposes the relevant tool definitions to a deterministic runner or a real Groq agent. Read tools query the historical Olist subset in SQLite; returned facts are checked independently against task objectives.</p></section><section id="architecture"><div class="eyebrow">ARCHITECTURE</div><h2>Two stores, separate jobs</h2><div class="doc-flow"><code>Task</code>→<code>FastAPI router</code>→<code>HydraDB relationships</code>→<code>Olist tool runner</code>→<code>Objective verifier</code></div><p>HydraDB stores catalog relationships and anonymized entity links. SQLite stores historical Olist business records. The verifier checks objective-level answers against tool output evidence.</p></section><section id="playbook"><div class="eyebrow">PLAYGROUND</div><h2>Run an order task</h2><ol><li>Select a historical Olist order.</li><li>Choose a task example or ask a focused question.</li><li>Choose deterministic execution for repeatable runs or Real Groq for model-selected calls.</li><li>Inspect retrieved tools, actual calls, answer objectives, and evidence.</li></ol><p>Groq mode requires a server-side key and does not fall back to fixture execution if the provider fails.</p></section><section id="dependencies"><div class="eyebrow">RETRIEVAL</div><h2>Directional prerequisites</h2><p>A dependency edge <code>order.items → order.details</code> means selecting <code>order.items</code> expands retrieval to include <code>order.details</code>. A status-only task rooted at <code>order.details</code> should not pull in <code>order.items</code>.</p></section><section id="evidence"><div class="eyebrow">VERIFICATION</div><h2>Tool calls are not task completion</h2><p>Outcome labels reflect requested objectives and source evidence. A completed tool call can still leave an objective UNVERIFIED when the answer is absent, incomplete, or unsupported.</p></section><section id="experiments"><div class="eyebrow">LEARNING LAB</div><h2>Retrieval filter versus persisted mutation</h2><p>The hosted Learning Lab excludes an existing edge from retrieval for one run and later verifies the persisted relationship remained unchanged. The local isolated script writes and reads back a graph edge, runs held-out tests, then deletes it and verifies exact rollback. Those are distinct experiments.</p></section><section id="limits"><div class="eyebrow">LIMITATIONS</div><h2>Read the evidence in scope</h2><ul><li>The Olist dataset is a historical demo sample, not a live commerce system.</li><li>The graph-learning benchmark has three held-out orders and deterministic execution.</li><li>Context tokens are estimates from serialized tool definitions.</li><li>Learning validation uses declared prerequisite metadata; it does not demonstrate autonomous discovery.</li><li>The optional MCP adapter is a thin client to the FastAPI APIs; it does not add tool execution.</li></ul></section></article></div>
+          <div class="docs-layout"><nav class="docs-nav"><a href="#what">What it does</a><a href="#architecture">Architecture</a><a href="#playbook">Using the Playground</a><a href="#dependencies">Dependency retrieval</a><a href="#evidence">Verification</a><a href="#experiments">Learning experiments</a><a href="#limits">Limitations</a></nav><article class="panel docs-content"><section id="what"><div class="eyebrow">OVERVIEW</div><h2>Business-agnostic context retrieval</h2><p>ContextGraph is a Python SDK and API that retrieves bounded tool definitions for a task, stays inside a selected catalog, and expands declared prerequisites. Your existing agent host remains responsible for argument selection, authorization, execution, and side effects.</p></section><section id="architecture"><div class="eyebrow">ARCHITECTURE</div><h2>Catalog metadata in, explainable context out</h2><div class="doc-flow"><code>Task</code>→<code>SDK / API</code>→<code>catalog retrieval</code>→<code>prerequisite graph</code>→<code>agent host</code></div><p>The SDK client calls a running ContextGraph API backed by HydraDB. Catalog registration and MCP metadata discovery are developer workflows. The Playground examples are read-only, versioned fixtures; business catalogs are synthetic and do not write to the shared graph.</p></section><section id="playbook"><div class="eyebrow">QUICKSTART</div><h2>Run the isolated SDK service</h2><pre>./scripts/sdk-dev.sh
+# in another terminal
+.venv/bin/python examples/basic_retrieval.py</pre><p>Install the SDK checkout into your local environment and follow <a href="https://github.com/RatnamOjha/contextgraph-hydradb/blob/main/docs/SDK_QUICKSTART.md">the SDK quickstart</a>. The service is loopback-bound; registration is disabled on the public demo.</p></section><section id="dependencies"><div class="eyebrow">RETRIEVAL MODES</div><h2>Static default; v2 stays opt-in</h2><p>Static lexical retrieval with declared dependency expansion remains the stable SDK/API default. Retrieval v2 can opt into local dense, BM25, or hybrid ranking and graph expansion. Dense mode requires optional FastEmbed dependencies and a local model download. The Playground displays only modes supported by the running server.</p><p>Conditional prerequisites are task-sensitive: Context7 resolves a library name when no valid library ID is supplied; an ID such as <code>/facebook/react</code> allows resolution to be skipped.</p></section><section id="evidence"><div class="eyebrow">CONTEXT ESTIMATES</div><h2>Tool definitions only</h2><p>The Playground compares identical serialized tool definitions and estimates their token size as UTF-8 bytes divided by four. This is an estimate of tool-definition context, not the full prompt, model usage, or provider billing.</p></section><section id="experiments"><div class="eyebrow">EVALUATION</div><h2>Read results in scope</h2><p>Preserved evaluations are small and assistant-authored with contract checks; they are not independently human-authored or end-to-end agent success studies. Existing graph learning evidence uses bounded deterministic experiments. Feedback learning remains experimental and is not part of default retrieval.</p></section><section id="limits"><div class="eyebrow">LIMITATIONS</div><h2>What ContextGraph does not do</h2><ul><li>It does not execute tools or business operations.</li><li>Hosted developer catalog authentication, tenant isolation, durable customer storage and remote MCP transports are not implemented.</li><li>Demo business data is synthetic. Olist remains a separate legacy historical demo with its own license.</li><li>Dense retrieval has cold-start model loading and is an experimental option.</li></ul><p>See <a href="https://github.com/RatnamOjha/contextgraph-hydradb">the repository docs</a> for SDK API, security, deployment, and evaluation detail.</p></section></article></div></div>
         </section>
         <footer class="footer"><span>ContextGraph · HydraDB agent context layer</span><span>Olist historical demo data · read-only tools</span></footer>
       </main>
