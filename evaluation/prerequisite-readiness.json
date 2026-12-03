@@ -1,0 +1,21 @@
+{
+  "dataset": "ContextGraph verified prerequisite control v1",
+  "label_status": "assistant-authored prompts and expected retrieval sets; prerequisite relation independently verified from pinned Context7 schema documentation",
+  "relation": {
+    "source": "context7.query-docs",
+    "type": "DEPENDS_ON",
+    "target": "context7.resolve-library-id",
+    "source_contract": "@upstash/context7-mcp 4.9.1 README tools section: query-docs requires an exact Context7-compatible libraryId returned by resolve-library-id unless caller supplies an ID in the documented format.",
+    "scope": "This relationship applies when the task names a library rather than providing a Context7-formatted ID."
+  },
+  "budget": 5,
+  "tasks": [
+    {"id":"PDEV-1","split":"development","task":"Query docs for Django URL routing","required_tools":["contextgraph-external-test.context7.query-docs","contextgraph-external-test.context7.resolve-library-id"]},
+    {"id":"PDEV-2","split":"development","task":"Find docs for FastAPI dependency injection","required_tools":["contextgraph-external-test.context7.query-docs","contextgraph-external-test.context7.resolve-library-id"]},
+    {"id":"PDEV-3","split":"development","task":"Retrieve React documentation for server rendering","required_tools":["contextgraph-external-test.context7.query-docs","contextgraph-external-test.context7.resolve-library-id"]},
+    {"id":"PHOLD-1","split":"holdout","task":"Look up Next.js docs about routing","required_tools":["contextgraph-external-test.context7.query-docs","contextgraph-external-test.context7.resolve-library-id"]},
+    {"id":"PHOLD-2","split":"holdout","task":"Get ORM docs for SQLAlchemy eager loading","required_tools":["contextgraph-external-test.context7.query-docs","contextgraph-external-test.context7.resolve-library-id"]},
+    {"id":"PHOLD-3","split":"holdout","task":"Use the docs lookup for FastAPI request validation","required_tools":["contextgraph-external-test.context7.query-docs","contextgraph-external-test.context7.resolve-library-id"]},
+    {"id":"CONTROL-1","split":"negative_control","task":"List the available Git branches","required_tools":["contextgraph-external-test.git.git_branch"]}
+  ]
+}

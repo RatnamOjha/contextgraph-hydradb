@@ -1,0 +1,126 @@
+{
+  "budget": 5,
+  "dataset_sha256": "34a25657d031e9dba837c5bcb62d8bcbbd477b8556fe6fc9fb028679bfaaf5cc",
+  "dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dense_model_load_and_catalog_encoding_seconds": 2.043785250047222,
+  "edge_free_catalog": "contextgraph-prereq-flat-v6",
+  "edge_free_catalog_version": "be557ae6a89a187f",
+  "edge_isolated_by_catalog_clone": true,
+  "experiment": "paired verified Context7 prerequisite control",
+  "fusion": "Reciprocal rank fusion, equal weight, k=60.",
+  "graph_catalog_version": "7c8a923c0a771b7e",
+  "hydradb_edge_snapshot": [
+    [
+      "contextgraph-external-test.context7.query-docs",
+      "contextgraph-external-test.context7.resolve-library-id"
+    ]
+  ],
+  "limitations": [
+    "Assistant-authored task prompts and expected sets, not independently user-reviewed.",
+    "One documented edge and one server only; this cannot establish general graph benefit.",
+    "Adjacency expansion consumes relationship data read from HydraDB tool metadata and reproduces the app's result; it compares output behavior, not a lower-level graph query engine against a vectorized adjacency implementation.",
+    "No business tools or model APIs were called; retrieval outcomes are not task completion."
+  ],
+  "real_agent": false,
+  "repeats_per_task": 5,
+  "source_catalog": "contextgraph-external-test",
+  "summary": {
+    "bm25_flat": {
+      "dependency_safety_rate_on_prerequisite_tasks": 0.8333333333333334,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 0.8571428571428571,
+      "mean_context_tokens": 1954.7142857142858,
+      "retrieval_latency_p50_ms": 0.9090409148484468,
+      "retrieval_latency_p95_ms": 0.9997920133173466,
+      "tasks": 7
+    },
+    "bm25_hydradb_closure": {
+      "dependency_safety_rate_on_prerequisite_tasks": 0.8333333333333334,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 0.8571428571428571,
+      "mean_context_tokens": 1954.7142857142858,
+      "retrieval_latency_p50_ms": 0.8671249961480498,
+      "retrieval_latency_p95_ms": 0.9056250564754009,
+      "tasks": 7
+    },
+    "edge_free_catalog": {
+      "dependency_safety_rate_on_prerequisite_tasks": 0,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 0.14285714285714285,
+      "mean_context_tokens": 703.1428571428571,
+      "retrieval_latency_p50_ms": 44.987833010964096,
+      "retrieval_latency_p95_ms": 46.79579194635153,
+      "tasks": 7
+    },
+    "fastembed_dense_flat": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1794.857142857143,
+      "retrieval_latency_p50_ms": 2.4108750512823462,
+      "retrieval_latency_p95_ms": 2.894165925681591,
+      "tasks": 7
+    },
+    "fastembed_dense_hydradb_closure": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1794.857142857143,
+      "retrieval_latency_p50_ms": 2.395208925008774,
+      "retrieval_latency_p95_ms": 2.7199999894946814,
+      "tasks": 7
+    },
+    "graph_catalog": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1238.4285714285713,
+      "retrieval_latency_p50_ms": 51.740707946009934,
+      "retrieval_latency_p95_ms": 54.75283297710121,
+      "tasks": 7
+    },
+    "hybrid_adjacency_snapshot_closure": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1880.4285714285713,
+      "retrieval_latency_p50_ms": 2.392416005022824,
+      "retrieval_latency_p95_ms": 2.597999991849065,
+      "tasks": 7
+    },
+    "hybrid_flat": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1880.4285714285713,
+      "retrieval_latency_p50_ms": 2.387540997005999,
+      "retrieval_latency_p95_ms": 2.721792086958885,
+      "tasks": 7
+    },
+    "hybrid_hydradb_closure": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1880.4285714285713,
+      "retrieval_latency_p50_ms": 2.324374974705279,
+      "retrieval_latency_p95_ms": 2.6492089964449406,
+      "tasks": 7
+    },
+    "paired_effect": {
+      "all_graph_routes_match_adjacency_snapshot": true,
+      "all_unrelated_graph_routes_match_adjacency_snapshot": true,
+      "dependency_cases": 6,
+      "edge_free_dependency_safe_cases": 0,
+      "graph_dependency_safe_cases": 6,
+      "mean_dependency_context_delta_tokens": 632,
+      "negative_control_graph_equals_edge_free": true,
+      "prerequisite_added_by_graph_cases": 6
+    }
+  },
+  "tools_executed": false,
+  "verified_edge": [
+    "contextgraph-external-test.context7.query-docs",
+    "contextgraph-external-test.context7.resolve-library-id",
+    "DEPENDS_ON"
+  ]
+}

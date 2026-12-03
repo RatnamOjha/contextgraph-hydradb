@@ -1,0 +1,1790 @@
+{
+  "budget": 5,
+  "dataset_sha256": "34a25657d031e9dba837c5bcb62d8bcbbd477b8556fe6fc9fb028679bfaaf5cc",
+  "dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dense_model_load_and_catalog_encoding_seconds": 2.043785250047222,
+  "edge_free_catalog": "contextgraph-prereq-flat-v6",
+  "edge_free_catalog_version": "be557ae6a89a187f",
+  "edge_isolated_by_catalog_clone": true,
+  "experiment": "paired verified Context7 prerequisite control",
+  "fusion": "Reciprocal rank fusion, equal weight, k=60.",
+  "graph_catalog_version": "7c8a923c0a771b7e",
+  "hydradb_edge_snapshot": [
+    [
+      "contextgraph-external-test.context7.query-docs",
+      "contextgraph-external-test.context7.resolve-library-id"
+    ]
+  ],
+  "limitations": [
+    "Assistant-authored task prompts and expected sets, not independently user-reviewed.",
+    "One documented edge and one server only; this cannot establish general graph benefit.",
+    "Adjacency expansion consumes relationship data read from HydraDB tool metadata and reproduces the app's result; it compares output behavior, not a lower-level graph query engine against a vectorized adjacency implementation.",
+    "No business tools or model APIs were called; retrieval outcomes are not task completion."
+  ],
+  "per_task": [
+    {
+      "id": "PDEV-1",
+      "required_tools": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id"
+      ],
+      "split": "development",
+      "strategies": {
+        "bm25_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2224,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.9688750142231584,
+            0.9032089728862047,
+            1.1579579440876842,
+            0.9485839400440454,
+            0.9105419740080833
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.directory_tree",
+            "contextgraph-external-test.git.git_log",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "bm25_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2224,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            1.0601659305393696,
+            0.9473339887335896,
+            0.9056250564754009,
+            0.8832920575514436,
+            0.8865830022841692
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.directory_tree",
+            "contextgraph-external-test.git.git_log",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "deltas": {
+          "graph_dependency_safe_gain": true,
+          "graph_minus_edge_free_context_tokens": 632,
+          "unrelated_tool_selection_changed": false
+        },
+        "edge_free_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-prereq-flat-v6",
+          "complete_expected_set": false,
+          "context_tokens_cl100k": 636,
+          "dependency_missing": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "dependency_safe": false,
+          "missing_expected_ids": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "retrieval_latency_ms": [
+            44.88833399955183,
+            44.749499997124076,
+            44.99183304142207,
+            44.06975000165403,
+            44.37750007491559
+          ],
+          "selected_tool_ids": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "selection_reasons": {
+            "contextgraph-prereq-flat-v6.context7.query-docs": [
+              "Task terms match tool name/ID: docs, query",
+              "Task terms match tool description: query"
+            ]
+          }
+        },
+        "fastembed_dense_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1993,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.84979201387614,
+            2.461042022332549,
+            2.3712499532848597,
+            2.336582983843982,
+            2.3212090600281954
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_log",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "fastembed_dense_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1993,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.7199999894946814,
+            2.3854169994592667,
+            2.330167102627456,
+            2.296667080372572,
+            2.2955830208957195
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_log",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "graph_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-external-test",
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1268,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_expected_ids": [],
+          "retrieval_latency_ms": [
+            55.33429200295359,
+            51.740707946009934,
+            52.09949996788055,
+            51.58258299343288,
+            51.39479099307209
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "selection_reasons": {
+            "contextgraph-external-test.context7.query-docs": [
+              "Task terms match tool name/ID: docs, query",
+              "Task terms match tool description: query"
+            ],
+            "contextgraph-external-test.context7.resolve-library-id": [
+              "Required prerequisite of contextgraph-external-test.context7.query-docs"
+            ]
+          }
+        },
+        "hybrid_adjacency_snapshot_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1993,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.3919169325381517,
+            2.3415000177919865,
+            2.3146659368649125,
+            2.5248340098187327,
+            2.4372079642489552
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_log",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "hybrid_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1993,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.287082956172526,
+            2.2691249614581466,
+            3.8335840217769146,
+            2.6146250311285257,
+            2.4848749162629247
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_log",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "hybrid_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1993,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.376458956860006,
+            2.313207951374352,
+            2.2939170012250543,
+            2.277708030305803,
+            2.283166046254337
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_log",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        }
+      },
+      "task": "Query docs for Django URL routing"
+    },
+    {
+      "id": "PDEV-2",
+      "required_tools": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id"
+      ],
+      "split": "development",
+      "strategies": {
+        "bm25_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2469,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.9772080229595304,
+            0.9186659008264542,
+            0.8923750137910247,
+            0.8806659607216716,
+            0.8712499402463436
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.directory_tree",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_log"
+          ]
+        },
+        "bm25_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2469,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.8909170283004642,
+            0.882374937646091,
+            0.8639580337330699,
+            0.8567910408601165,
+            0.8226250065490603
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.directory_tree",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_log"
+          ]
+        },
+        "deltas": {
+          "graph_dependency_safe_gain": true,
+          "graph_minus_edge_free_context_tokens": 632,
+          "unrelated_tool_selection_changed": false
+        },
+        "edge_free_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-prereq-flat-v6",
+          "complete_expected_set": false,
+          "context_tokens_cl100k": 636,
+          "dependency_missing": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "dependency_safe": false,
+          "missing_expected_ids": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "retrieval_latency_ms": [
+            44.68158294912428,
+            44.39566610381007,
+            45.02866696566343,
+            44.76808407343924,
+            46.227333950810134
+          ],
+          "selected_tool_ids": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "selection_reasons": {
+            "contextgraph-prereq-flat-v6.context7.query-docs": [
+              "Task terms match tool name/ID: docs"
+            ]
+          }
+        },
+        "fastembed_dense_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2109,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.66045902390033,
+            2.3875830229371786,
+            2.3233339888975024,
+            2.326834015548229,
+            2.314500045031309
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.read_multiple_files",
+            "contextgraph-external-test.filesystem.search_files"
+          ]
+        },
+        "fastembed_dense_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2109,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.2999579086899757,
+            2.2797909332439303,
+            2.6734579587355256,
+            2.5184169644489884,
+            2.407709020189941
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.read_multiple_files",
+            "contextgraph-external-test.filesystem.search_files"
+          ]
+        },
+        "graph_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-external-test",
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1268,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_expected_ids": [],
+          "retrieval_latency_ms": [
+            54.75283297710121,
+            51.475833053700626,
+            50.87916599586606,
+            51.00104201119393,
+            53.65954199805856
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "selection_reasons": {
+            "contextgraph-external-test.context7.query-docs": [
+              "Task terms match tool name/ID: docs"
+            ],
+            "contextgraph-external-test.context7.resolve-library-id": [
+              "Required prerequisite of contextgraph-external-test.context7.query-docs"
+            ]
+          }
+        },
+        "hybrid_adjacency_snapshot_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2280,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.5208749575540423,
+            2.597999991849065,
+            2.6375410379841924,
+            2.4327910505235195,
+            2.519457950256765
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_log"
+          ]
+        },
+        "hybrid_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2280,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.385874977335334,
+            2.3384999949485064,
+            2.3240000009536743,
+            2.6162080466747284,
+            2.7489999774843454
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_log"
+          ]
+        },
+        "hybrid_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2280,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.3732080589979887,
+            2.3197500267997384,
+            2.2945419186726213,
+            2.278542029671371,
+            2.3851669393479824
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_log"
+          ]
+        }
+      },
+      "task": "Find docs for FastAPI dependency injection"
+    },
+    {
+      "id": "PDEV-3",
+      "required_tools": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id"
+      ],
+      "split": "development",
+      "strategies": {
+        "bm25_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2060,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.972541980445385,
+            0.9997920133173466,
+            0.8852090686559677,
+            0.8645419729873538,
+            0.853082980029285
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_log"
+          ]
+        },
+        "bm25_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2060,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.8593749953433871,
+            0.8515419904142618,
+            0.8500419789925218,
+            0.8454999187961221,
+            0.819082953967154
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_log"
+          ]
+        },
+        "deltas": {
+          "graph_dependency_safe_gain": true,
+          "graph_minus_edge_free_context_tokens": 632,
+          "unrelated_tool_selection_changed": false
+        },
+        "edge_free_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-prereq-flat-v6",
+          "complete_expected_set": false,
+          "context_tokens_cl100k": 636,
+          "dependency_missing": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "dependency_safe": false,
+          "missing_expected_ids": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "retrieval_latency_ms": [
+            44.54608296509832,
+            44.97762501705438,
+            45.678457943722606,
+            47.69929207395762,
+            48.41149994172156
+          ],
+          "selected_tool_ids": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "selection_reasons": {
+            "contextgraph-prereq-flat-v6.context7.query-docs": [
+              "Task terms match tool description: documentation, retrieve"
+            ]
+          }
+        },
+        "fastembed_dense_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1758,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.1697920747101307,
+            2.5808749487623572,
+            2.3432079469785094,
+            2.1980840247124434,
+            2.1462090080603957
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.git.git_remote",
+            "contextgraph-external-test.git.git_show"
+          ]
+        },
+        "fastembed_dense_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1758,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.1468339255079627,
+            2.1027909824624658,
+            2.1333330078050494,
+            2.4295420153066516,
+            2.3315000580623746
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.git.git_remote",
+            "contextgraph-external-test.git.git_show"
+          ]
+        },
+        "graph_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-external-test",
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1268,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_expected_ids": [],
+          "retrieval_latency_ms": [
+            53.89891704544425,
+            53.65658295340836,
+            51.39483301900327,
+            51.5884580090642,
+            50.991374999284744
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "selection_reasons": {
+            "contextgraph-external-test.context7.query-docs": [
+              "Task terms match tool description: documentation, retrieve"
+            ],
+            "contextgraph-external-test.context7.resolve-library-id": [
+              "Required prerequisite of contextgraph-external-test.context7.query-docs"
+            ]
+          }
+        },
+        "hybrid_adjacency_snapshot_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1804,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.363624982535839,
+            2.2050830302760005,
+            2.111540990881622,
+            2.0728749223053455,
+            2.046499983407557
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "hybrid_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1804,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.2259170655161142,
+            2.1548750810325146,
+            2.1195829613134265,
+            2.0868340507149696,
+            2.0840420620515943
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "hybrid_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1804,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.048292080871761,
+            2.033957978710532,
+            2.029791008681059,
+            3.1815830152481794,
+            2.134750015102327
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        }
+      },
+      "task": "Retrieve React documentation for server rendering"
+    },
+    {
+      "id": "PHOLD-1",
+      "required_tools": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id"
+      ],
+      "split": "holdout",
+      "strategies": {
+        "bm25_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1985,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            1.0291250655427575,
+            0.9516250574961305,
+            0.9090409148484468,
+            0.8837500354275107,
+            0.8728340035304427
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.append_file",
+            "contextgraph-external-test.filesystem.create_directory",
+            "contextgraph-external-test.filesystem.get_file_info"
+          ]
+        },
+        "bm25_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1985,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.8789160056039691,
+            0.8724170038476586,
+            0.8671249961480498,
+            0.8614589460194111,
+            0.8615410188212991
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.append_file",
+            "contextgraph-external-test.filesystem.create_directory",
+            "contextgraph-external-test.filesystem.get_file_info"
+          ]
+        },
+        "deltas": {
+          "graph_dependency_safe_gain": true,
+          "graph_minus_edge_free_context_tokens": 632,
+          "unrelated_tool_selection_changed": false
+        },
+        "edge_free_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-prereq-flat-v6",
+          "complete_expected_set": false,
+          "context_tokens_cl100k": 636,
+          "dependency_missing": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "dependency_safe": false,
+          "missing_expected_ids": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "retrieval_latency_ms": [
+            45.27608398348093,
+            45.0063330354169,
+            44.987833010964096,
+            44.65883399825543,
+            44.32949994225055
+          ],
+          "selected_tool_ids": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "selection_reasons": {
+            "contextgraph-prereq-flat-v6.context7.query-docs": [
+              "Task terms match tool name/ID: docs",
+              "Task terms match tool description: js, next"
+            ]
+          }
+        },
+        "fastembed_dense_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1982,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.8688330203294754,
+            3.039583913050592,
+            2.8554999735206366,
+            2.7706670807674527,
+            3.7645420525223017
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "fastembed_dense_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1982,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            4.364082938991487,
+            2.6568749453872442,
+            2.489833044819534,
+            2.395208925008774,
+            2.3658749414607882
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "graph_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-external-test",
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1268,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_expected_ids": [],
+          "retrieval_latency_ms": [
+            54.19741594232619,
+            51.77212506532669,
+            51.648208987899125,
+            51.4996669953689,
+            51.89274996519089
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "selection_reasons": {
+            "contextgraph-external-test.context7.query-docs": [
+              "Task terms match tool name/ID: docs",
+              "Task terms match tool description: js, next"
+            ],
+            "contextgraph-external-test.context7.resolve-library-id": [
+              "Required prerequisite of contextgraph-external-test.context7.query-docs"
+            ]
+          }
+        },
+        "hybrid_adjacency_snapshot_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2086,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.4470420321449637,
+            2.382667036727071,
+            2.3503329139202833,
+            2.4277090560644865,
+            2.3986250162124634
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.append_file",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "hybrid_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2086,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.357332967221737,
+            2.3434580070897937,
+            2.6983750285580754,
+            2.59012496098876,
+            2.5027079973369837
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.append_file",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        },
+        "hybrid_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2086,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.392207970842719,
+            2.335083088837564,
+            2.324374974705279,
+            2.3330829571932554,
+            2.3161659482866526
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.append_file",
+            "contextgraph-external-test.filesystem.search_files",
+            "contextgraph-external-test.git.git_remote"
+          ]
+        }
+      },
+      "task": "Look up Next.js docs about routing"
+    },
+    {
+      "id": "PHOLD-2",
+      "required_tools": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id"
+      ],
+      "split": "holdout",
+      "strategies": {
+        "bm25_flat": {
+          "complete_expected_set": false,
+          "context_tokens_cl100k": 1885,
+          "dependency_missing": [
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "dependency_safe": false,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.9799159597605467,
+            0.9193329606205225,
+            0.8921249536797404,
+            0.8782499935477972,
+            0.8674999698996544
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.filesystem.create_directory",
+            "contextgraph-external-test.filesystem.directory_tree",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.git.git_log"
+          ]
+        },
+        "bm25_hydradb_closure": {
+          "complete_expected_set": false,
+          "context_tokens_cl100k": 1885,
+          "dependency_missing": [
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "dependency_safe": false,
+          "missing_dependencies": [
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "retrieval_latency_ms": [
+            0.8756660390645266,
+            0.8807079866528511,
+            0.8663330227136612,
+            0.8670000825077295,
+            0.8364589884877205
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.filesystem.create_directory",
+            "contextgraph-external-test.filesystem.directory_tree",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.git.git_log"
+          ]
+        },
+        "deltas": {
+          "graph_dependency_safe_gain": true,
+          "graph_minus_edge_free_context_tokens": 632,
+          "unrelated_tool_selection_changed": false
+        },
+        "edge_free_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-prereq-flat-v6",
+          "complete_expected_set": false,
+          "context_tokens_cl100k": 636,
+          "dependency_missing": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "dependency_safe": false,
+          "missing_expected_ids": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "retrieval_latency_ms": [
+            44.67274993658066,
+            45.29641708359122,
+            45.01474997960031,
+            44.73324993159622,
+            45.02945800777525
+          ],
+          "selected_tool_ids": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "selection_reasons": {
+            "contextgraph-prereq-flat-v6.context7.query-docs": [
+              "Task terms match tool name/ID: docs"
+            ]
+          }
+        },
+        "fastembed_dense_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1983,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.771583036519587,
+            2.5178749347105622,
+            2.451875014230609,
+            2.4108750512823462,
+            2.4052910739555955
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes"
+          ]
+        },
+        "fastembed_dense_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1983,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.400458906777203,
+            2.3872499587014318,
+            2.7586249634623528,
+            2.560166991315782,
+            2.4612920824438334
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes"
+          ]
+        },
+        "graph_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-external-test",
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1268,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_expected_ids": [],
+          "retrieval_latency_ms": [
+            55.12016697321087,
+            51.84620898216963,
+            51.836083992384374,
+            51.10100004822016,
+            50.964292022399604
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "selection_reasons": {
+            "contextgraph-external-test.context7.query-docs": [
+              "Task terms match tool name/ID: docs"
+            ],
+            "contextgraph-external-test.context7.resolve-library-id": [
+              "Required prerequisite of contextgraph-external-test.context7.query-docs"
+            ]
+          }
+        },
+        "hybrid_adjacency_snapshot_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2155,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.541625057347119,
+            2.4694999447092414,
+            2.427250030450523,
+            2.39091704133898,
+            2.5328330229967833
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.directory_tree",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes"
+          ]
+        },
+        "hybrid_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2155,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.4389160098508,
+            2.417417010292411,
+            2.397834090515971,
+            2.721792086958885,
+            2.660333993844688
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.directory_tree",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes"
+          ]
+        },
+        "hybrid_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2155,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.6492089964449406,
+            2.54716700874269,
+            2.455459092743695,
+            2.4213340366259217,
+            2.3924579145386815
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.directory_tree",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes"
+          ]
+        }
+      },
+      "task": "Get ORM docs for SQLAlchemy eager loading"
+    },
+    {
+      "id": "PHOLD-3",
+      "required_tools": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id"
+      ],
+      "split": "holdout",
+      "strategies": {
+        "bm25_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2161,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.9852079674601555,
+            0.9290000889450312,
+            0.9101249743252993,
+            0.895625096745789,
+            0.8866660064086318
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes",
+            "contextgraph-external-test.filesystem.search_files"
+          ]
+        },
+        "bm25_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2161,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.8884160779416561,
+            0.8796249749138951,
+            0.8702089544385672,
+            0.8670410607010126,
+            0.8335420861840248
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes",
+            "contextgraph-external-test.filesystem.search_files"
+          ]
+        },
+        "deltas": {
+          "graph_dependency_safe_gain": true,
+          "graph_minus_edge_free_context_tokens": 632,
+          "unrelated_tool_selection_changed": false
+        },
+        "edge_free_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-prereq-flat-v6",
+          "complete_expected_set": false,
+          "context_tokens_cl100k": 636,
+          "dependency_missing": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "dependency_safe": false,
+          "missing_expected_ids": [
+            "contextgraph-prereq-flat-v6.context7.resolve-library-id"
+          ],
+          "retrieval_latency_ms": [
+            45.35141703672707,
+            46.79579194635153,
+            45.2194589888677,
+            44.54324999824166,
+            44.60666701197624
+          ],
+          "selected_tool_ids": [
+            "contextgraph-prereq-flat-v6.context7.query-docs"
+          ],
+          "selection_reasons": {
+            "contextgraph-prereq-flat-v6.context7.query-docs": [
+              "Task terms match tool name/ID: docs",
+              "Task terms match tool description: use"
+            ]
+          }
+        },
+        "fastembed_dense_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1954,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.485583070665598,
+            2.894165925681591,
+            2.5843330658972263,
+            2.5121249491348863,
+            2.522375085391104
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.read_multiple_files",
+            "contextgraph-external-test.git.git_branch"
+          ]
+        },
+        "fastembed_dense_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1954,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.527083968743682,
+            2.4424580624327064,
+            2.56470893509686,
+            2.4966669734567404,
+            2.420124947093427
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.get_file_info",
+            "contextgraph-external-test.filesystem.read_multiple_files",
+            "contextgraph-external-test.git.git_branch"
+          ]
+        },
+        "graph_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-external-test",
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1268,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_expected_ids": [],
+          "retrieval_latency_ms": [
+            53.28462494071573,
+            51.85204197186977,
+            51.82199995033443,
+            51.45879101473838,
+            51.19729193393141
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "selection_reasons": {
+            "contextgraph-external-test.context7.query-docs": [
+              "Task terms match tool name/ID: docs",
+              "Task terms match tool description: use"
+            ],
+            "contextgraph-external-test.context7.resolve-library-id": [
+              "Required prerequisite of contextgraph-external-test.context7.query-docs"
+            ]
+          }
+        },
+        "hybrid_adjacency_snapshot_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2001,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.4757080245763063,
+            2.4015000090003014,
+            2.392416005022824,
+            2.3744580103084445,
+            2.371500013396144
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes",
+            "contextgraph-external-test.filesystem.read_multiple_files"
+          ]
+        },
+        "hybrid_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2001,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.4335829075425863,
+            2.4069170467555523,
+            2.387540997005999,
+            2.7171249967068434,
+            2.4883750593289733
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes",
+            "contextgraph-external-test.filesystem.read_multiple_files"
+          ]
+        },
+        "hybrid_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 2001,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.8476250590756536,
+            2.597333979792893,
+            2.491166931577027,
+            2.4308329448103905,
+            2.409790991805494
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes",
+            "contextgraph-external-test.filesystem.read_multiple_files"
+          ]
+        }
+      },
+      "task": "Use the docs lookup for FastAPI request validation"
+    },
+    {
+      "id": "CONTROL-1",
+      "required_tools": [
+        "contextgraph-external-test.git.git_branch"
+      ],
+      "split": "negative_control",
+      "strategies": {
+        "bm25_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 899,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.9810830233618617,
+            0.9286669082939625,
+            0.8975419914349914,
+            0.8876670617610216,
+            0.8788749109953642
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_checkout",
+            "contextgraph-external-test.git.git_diff"
+          ]
+        },
+        "bm25_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 899,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            0.8861670503392816,
+            0.8774580201134086,
+            0.8834999753162265,
+            0.8666659705340862,
+            0.8459580130875111
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_checkout",
+            "contextgraph-external-test.git.git_diff"
+          ]
+        },
+        "deltas": {
+          "graph_dependency_safe_gain": false,
+          "graph_minus_edge_free_context_tokens": -45,
+          "unrelated_tool_selection_changed": false
+        },
+        "edge_free_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-prereq-flat-v6.filesystem.list_allowed_directories",
+            "contextgraph-prereq-flat-v6.filesystem.list_directory",
+            "contextgraph-prereq-flat-v6.filesystem.list_directory_with_sizes",
+            "contextgraph-prereq-flat-v6.git.git_branch",
+            "contextgraph-prereq-flat-v6.git.git_remote"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-prereq-flat-v6",
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1106,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_expected_ids": [],
+          "retrieval_latency_ms": [
+            44.8797499993816,
+            45.67541601136327,
+            45.36250000819564,
+            44.778541079722345,
+            45.138832996599376
+          ],
+          "selected_tool_ids": [
+            "contextgraph-prereq-flat-v6.filesystem.list_allowed_directories",
+            "contextgraph-prereq-flat-v6.filesystem.list_directory",
+            "contextgraph-prereq-flat-v6.filesystem.list_directory_with_sizes",
+            "contextgraph-prereq-flat-v6.git.git_branch",
+            "contextgraph-prereq-flat-v6.git.git_remote"
+          ],
+          "selection_reasons": {
+            "contextgraph-prereq-flat-v6.filesystem.list_allowed_directories": [
+              "Task terms match tool name/ID: list",
+              "Task terms match tool description: available, list"
+            ],
+            "contextgraph-prereq-flat-v6.filesystem.list_directory": [
+              "Task terms match tool name/ID: list",
+              "Task terms match tool description: list"
+            ],
+            "contextgraph-prereq-flat-v6.filesystem.list_directory_with_sizes": [
+              "Task terms match tool name/ID: list",
+              "Task terms match tool description: list"
+            ],
+            "contextgraph-prereq-flat-v6.git.git_branch": [
+              "Task terms match tool name/ID: git",
+              "Task terms match tool description: branche, git, list"
+            ],
+            "contextgraph-prereq-flat-v6.git.git_remote": [
+              "Task terms match tool name/ID: git",
+              "Task terms match tool description: git, list"
+            ]
+          }
+        },
+        "fastembed_dense_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 785,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.1632909774780273,
+            2.3738329764455557,
+            2.353082993067801,
+            2.239624969661236,
+            2.159666968509555
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_create_branch",
+            "contextgraph-external-test.git.git_diff",
+            "contextgraph-external-test.git.git_show",
+            "contextgraph-external-test.git.git_status"
+          ]
+        },
+        "fastembed_dense_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 785,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.125167055055499,
+            2.096167067065835,
+            2.074875053949654,
+            2.0743749337270856,
+            2.1503749303519726
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_create_branch",
+            "contextgraph-external-test.git.git_diff",
+            "contextgraph-external-test.git.git_show",
+            "contextgraph-external-test.git.git_status"
+          ]
+        },
+        "graph_catalog": {
+          "adjacency_missing": [],
+          "adjacency_snapshot_matches_api": true,
+          "adjacency_snapshot_selected": [
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes",
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_remote"
+          ],
+          "api_complete": true,
+          "catalog": "contextgraph-external-test",
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 1061,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_expected_ids": [],
+          "retrieval_latency_ms": [
+            53.750458057038486,
+            51.72120803035796,
+            51.850957912392914,
+            51.13962490577251,
+            50.90508400462568
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes",
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_remote"
+          ],
+          "selection_reasons": {
+            "contextgraph-external-test.filesystem.list_allowed_directories": [
+              "Task terms match tool name/ID: list",
+              "Task terms match tool description: available, list"
+            ],
+            "contextgraph-external-test.filesystem.list_directory": [
+              "Task terms match tool name/ID: list",
+              "Task terms match tool description: list"
+            ],
+            "contextgraph-external-test.filesystem.list_directory_with_sizes": [
+              "Task terms match tool name/ID: list",
+              "Task terms match tool description: list"
+            ],
+            "contextgraph-external-test.git.git_branch": [
+              "Task terms match tool name/ID: git",
+              "Task terms match tool description: branche, git, list"
+            ],
+            "contextgraph-external-test.git.git_remote": [
+              "Task terms match tool name/ID: git",
+              "Task terms match tool description: git, list"
+            ]
+          }
+        },
+        "hybrid_adjacency_snapshot_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 844,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.058333018794656,
+            2.053292002528906,
+            2.6403749361634254,
+            2.3029169533401728,
+            2.139125019311905
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_checkout",
+            "contextgraph-external-test.git.git_create_branch",
+            "contextgraph-external-test.git.git_diff"
+          ]
+        },
+        "hybrid_flat": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 844,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.127291983924806,
+            2.081915969029069,
+            2.052708063274622,
+            2.0593750523403287,
+            2.047999994829297
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_checkout",
+            "contextgraph-external-test.git.git_create_branch",
+            "contextgraph-external-test.git.git_diff"
+          ]
+        },
+        "hybrid_hydradb_closure": {
+          "complete_expected_set": true,
+          "context_tokens_cl100k": 844,
+          "dependency_missing": [],
+          "dependency_safe": true,
+          "missing_dependencies": [],
+          "retrieval_latency_ms": [
+            2.1257500629872084,
+            2.080957987345755,
+            2.0538339158520103,
+            2.0527089945971966,
+            2.2826659260317683
+          ],
+          "selected_tool_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_checkout",
+            "contextgraph-external-test.git.git_create_branch",
+            "contextgraph-external-test.git.git_diff"
+          ]
+        }
+      },
+      "task": "List the available Git branches"
+    }
+  ],
+  "real_agent": false,
+  "repeats_per_task": 5,
+  "source_catalog": "contextgraph-external-test",
+  "summary": {
+    "bm25_flat": {
+      "dependency_safety_rate_on_prerequisite_tasks": 0.8333333333333334,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 0.8571428571428571,
+      "mean_context_tokens": 1954.7142857142858,
+      "retrieval_latency_p50_ms": 0.9090409148484468,
+      "retrieval_latency_p95_ms": 0.9997920133173466,
+      "tasks": 7
+    },
+    "bm25_hydradb_closure": {
+      "dependency_safety_rate_on_prerequisite_tasks": 0.8333333333333334,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 0.8571428571428571,
+      "mean_context_tokens": 1954.7142857142858,
+      "retrieval_latency_p50_ms": 0.8671249961480498,
+      "retrieval_latency_p95_ms": 0.9056250564754009,
+      "tasks": 7
+    },
+    "edge_free_catalog": {
+      "dependency_safety_rate_on_prerequisite_tasks": 0,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 0.14285714285714285,
+      "mean_context_tokens": 703.1428571428571,
+      "retrieval_latency_p50_ms": 44.987833010964096,
+      "retrieval_latency_p95_ms": 46.79579194635153,
+      "tasks": 7
+    },
+    "fastembed_dense_flat": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1794.857142857143,
+      "retrieval_latency_p50_ms": 2.4108750512823462,
+      "retrieval_latency_p95_ms": 2.894165925681591,
+      "tasks": 7
+    },
+    "fastembed_dense_hydradb_closure": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1794.857142857143,
+      "retrieval_latency_p50_ms": 2.395208925008774,
+      "retrieval_latency_p95_ms": 2.7199999894946814,
+      "tasks": 7
+    },
+    "graph_catalog": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1238.4285714285713,
+      "retrieval_latency_p50_ms": 51.740707946009934,
+      "retrieval_latency_p95_ms": 54.75283297710121,
+      "tasks": 7
+    },
+    "hybrid_adjacency_snapshot_closure": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1880.4285714285713,
+      "retrieval_latency_p50_ms": 2.392416005022824,
+      "retrieval_latency_p95_ms": 2.597999991849065,
+      "tasks": 7
+    },
+    "hybrid_flat": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1880.4285714285713,
+      "retrieval_latency_p50_ms": 2.387540997005999,
+      "retrieval_latency_p95_ms": 2.721792086958885,
+      "tasks": 7
+    },
+    "hybrid_hydradb_closure": {
+      "dependency_safety_rate_on_prerequisite_tasks": 1,
+      "dependency_tasks": 6,
+      "expected_complete_rate_dependency_and_control": 1,
+      "mean_context_tokens": 1880.4285714285713,
+      "retrieval_latency_p50_ms": 2.324374974705279,
+      "retrieval_latency_p95_ms": 2.6492089964449406,
+      "tasks": 7
+    },
+    "paired_effect": {
+      "all_graph_routes_match_adjacency_snapshot": true,
+      "all_unrelated_graph_routes_match_adjacency_snapshot": true,
+      "dependency_cases": 6,
+      "edge_free_dependency_safe_cases": 0,
+      "graph_dependency_safe_cases": 6,
+      "mean_dependency_context_delta_tokens": 632,
+      "negative_control_graph_equals_edge_free": true,
+      "prerequisite_added_by_graph_cases": 6
+    }
+  },
+  "tools_executed": false,
+  "verified_edge": [
+    "contextgraph-external-test.context7.query-docs",
+    "contextgraph-external-test.context7.resolve-library-id",
+    "DEPENDS_ON"
+  ]
+}

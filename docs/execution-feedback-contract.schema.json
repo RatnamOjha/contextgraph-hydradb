@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contextgraph.dev/schemas/execution-feedback-contract.v1.json",
+  "title": "ContextGraph verified execution feedback event",
+  "description": "A reviewable record for proposing soft retrieval preferences. It is not a dependency declaration and must not mutate DEPENDS_ON.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "occurred_at", "task_context", "catalog", "retrieval", "verification", "execution", "failure_attribution", "proposed_preference", "evaluation", "rollback"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "task_context": {
+      "type": "object", "additionalProperties": false, "required": ["task_text", "task_hash"],
+      "properties": {"task_text": {"type": "string"}, "task_hash": {"type": "string"}, "entities": {"type": "array", "items": {"type": "string"}}, "known_tool_ids": {"type": "array", "items": {"type": "string"}}}
+    },
+    "catalog": {"type": "object", "additionalProperties": false, "required": ["catalog_id", "version"], "properties": {"catalog_id": {"type": "string"}, "version": {"type": "string"}}},
+    "retrieval": {
+      "type": "object", "additionalProperties": false, "required": ["strategy", "candidates", "selected_tool_ids"],
+      "properties": {"strategy": {"type": "string"}, "candidates": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["tool_id", "rank", "score"], "properties": {"tool_id": {"type": "string"}, "rank": {"type": "integer", "minimum": 1}, "score": {"type": "number"}}}}, "selected_tool_ids": {"type": "array", "items": {"type": "string"}}}
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false, "required": ["independent", "missing_tool_evidence", "verifier"],
+      "properties": {"independent": {"type": "boolean"}, "verifier": {"type": "string"}, "missing_tool_evidence": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["tool_id", "evidence_ref"], "properties": {"tool_id": {"type": "string"}, "evidence_ref": {"type": "string"}, "reviewer": {"type": ["string", "null"]}}}}
+    },
+    "execution": {
+      "type": "object", "additionalProperties": false, "required": ["attempted", "failures"],
+      "properties": {"attempted": {"type": "boolean"}, "failures": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["tool_id", "error_class", "evidence_ref"], "properties": {"tool_id": {"type": "string"}, "error_class": {"type": "string"}, "evidence_ref": {"type": "string"}}}}
+    },
+    "failure_attribution": {"type": "object", "additionalProperties": false, "required": ["category", "confidence", "evidence_ref"], "properties": {"category": {"enum": ["candidate_generation", "ranking", "dependency", "tool_execution", "input_validation", "label_ambiguity", "unknown"]}, "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "evidence_ref": {"type": "string"}}},
+    "proposed_preference": {"type": ["object", "null"], "additionalProperties": false, "required": ["tool_id", "task_feature", "weight", "hard_dependency"], "properties": {"tool_id": {"type": "string"}, "task_feature": {"type": "string"}, "weight": {"type": "number", "minimum": -1, "maximum": 1}, "hard_dependency": {"const": false}}},
+    "evaluation": {"type": "object", "additionalProperties": false, "required": ["status", "dataset_hash", "result_ref"], "properties": {"status": {"enum": ["pending", "passed", "failed", "not_run"]}, "dataset_hash": {"type": ["string", "null"]}, "result_ref": {"type": ["string", "null"]}}},
+    "rollback": {"type": "object", "additionalProperties": false, "required": ["status", "rollback_ref"], "properties": {"status": {"enum": ["not_needed", "available", "completed", "failed"]}, "rollback_ref": {"type": ["string", "null"]}}
+  }
+}

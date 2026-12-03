@@ -1,0 +1,3014 @@
+{
+  "diagnosed_ids": [
+    "H01",
+    "H02",
+    "H05",
+    "H07",
+    "H09",
+    "H11",
+    "H14",
+    "H15"
+  ],
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "rows": [
+    {
+      "candidate_reconstruction": {
+        "bm25": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 2,
+              "rank_after_static_threshold": 2,
+              "score": 8.203489123322294,
+              "tool_id": "contextgraph-external-test.filesystem.append_file",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 8.82691236586091,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 2,
+              "score": 8.203489123322294,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            },
+            {
+              "rank": 3,
+              "score": 7.650285091104564,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory"
+            },
+            {
+              "rank": 4,
+              "score": 6.696346319569033,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 5,
+              "score": 6.608876183430554,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            },
+            {
+              "rank": 6,
+              "score": 6.303193642642443,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 7,
+              "score": 6.260913003154724,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            },
+            {
+              "rank": 8,
+              "score": 5.755535092238307,
+              "tool_id": "contextgraph-external-test.git.git_add"
+            }
+          ]
+        },
+        "dense": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 1,
+              "rank_after_static_threshold": 1,
+              "score": 0.3299386501312256,
+              "tool_id": "contextgraph-external-test.filesystem.append_file",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.3299386501312256,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            },
+            {
+              "rank": 2,
+              "score": 0.2582210898399353,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 3,
+              "score": 0.21464243531227112,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 4,
+              "score": 0.2088514268398285,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            },
+            {
+              "rank": 5,
+              "score": 0.20438319444656372,
+              "tool_id": "contextgraph-external-test.filesystem.read_file"
+            },
+            {
+              "rank": 6,
+              "score": 0.2004348635673523,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 7,
+              "score": 0.1967458426952362,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            },
+            {
+              "rank": 8,
+              "score": 0.193058043718338,
+              "tool_id": "contextgraph-external-test.git.git_log"
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 1,
+              "rank_after_static_threshold": 1,
+              "score": 0.03252247488101534,
+              "tool_id": "contextgraph-external-test.filesystem.append_file",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.03252247488101534,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            },
+            {
+              "rank": 2,
+              "score": 0.03252247488101534,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 3,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory"
+            },
+            {
+              "rank": 4,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 5,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 6,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            },
+            {
+              "rank": 7,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            },
+            {
+              "rank": 8,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.filesystem.read_file"
+            }
+          ]
+        },
+        "static": {
+          "cutoff": 4.944368495178495,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 4,
+              "rank_after_static_threshold": null,
+              "score": 4.5769825237775965,
+              "tool_id": "contextgraph-external-test.filesystem.append_file",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "score truncation: below 0.65 relative threshold",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": 4,
+              "score": 4.5769825237775965,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 7.60672076181307,
+              "tool_id": "contextgraph-external-test.git.git_add"
+            },
+            {
+              "rank": 2,
+              "score": 6.38978203861758,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory"
+            },
+            {
+              "rank": 3,
+              "score": 4.88108135485872,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 4,
+              "score": 4.5769825237775965,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            },
+            {
+              "rank": 5,
+              "score": 4.361220969438762,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 6,
+              "score": 4.145459415099926,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            },
+            {
+              "rank": 7,
+              "score": 3.841360584018802,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            },
+            {
+              "rank": 8,
+              "score": 2.548421454598778,
+              "tool_id": "contextgraph-external-test.git.git_log"
+            }
+          ]
+        }
+      },
+      "existing_trace_selections": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.list_directory"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.list_directory"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.git.git_add"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "full_catalog": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.create_directory",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.list_directory_with_sizes",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_media_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_add",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote",
+          "contextgraph-external-test.git.git_reset",
+          "contextgraph-external-test.git.git_show",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ]
+      },
+      "expected_tool_ids": [
+        "contextgraph-external-test.filesystem.append_file"
+      ],
+      "historical_trace_misses": {
+        "bm25_dense_rrf": [],
+        "bm25_edge_closure": [],
+        "bm25_flat": [],
+        "contextgraph_static": [
+          "contextgraph-external-test.filesystem.append_file"
+        ],
+        "fastembed_dense_local": [],
+        "fastembed_edge_closure": [],
+        "full_catalog": [],
+        "hybrid_adjacency_snapshot": [],
+        "hybrid_hydradb_edges": []
+      },
+      "id": "H01",
+      "label_or_description_review_flags": {
+        "description_flags": [],
+        "possible_label_ambiguity": "Labels are assistant-authored, not independently human-verified; exact tool-label exclusivity has not been externally adjudicated."
+      },
+      "task": "Add one line to the end of the sandbox notes without replacing what's there."
+    },
+    {
+      "candidate_reconstruction": {
+        "bm25": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 14,
+              "rank_after_static_threshold": 14,
+              "score": 0.7663947332853323,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 14,
+              "rank_before_cutoff": 14,
+              "score": 0.7663947332853323,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 6.265309574372639,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            },
+            {
+              "rank": 2,
+              "score": 4.819363429387405,
+              "tool_id": "contextgraph-external-test.filesystem.move_file"
+            },
+            {
+              "rank": 3,
+              "score": 2.8171947312662375,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 4,
+              "score": 2.4472018657677443,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 5,
+              "score": 2.2184449302403384,
+              "tool_id": "contextgraph-external-test.filesystem.directory_tree"
+            },
+            {
+              "rank": 6,
+              "score": 2.191481015034423,
+              "tool_id": "contextgraph-external-test.git.git_remote"
+            },
+            {
+              "rank": 7,
+              "score": 2.1103306189791304,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 8,
+              "score": 2.0617390461585603,
+              "tool_id": "contextgraph-external-test.filesystem.create_directory"
+            }
+          ]
+        },
+        "dense": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 6,
+              "rank_after_static_threshold": 6,
+              "score": 0.25448793172836304,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 6,
+              "rank_before_cutoff": 6,
+              "score": 0.25448793172836304,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.31176480650901794,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            },
+            {
+              "rank": 2,
+              "score": 0.30613452196121216,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 3,
+              "score": 0.2959721088409424,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 4,
+              "score": 0.2675374150276184,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 5,
+              "score": 0.2637493908405304,
+              "tool_id": "contextgraph-external-test.filesystem.read_file"
+            },
+            {
+              "rank": 6,
+              "score": 0.25448793172836304,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            },
+            {
+              "rank": 7,
+              "score": 0.2539767622947693,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            },
+            {
+              "rank": 8,
+              "score": 0.2532675266265869,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": false,
+              "rank": null,
+              "rank_after_static_threshold": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "candidate generation: relevance score is zero",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.03149801587301587,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 2,
+              "score": 0.01639344262295082,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            },
+            {
+              "rank": 3,
+              "score": 0.01639344262295082,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            },
+            {
+              "rank": 4,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 5,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.filesystem.move_file"
+            },
+            {
+              "rank": 6,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 7,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 8,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.filesystem.directory_tree"
+            }
+          ]
+        },
+        "static": {
+          "cutoff": 1.854138185691936,
+          "expected": [
+            {
+              "positive_candidate": false,
+              "rank": null,
+              "rank_after_static_threshold": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "candidate generation: static lexical score is zero",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 2.8525202856799012,
+              "tool_id": "contextgraph-external-test.filesystem.move_file"
+            },
+            {
+              "rank": 2,
+              "score": 2.8525202856799012,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            }
+          ]
+        }
+      },
+      "existing_trace_selections": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.search_files"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.search_files"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.search_files"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.search_files"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "full_catalog": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.create_directory",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.list_directory_with_sizes",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_media_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_add",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote",
+          "contextgraph-external-test.git.git_reset",
+          "contextgraph-external-test.git.git_show",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.search_files"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.search_files"
+        ]
+      },
+      "expected_tool_ids": [
+        "contextgraph-external-test.filesystem.copy_file"
+      ],
+      "historical_trace_misses": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.filesystem.copy_file"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.filesystem.copy_file"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.filesystem.copy_file"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.filesystem.copy_file"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.filesystem.copy_file"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.filesystem.copy_file"
+        ],
+        "full_catalog": [],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.filesystem.copy_file"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.filesystem.copy_file"
+        ]
+      },
+      "id": "H02",
+      "label_or_description_review_flags": {
+        "description_flags": [
+          {
+            "description": "Copy a file to a new location, without reading its content into the conversation. Copies one regular file, keeping its permissions and modification time; directories are not copied. If the destination exists, the operation will fail: it never overwrites. Both source and destination must be within allowed directories.",
+            "possible_description_quality_issue": "low task-vocabulary overlap",
+            "shared_task_terms": [],
+            "tool_id": "contextgraph-external-test.filesystem.copy_file"
+          }
+        ],
+        "possible_label_ambiguity": "Labels are assistant-authored, not independently human-verified; exact tool-label exclusivity has not been externally adjudicated."
+      },
+      "task": "Duplicate the sample README under a second filename in the same workspace."
+    },
+    {
+      "candidate_reconstruction": {
+        "bm25": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 12,
+              "rank_after_static_threshold": 12,
+              "score": 2.0642987226788563,
+              "tool_id": "contextgraph-external-test.filesystem.write_file",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 12,
+              "rank_before_cutoff": 12,
+              "score": 2.0642987226788563,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 5.578449713257415,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 2,
+              "score": 4.837828934688558,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 3,
+              "score": 4.744117565793858,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            },
+            {
+              "rank": 4,
+              "score": 4.55652041854894,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 5,
+              "score": 4.520111487265353,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            },
+            {
+              "rank": 6,
+              "score": 4.436116173602766,
+              "tool_id": "contextgraph-external-test.filesystem.directory_tree"
+            },
+            {
+              "rank": 7,
+              "score": 3.974351184418863,
+              "tool_id": "contextgraph-external-test.filesystem.read_file"
+            },
+            {
+              "rank": 8,
+              "score": 3.1767765822464966,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            }
+          ]
+        },
+        "dense": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 5,
+              "rank_after_static_threshold": 5,
+              "score": 0.2740541696548462,
+              "tool_id": "contextgraph-external-test.filesystem.write_file",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.3881657123565674,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 2,
+              "score": 0.31311237812042236,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 3,
+              "score": 0.3024393320083618,
+              "tool_id": "contextgraph-external-test.filesystem.read_file"
+            },
+            {
+              "rank": 4,
+              "score": 0.3014358580112457,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            },
+            {
+              "rank": 5,
+              "score": 0.2740541696548462,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            },
+            {
+              "rank": 6,
+              "score": 0.23296496272087097,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 7,
+              "score": 0.22886791825294495,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            },
+            {
+              "rank": 8,
+              "score": 0.22696234285831451,
+              "tool_id": "contextgraph-external-test.git.git_commit"
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 7,
+              "rank_after_static_threshold": 7,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.filesystem.write_file",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 7,
+              "rank_before_cutoff": 7,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.03278688524590164,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 2,
+              "score": 0.031754032258064516,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 3,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 4,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.read_file"
+            },
+            {
+              "rank": 5,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            },
+            {
+              "rank": 6,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            },
+            {
+              "rank": 7,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            },
+            {
+              "rank": 8,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            }
+          ]
+        },
+        "static": {
+          "cutoff": 3.1541381856919357,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 11,
+              "rank_after_static_threshold": 11,
+              "score": 3.50870068375886,
+              "tool_id": "contextgraph-external-test.filesystem.write_file",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation after static score threshold",
+              "rank_after_static_threshold": 11,
+              "rank_before_cutoff": 11,
+              "score": 3.50870068375886,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 4.852520285679901,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 2,
+              "score": 4.852520285679901,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 3,
+              "score": 3.50870068375886,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            },
+            {
+              "rank": 4,
+              "score": 3.50870068375886,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            },
+            {
+              "rank": 5,
+              "score": 3.50870068375886,
+              "tool_id": "contextgraph-external-test.filesystem.get_file_info"
+            },
+            {
+              "rank": 6,
+              "score": 3.50870068375886,
+              "tool_id": "contextgraph-external-test.filesystem.read_file"
+            },
+            {
+              "rank": 7,
+              "score": 3.50870068375886,
+              "tool_id": "contextgraph-external-test.filesystem.read_media_file"
+            },
+            {
+              "rank": 8,
+              "score": 3.50870068375886,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            }
+          ]
+        }
+      },
+      "existing_trace_selections": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.get_file_info"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.write_file"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.write_file"
+        ],
+        "full_catalog": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.create_directory",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.list_directory_with_sizes",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_media_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_add",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote",
+          "contextgraph-external-test.git.git_reset",
+          "contextgraph-external-test.git.git_show",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ]
+      },
+      "expected_tool_ids": [
+        "contextgraph-external-test.filesystem.write_file"
+      ],
+      "historical_trace_misses": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.filesystem.write_file"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.filesystem.write_file"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.filesystem.write_file"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.filesystem.write_file"
+        ],
+        "fastembed_dense_local": [],
+        "fastembed_edge_closure": [],
+        "full_catalog": [],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.filesystem.write_file"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.filesystem.write_file"
+        ]
+      },
+      "id": "H05",
+      "label_or_description_review_flags": {
+        "description_flags": [
+          {
+            "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories.",
+            "possible_description_quality_issue": "low task-vocabulary overlap",
+            "shared_task_terms": [
+              "content"
+            ],
+            "tool_id": "contextgraph-external-test.filesystem.write_file"
+          }
+        ],
+        "possible_label_ambiguity": "Labels are assistant-authored, not independently human-verified; exact tool-label exclusivity has not been externally adjudicated."
+      },
+      "task": "Replace the contents of notes.txt with a short test sentence."
+    },
+    {
+      "candidate_reconstruction": {
+        "bm25": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 20,
+              "rank_after_static_threshold": 20,
+              "score": 0.7534030743349864,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 20,
+              "rank_before_cutoff": 20,
+              "score": 0.7534030743349864,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 7.275966355915109,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 2,
+              "score": 6.504235618115819,
+              "tool_id": "contextgraph-external-test.filesystem.move_file"
+            },
+            {
+              "rank": 3,
+              "score": 6.048662337761266,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 4,
+              "score": 6.039034704139756,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 5,
+              "score": 4.025868433406838,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 6,
+              "score": 3.629240901897024,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 7,
+              "score": 3.6024652209758674,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            },
+            {
+              "rank": 8,
+              "score": 3.2956784433029513,
+              "tool_id": "contextgraph-external-test.filesystem.read_file"
+            }
+          ]
+        },
+        "dense": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 3,
+              "rank_after_static_threshold": 3,
+              "score": 0.1844377964735031,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.31892910599708557,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 2,
+              "score": 0.280271053314209,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 3,
+              "score": 0.1844377964735031,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            },
+            {
+              "rank": 4,
+              "score": 0.17430105805397034,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 5,
+              "score": 0.16963396966457367,
+              "tool_id": "contextgraph-external-test.filesystem.get_file_info"
+            },
+            {
+              "rank": 6,
+              "score": 0.16121825575828552,
+              "tool_id": "contextgraph-external-test.git.git_remote"
+            },
+            {
+              "rank": 7,
+              "score": 0.15791821479797363,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            },
+            {
+              "rank": 8,
+              "score": 0.15519531071186066,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 6,
+              "rank_after_static_threshold": 6,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 6,
+              "rank_before_cutoff": 6,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.032018442622950824,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 2,
+              "score": 0.03177805800756621,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 3,
+              "score": 0.031754032258064516,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 4,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.filesystem.move_file"
+            },
+            {
+              "rank": 5,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 6,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            },
+            {
+              "rank": 7,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.filesystem.get_file_info"
+            }
+          ]
+        },
+        "static": {
+          "cutoff": 6.2156668201741665,
+          "expected": [
+            {
+              "positive_candidate": false,
+              "rank": null,
+              "rank_after_static_threshold": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "candidate generation: static lexical score is zero",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 9.562564338729487,
+              "tool_id": "contextgraph-external-test.filesystem.read_text_file"
+            },
+            {
+              "rank": 2,
+              "score": 5.096842909197556,
+              "tool_id": "contextgraph-external-test.filesystem.move_file"
+            },
+            {
+              "rank": 3,
+              "score": 2.8525202856799012,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 4,
+              "score": 2.548421454598778,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            },
+            {
+              "rank": 5,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            },
+            {
+              "rank": 6,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 7,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            },
+            {
+              "rank": 8,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.filesystem.read_file"
+            }
+          ]
+        }
+      },
+      "existing_trace_selections": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "full_catalog": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.create_directory",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.list_directory_with_sizes",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_media_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_add",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote",
+          "contextgraph-external-test.git.git_reset",
+          "contextgraph-external-test.git.git_show",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_text_file"
+        ]
+      },
+      "expected_tool_ids": [
+        "contextgraph-external-test.filesystem.read_multiple_files"
+      ],
+      "historical_trace_misses": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.filesystem.read_multiple_files"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.filesystem.read_multiple_files"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.filesystem.read_multiple_files"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.filesystem.read_multiple_files"
+        ],
+        "fastembed_dense_local": [],
+        "fastembed_edge_closure": [],
+        "full_catalog": [],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.filesystem.read_multiple_files"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.filesystem.read_multiple_files"
+        ]
+      },
+      "id": "H07",
+      "label_or_description_review_flags": {
+        "description_flags": [
+          {
+            "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.",
+            "possible_description_quality_issue": "low task-vocabulary overlap",
+            "shared_task_terms": [],
+            "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+          }
+        ],
+        "possible_label_ambiguity": "Labels are assistant-authored, not independently human-verified; exact tool-label exclusivity has not been externally adjudicated."
+      },
+      "task": "Collect the text from both sandbox documents in a single response."
+    },
+    {
+      "candidate_reconstruction": {
+        "bm25": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 3,
+              "rank_after_static_threshold": 3,
+              "score": 7.91265755490989,
+              "tool_id": "contextgraph-external-test.git.git_branch",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 10.101697729242574,
+              "tool_id": "contextgraph-external-test.filesystem.list_allowed_directories"
+            },
+            {
+              "rank": 2,
+              "score": 8.117888405018604,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            },
+            {
+              "rank": 3,
+              "score": 7.91265755490989,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 4,
+              "score": 6.197071186742966,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 5,
+              "score": 6.1300071110735574,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 6,
+              "score": 5.727070310766677,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            },
+            {
+              "rank": 7,
+              "score": 4.304503297252558,
+              "tool_id": "contextgraph-external-test.filesystem.directory_tree"
+            },
+            {
+              "rank": 8,
+              "score": 3.8395213641696206,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory"
+            }
+          ]
+        },
+        "dense": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 3,
+              "rank_after_static_threshold": 3,
+              "score": 0.36387768387794495,
+              "tool_id": "contextgraph-external-test.git.git_branch",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.426178902387619,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            },
+            {
+              "rank": 2,
+              "score": 0.379355251789093,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 3,
+              "score": 0.36387768387794495,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 4,
+              "score": 0.29915791749954224,
+              "tool_id": "contextgraph-external-test.git.git_diff"
+            },
+            {
+              "rank": 5,
+              "score": 0.2816469073295593,
+              "tool_id": "contextgraph-external-test.git.git_status"
+            },
+            {
+              "rank": 6,
+              "score": 0.24958278238773346,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            },
+            {
+              "rank": 7,
+              "score": 0.24575796723365784,
+              "tool_id": "contextgraph-external-test.git.git_remote"
+            },
+            {
+              "rank": 8,
+              "score": 0.23802387714385986,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 2,
+              "rank_after_static_threshold": 2,
+              "score": 0.031746031746031744,
+              "tool_id": "contextgraph-external-test.git.git_branch",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.03252247488101534,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            },
+            {
+              "rank": 2,
+              "score": 0.031746031746031744,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 3,
+              "score": 0.01639344262295082,
+              "tool_id": "contextgraph-external-test.filesystem.list_allowed_directories"
+            },
+            {
+              "rank": 4,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 5,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 6,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.git.git_diff"
+            },
+            {
+              "rank": 7,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 8,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.git.git_status"
+            }
+          ]
+        },
+        "static": {
+          "cutoff": 6.491211160365391,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 6,
+              "rank_after_static_threshold": null,
+              "score": 4.361220969438761,
+              "tool_id": "contextgraph-external-test.git.git_branch",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "score truncation: below 0.65 relative threshold",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": 6,
+              "score": 4.361220969438761,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 9.986478708254447,
+              "tool_id": "contextgraph-external-test.filesystem.list_allowed_directories"
+            },
+            {
+              "rank": 2,
+              "score": 9.939380662073011,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            },
+            {
+              "rank": 3,
+              "score": 9.466618322834488,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            },
+            {
+              "rank": 4,
+              "score": 7.4380572536556695,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory"
+            },
+            {
+              "rank": 5,
+              "score": 4.5769825237775965,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 6,
+              "score": 4.361220969438761,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 7,
+              "score": 2.332659900259942,
+              "tool_id": "contextgraph-external-test.git.git_diff"
+            },
+            {
+              "rank": 8,
+              "score": 2.028561069178819,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            }
+          ]
+        }
+      },
+      "existing_trace_selections": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_create_branch"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.list_directory_with_sizes",
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "full_catalog": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.create_directory",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.list_directory_with_sizes",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_media_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_add",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote",
+          "contextgraph-external-test.git.git_reset",
+          "contextgraph-external-test.git.git_show",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_create_branch"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_create_branch"
+        ]
+      },
+      "expected_tool_ids": [
+        "contextgraph-external-test.git.git_branch"
+      ],
+      "historical_trace_misses": {
+        "bm25_dense_rrf": [],
+        "bm25_edge_closure": [],
+        "bm25_flat": [],
+        "contextgraph_static": [
+          "contextgraph-external-test.git.git_branch"
+        ],
+        "fastembed_dense_local": [],
+        "fastembed_edge_closure": [],
+        "full_catalog": [],
+        "hybrid_adjacency_snapshot": [],
+        "hybrid_hydradb_edges": []
+      },
+      "id": "H09",
+      "label_or_description_review_flags": {
+        "description_flags": [],
+        "possible_label_ambiguity": "Labels are assistant-authored, not independently human-verified; exact tool-label exclusivity has not been externally adjudicated."
+      },
+      "task": "List the names of the branches available in this checkout."
+    },
+    {
+      "candidate_reconstruction": {
+        "bm25": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 7,
+              "rank_after_static_threshold": 7,
+              "score": 3.6925786662417677,
+              "tool_id": "contextgraph-external-test.git.git_checkout",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 7,
+              "rank_before_cutoff": 7,
+              "score": 3.6925786662417677,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 6.475576943298076,
+              "tool_id": "contextgraph-external-test.git.git_merge"
+            },
+            {
+              "rank": 2,
+              "score": 6.403114385915729,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 3,
+              "score": 5.407615479588615,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            },
+            {
+              "rank": 4,
+              "score": 5.031652536314494,
+              "tool_id": "contextgraph-external-test.git.git_diff"
+            },
+            {
+              "rank": 5,
+              "score": 4.7487832686372515,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 6,
+              "score": 3.7006779919291035,
+              "tool_id": "contextgraph-external-test.git.git_remote"
+            },
+            {
+              "rank": 7,
+              "score": 3.6925786662417677,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            },
+            {
+              "rank": 8,
+              "score": 3.377576536513696,
+              "tool_id": "contextgraph-external-test.git.git_commit"
+            }
+          ]
+        },
+        "dense": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 8,
+              "rank_after_static_threshold": 8,
+              "score": 0.27663958072662354,
+              "tool_id": "contextgraph-external-test.git.git_checkout",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 8,
+              "rank_before_cutoff": 8,
+              "score": 0.27663958072662354,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.3667351007461548,
+              "tool_id": "contextgraph-external-test.git.git_diff"
+            },
+            {
+              "rank": 2,
+              "score": 0.36035770177841187,
+              "tool_id": "contextgraph-external-test.git.git_diff_unstaged"
+            },
+            {
+              "rank": 3,
+              "score": 0.3435079753398895,
+              "tool_id": "contextgraph-external-test.git.git_merge"
+            },
+            {
+              "rank": 4,
+              "score": 0.34151047468185425,
+              "tool_id": "contextgraph-external-test.git.git_diff_staged"
+            },
+            {
+              "rank": 5,
+              "score": 0.3223757743835449,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 6,
+              "score": 0.2910993695259094,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 7,
+              "score": 0.28777366876602173,
+              "tool_id": "contextgraph-external-test.git.git_reset"
+            },
+            {
+              "rank": 8,
+              "score": 0.27663958072662354,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": false,
+              "rank": null,
+              "rank_after_static_threshold": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.git.git_checkout",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "candidate generation: relevance score is zero",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.032266458495966696,
+              "tool_id": "contextgraph-external-test.git.git_merge"
+            },
+            {
+              "rank": 2,
+              "score": 0.032018442622950824,
+              "tool_id": "contextgraph-external-test.git.git_diff"
+            },
+            {
+              "rank": 3,
+              "score": 0.03076923076923077,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 4,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 5,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.git.git_diff_unstaged"
+            },
+            {
+              "rank": 6,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            },
+            {
+              "rank": 7,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.git.git_diff_staged"
+            }
+          ]
+        },
+        "static": {
+          "cutoff": 5.559506095619529,
+          "expected": [
+            {
+              "positive_candidate": false,
+              "rank": null,
+              "rank_after_static_threshold": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.git.git_checkout",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "candidate generation: static lexical score is zero",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": null,
+              "score": 0.0,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 8.55308630095312,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 2,
+              "score": 6.220426400693179,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 3,
+              "score": 4.665319800519884,
+              "tool_id": "contextgraph-external-test.git.git_merge"
+            },
+            {
+              "rank": 4,
+              "score": 2.8525202856799012,
+              "tool_id": "contextgraph-external-test.git.git_diff"
+            },
+            {
+              "rank": 5,
+              "score": 2.548421454598778,
+              "tool_id": "contextgraph-external-test.filesystem.append_file"
+            },
+            {
+              "rank": 6,
+              "score": 2.548421454598778,
+              "tool_id": "contextgraph-external-test.filesystem.write_file"
+            },
+            {
+              "rank": 7,
+              "score": 2.332659900259942,
+              "tool_id": "contextgraph-external-test.git.git_commit"
+            },
+            {
+              "rank": 8,
+              "score": 2.332659900259942,
+              "tool_id": "contextgraph-external-test.git.git_remote"
+            }
+          ]
+        }
+      },
+      "existing_trace_selections": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_merge"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_merge"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_merge"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_create_branch"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_merge"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_merge"
+        ],
+        "full_catalog": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.create_directory",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.list_directory_with_sizes",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_media_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_add",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote",
+          "contextgraph-external-test.git.git_reset",
+          "contextgraph-external-test.git.git_show",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_merge"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_merge"
+        ]
+      },
+      "expected_tool_ids": [
+        "contextgraph-external-test.git.git_checkout"
+      ],
+      "historical_trace_misses": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "full_catalog": [],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.git.git_checkout"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.git.git_checkout"
+        ]
+      },
+      "id": "H11",
+      "label_or_description_review_flags": {
+        "description_flags": [
+          {
+            "description": "Switches branches",
+            "possible_description_quality_issue": "low task-vocabulary overlap",
+            "shared_task_terms": [],
+            "tool_id": "contextgraph-external-test.git.git_checkout"
+          }
+        ],
+        "possible_label_ambiguity": "Labels are assistant-authored, not independently human-verified; exact tool-label exclusivity has not been externally adjudicated."
+      },
+      "task": "Switch the disposable repository over to its existing main branch."
+    },
+    {
+      "candidate_reconstruction": {
+        "bm25": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 8,
+              "rank_after_static_threshold": 8,
+              "score": 2.6411468121511983,
+              "tool_id": "contextgraph-external-test.git.git_log",
+              "within_budget": false
+            },
+            {
+              "positive_candidate": true,
+              "rank": 12,
+              "rank_after_static_threshold": 12,
+              "score": 2.179793488406937,
+              "tool_id": "contextgraph-external-test.git.git_show",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 8,
+              "rank_before_cutoff": 8,
+              "score": 2.6411468121511983,
+              "tool_id": "contextgraph-external-test.git.git_log"
+            },
+            {
+              "cause": "final tool budget/rank truncation",
+              "rank_after_static_threshold": 12,
+              "rank_before_cutoff": 12,
+              "score": 2.179793488406937,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 4.480682581476528,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 2,
+              "score": 3.132534220709986,
+              "tool_id": "contextgraph-external-test.git.git_merge"
+            },
+            {
+              "rank": 3,
+              "score": 3.0585425596194424,
+              "tool_id": "contextgraph-external-test.git.git_remote"
+            },
+            {
+              "rank": 4,
+              "score": 2.9230859130002136,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            },
+            {
+              "rank": 5,
+              "score": 2.7518957415866523,
+              "tool_id": "contextgraph-external-test.git.git_commit"
+            },
+            {
+              "rank": 6,
+              "score": 2.7498789806155157,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 7,
+              "score": 2.7365550267718386,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 8,
+              "score": 2.6411468121511983,
+              "tool_id": "contextgraph-external-test.git.git_log"
+            }
+          ]
+        },
+        "dense": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 2,
+              "rank_after_static_threshold": 2,
+              "score": 0.40772467851638794,
+              "tool_id": "contextgraph-external-test.git.git_log",
+              "within_budget": true
+            },
+            {
+              "positive_candidate": true,
+              "rank": 1,
+              "rank_after_static_threshold": 1,
+              "score": 0.45454227924346924,
+              "tool_id": "contextgraph-external-test.git.git_show",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.45454227924346924,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            },
+            {
+              "rank": 2,
+              "score": 0.40772467851638794,
+              "tool_id": "contextgraph-external-test.git.git_log"
+            },
+            {
+              "rank": 3,
+              "score": 0.39914608001708984,
+              "tool_id": "contextgraph-external-test.git.git_commit"
+            },
+            {
+              "rank": 4,
+              "score": 0.3861672580242157,
+              "tool_id": "contextgraph-external-test.git.git_diff_staged"
+            },
+            {
+              "rank": 5,
+              "score": 0.3643046021461487,
+              "tool_id": "contextgraph-external-test.git.git_diff"
+            },
+            {
+              "rank": 6,
+              "score": 0.3192605972290039,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 7,
+              "score": 0.3031489849090576,
+              "tool_id": "contextgraph-external-test.git.git_branch"
+            },
+            {
+              "rank": 8,
+              "score": 0.2864393889904022,
+              "tool_id": "contextgraph-external-test.git.git_diff_unstaged"
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 4,
+              "rank_after_static_threshold": 4,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.git.git_log",
+              "within_budget": true
+            },
+            {
+              "positive_candidate": true,
+              "rank": 3,
+              "rank_after_static_threshold": 3,
+              "score": 0.01639344262295082,
+              "tool_id": "contextgraph-external-test.git.git_show",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.03125763125763126,
+              "tool_id": "contextgraph-external-test.git.git_commit"
+            },
+            {
+              "rank": 2,
+              "score": 0.01639344262295082,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 3,
+              "score": 0.01639344262295082,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            },
+            {
+              "rank": 4,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.git.git_log"
+            },
+            {
+              "rank": 5,
+              "score": 0.016129032258064516,
+              "tool_id": "contextgraph-external-test.git.git_merge"
+            },
+            {
+              "rank": 6,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.git.git_remote"
+            },
+            {
+              "rank": 7,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            },
+            {
+              "rank": 8,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.git.git_diff_staged"
+            }
+          ]
+        },
+        "static": {
+          "cutoff": 3.3157766361345176,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 5,
+              "rank_after_static_threshold": null,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.git.git_log",
+              "within_budget": false
+            },
+            {
+              "positive_candidate": true,
+              "rank": 6,
+              "rank_after_static_threshold": null,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.git.git_show",
+              "within_budget": false
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "score truncation: below 0.65 relative threshold",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": 5,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.git.git_log"
+            },
+            {
+              "cause": "score truncation: below 0.65 relative threshold",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": 6,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 5.101194824822334,
+              "tool_id": "contextgraph-external-test.git.git_commit"
+            },
+            {
+              "rank": 2,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 3,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.git.git_diff"
+            },
+            {
+              "rank": 4,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.git.git_diff_staged"
+            },
+            {
+              "rank": 5,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.git.git_log"
+            },
+            {
+              "rank": 6,
+              "score": 1.9129480593083754,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            }
+          ]
+        }
+      },
+      "existing_trace_selections": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.git.git_commit"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "full_catalog": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.create_directory",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.list_directory_with_sizes",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_media_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_add",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote",
+          "contextgraph-external-test.git.git_reset",
+          "contextgraph-external-test.git.git_show",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_show"
+        ]
+      },
+      "expected_tool_ids": [
+        "contextgraph-external-test.git.git_log",
+        "contextgraph-external-test.git.git_show"
+      ],
+      "historical_trace_misses": {
+        "bm25_dense_rrf": [],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "fastembed_dense_local": [],
+        "fastembed_edge_closure": [],
+        "full_catalog": [],
+        "hybrid_adjacency_snapshot": [],
+        "hybrid_hydradb_edges": []
+      },
+      "id": "H14",
+      "label_or_description_review_flags": {
+        "description_flags": [
+          {
+            "description": "Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.",
+            "possible_description_quality_issue": "low task-vocabulary overlap",
+            "shared_task_terms": [
+              "commit"
+            ],
+            "tool_id": "contextgraph-external-test.git.git_log"
+          },
+          {
+            "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+            "possible_description_quality_issue": "low task-vocabulary overlap",
+            "shared_task_terms": [
+              "commit"
+            ],
+            "tool_id": "contextgraph-external-test.git.git_show"
+          }
+        ],
+        "possible_label_ambiguity": "Labels are assistant-authored, not independently human-verified; exact tool-label exclusivity has not been externally adjudicated."
+      },
+      "task": "Inspect the commit history and display the initial sample commit's details."
+    },
+    {
+      "candidate_reconstruction": {
+        "bm25": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 2,
+              "rank_after_static_threshold": 2,
+              "score": 15.973460475631947,
+              "tool_id": "contextgraph-external-test.context7.query-docs",
+              "within_budget": true
+            },
+            {
+              "positive_candidate": true,
+              "rank": 1,
+              "rank_after_static_threshold": 1,
+              "score": 20.09417434332623,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 20.09417434332623,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 2,
+              "score": 15.973460475631947,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 3,
+              "score": 6.316354377514312,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            },
+            {
+              "rank": 4,
+              "score": 4.572550449843494,
+              "tool_id": "contextgraph-external-test.filesystem.move_file"
+            },
+            {
+              "rank": 5,
+              "score": 4.533118031960572,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 6,
+              "score": 3.838606405853061,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            },
+            {
+              "rank": 7,
+              "score": 3.1698924987400385,
+              "tool_id": "contextgraph-external-test.git.git_create_branch"
+            },
+            {
+              "rank": 8,
+              "score": 3.0519850667827977,
+              "tool_id": "contextgraph-external-test.filesystem.read_media_file"
+            }
+          ]
+        },
+        "dense": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 1,
+              "rank_after_static_threshold": 1,
+              "score": 0.5175464153289795,
+              "tool_id": "contextgraph-external-test.context7.query-docs",
+              "within_budget": true
+            },
+            {
+              "positive_candidate": true,
+              "rank": 2,
+              "rank_after_static_threshold": 2,
+              "score": 0.498098224401474,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.5175464153289795,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 2,
+              "score": 0.498098224401474,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 3,
+              "score": 0.3426550030708313,
+              "tool_id": "contextgraph-external-test.filesystem.get_file_info"
+            },
+            {
+              "rank": 4,
+              "score": 0.2923710346221924,
+              "tool_id": "contextgraph-external-test.git.git_commit"
+            },
+            {
+              "rank": 5,
+              "score": 0.28844791650772095,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            },
+            {
+              "rank": 6,
+              "score": 0.2793136239051819,
+              "tool_id": "contextgraph-external-test.filesystem.list_allowed_directories"
+            },
+            {
+              "rank": 7,
+              "score": 0.2788907289505005,
+              "tool_id": "contextgraph-external-test.git.git_checkout"
+            },
+            {
+              "rank": 8,
+              "score": 0.2769879698753357,
+              "tool_id": "contextgraph-external-test.git.git_status"
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "cutoff": 5,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 1,
+              "rank_after_static_threshold": 1,
+              "score": 0.03252247488101534,
+              "tool_id": "contextgraph-external-test.context7.query-docs",
+              "within_budget": true
+            },
+            {
+              "positive_candidate": true,
+              "rank": 2,
+              "rank_after_static_threshold": 2,
+              "score": 0.03252247488101534,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 0.03252247488101534,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 2,
+              "score": 0.03252247488101534,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 3,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.get_file_info"
+            },
+            {
+              "rank": 4,
+              "score": 0.015873015873015872,
+              "tool_id": "contextgraph-external-test.filesystem.search_files"
+            },
+            {
+              "rank": 5,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.filesystem.move_file"
+            },
+            {
+              "rank": 6,
+              "score": 0.015625,
+              "tool_id": "contextgraph-external-test.git.git_commit"
+            },
+            {
+              "rank": 7,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 8,
+              "score": 0.015384615384615385,
+              "tool_id": "contextgraph-external-test.git.git_show"
+            }
+          ]
+        },
+        "static": {
+          "cutoff": 27.26998984096379,
+          "expected": [
+            {
+              "positive_candidate": true,
+              "rank": 2,
+              "rank_after_static_threshold": null,
+              "score": 21.56645888776945,
+              "tool_id": "contextgraph-external-test.context7.query-docs",
+              "within_budget": false
+            },
+            {
+              "positive_candidate": true,
+              "rank": 1,
+              "rank_after_static_threshold": 1,
+              "score": 41.95383052455968,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id",
+              "within_budget": true
+            }
+          ],
+          "miss_causes": [
+            {
+              "cause": "score truncation: below 0.65 relative threshold",
+              "rank_after_static_threshold": null,
+              "rank_before_cutoff": 2,
+              "score": 21.56645888776945,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            }
+          ],
+          "top_candidates": [
+            {
+              "rank": 1,
+              "score": 41.95383052455968,
+              "tool_id": "contextgraph-external-test.context7.resolve-library-id"
+            },
+            {
+              "rank": 2,
+              "score": 21.56645888776945,
+              "tool_id": "contextgraph-external-test.context7.query-docs"
+            },
+            {
+              "rank": 3,
+              "score": 5.0178225224541855,
+              "tool_id": "contextgraph-external-test.filesystem.edit_file"
+            },
+            {
+              "rank": 4,
+              "score": 2.1653022367742847,
+              "tool_id": "contextgraph-external-test.filesystem.copy_file"
+            },
+            {
+              "rank": 5,
+              "score": 2.1653022367742847,
+              "tool_id": "contextgraph-external-test.filesystem.read_media_file"
+            },
+            {
+              "rank": 6,
+              "score": 2.1653022367742847,
+              "tool_id": "contextgraph-external-test.filesystem.read_multiple_files"
+            },
+            {
+              "rank": 7,
+              "score": 2.028561069178819,
+              "tool_id": "contextgraph-external-test.filesystem.directory_tree"
+            },
+            {
+              "rank": 8,
+              "score": 2.028561069178819,
+              "tool_id": "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            }
+          ]
+        }
+      },
+      "existing_trace_selections": {
+        "bm25_dense_rrf": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.search_files"
+        ],
+        "bm25_edge_closure": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.search_files"
+        ],
+        "bm25_flat": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.search_files"
+        ],
+        "contextgraph_static": [
+          "contextgraph-external-test.context7.resolve-library-id"
+        ],
+        "fastembed_dense_local": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "fastembed_edge_closure": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_show"
+        ],
+        "full_catalog": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.append_file",
+          "contextgraph-external-test.filesystem.copy_file",
+          "contextgraph-external-test.filesystem.create_directory",
+          "contextgraph-external-test.filesystem.directory_tree",
+          "contextgraph-external-test.filesystem.edit_file",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.list_allowed_directories",
+          "contextgraph-external-test.filesystem.list_directory",
+          "contextgraph-external-test.filesystem.list_directory_with_sizes",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.read_file",
+          "contextgraph-external-test.filesystem.read_media_file",
+          "contextgraph-external-test.filesystem.read_multiple_files",
+          "contextgraph-external-test.filesystem.read_text_file",
+          "contextgraph-external-test.filesystem.search_files",
+          "contextgraph-external-test.filesystem.write_file",
+          "contextgraph-external-test.git.git_add",
+          "contextgraph-external-test.git.git_branch",
+          "contextgraph-external-test.git.git_checkout",
+          "contextgraph-external-test.git.git_commit",
+          "contextgraph-external-test.git.git_create_branch",
+          "contextgraph-external-test.git.git_diff",
+          "contextgraph-external-test.git.git_diff_staged",
+          "contextgraph-external-test.git.git_diff_unstaged",
+          "contextgraph-external-test.git.git_log",
+          "contextgraph-external-test.git.git_merge",
+          "contextgraph-external-test.git.git_remote",
+          "contextgraph-external-test.git.git_reset",
+          "contextgraph-external-test.git.git_show",
+          "contextgraph-external-test.git.git_status"
+        ],
+        "hybrid_adjacency_snapshot": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.search_files"
+        ],
+        "hybrid_hydradb_edges": [
+          "contextgraph-external-test.context7.query-docs",
+          "contextgraph-external-test.context7.resolve-library-id",
+          "contextgraph-external-test.filesystem.get_file_info",
+          "contextgraph-external-test.filesystem.move_file",
+          "contextgraph-external-test.filesystem.search_files"
+        ]
+      },
+      "expected_tool_ids": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id"
+      ],
+      "historical_trace_misses": {
+        "bm25_dense_rrf": [],
+        "bm25_edge_closure": [],
+        "bm25_flat": [],
+        "contextgraph_static": [
+          "contextgraph-external-test.context7.query-docs"
+        ],
+        "fastembed_dense_local": [],
+        "fastembed_edge_closure": [],
+        "full_catalog": [],
+        "hybrid_adjacency_snapshot": [],
+        "hybrid_hydradb_edges": []
+      },
+      "id": "H15",
+      "label_or_description_review_flags": {
+        "description_flags": [],
+        "possible_label_ambiguity": "Labels are assistant-authored, not independently human-verified; exact tool-label exclusivity has not been externally adjudicated."
+      },
+      "task": "Resolve the library name SQLAlchemy to its Context7 ID, then find its ORM relationship documentation."
+    }
+  ],
+  "source": "Historical diagnostic-only traces; not used for v2 tuning"
+}

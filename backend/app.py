@@ -23,7 +23,7 @@ load_env_file()
 from .fixtures import DATA_TOOLS, EVALUATION_CASES, SKILLS, TASKS, TRAINING_TASKS, make_catalog
 from .hydra import HydraClient, HydraError
 from .registry import inspect_tools, seed_catalog, seed_olist_entities
-from .developer_catalog import register_catalog_tools
+from .developer_catalog import register_catalog_tools, replace_catalog_conditional_dependencies
 from .catalog_retrieval import retrieve_catalog_context
 from .router import candidate_skills, classify, execute_fixture, expanded_flat_retrieve, flat_candidates, flat_retrieve, route_graph, route_graph_candidates, tool_json
 from .olist_store import DEFAULT_DB, available as olist_available, dataset_status, list_orders, lookup_order
@@ -106,11 +106,30 @@ class RegisterToolsRequest(BaseModel):
     tools: list[RegisterToolDefinition] = Field(min_length=1, max_length=200)
 
 
+class ConditionalDependencyDefinition(BaseModel):
+    source_tool_id: str = Field(min_length=1, max_length=160)
+    required_tool_id: str = Field(min_length=1, max_length=160)
+    condition: Literal["context7_library_id_missing"]
+
+
+class ConditionalDependenciesRequest(BaseModel):
+    relations: list[ConditionalDependencyDefinition] = Field(default_factory=list, max_length=200)
+
+
 class CatalogRetrievalRequest(BaseModel):
     task: str = Field(min_length=8, max_length=1200)
     max_tools: int = Field(default=8, ge=1, le=50)
     known_tool_ids: list[str] = Field(default_factory=list, max_length=50)
     exclude_tool_ids: list[str] = Field(default_factory=list, max_length=50)
+    strategy: Literal["static", "v2"] = "static"
+    ranking_mode: Literal["dense", "bm25", "hybrid"] = "dense"
+    exact_matching: bool = False
+
+
+class DemoRetrievalRequest(BaseModel):
+    task: str = Field(min_length=8, max_length=1200)
+    strategy: Literal["static", "dense_only", "dense_graph"] = "static"
+    max_tools: int = Field(default=8, ge=1, le=50)
 
 
 class RunRequest(BaseModel):
@@ -150,6 +169,134 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="ContextGraph", version="0.1.0", lifespan=lifespan)
 WEB = Path(__file__).resolve().parents[1] / "web"
 app.mount("/assets", StaticFiles(directory=WEB), name="web-assets")
+
+
+@app.get("/api/demo/catalogs")
+async def list_demo_catalogs():
+    """Read-only example metadata. No demo catalog is written to shared HydraDB."""
+    from .demo_catalogs import demo_catalogs
+    import importlib.util
+    dense_available = importlib.util.find_spec("fastembed") is not None
+    return {"catalogs": demo_catalogs(), "dense_available": dense_available,
+        "catalog_source": "read-only demo fixture metadata",
+        "token_estimation_method": "ceil(UTF-8 bytes of compact canonical tool JSON / 4)"}
+
+
+@app.post("/api/demo/retrieve/{catalog}")
+async def retrieve_demo_catalog(catalog: str, body: DemoRetrievalRequest):
+    """Run the shared bounded retrieval engine against a named demo catalog fixture."""
+    from .demo_catalogs import estimate_tool_context_tokens, get_demo_catalog
+    from .catalog_retrieval import retrieve_catalog_context
+    from .catalog_retrieval_v2 import active_dependency_edges, has_context7_library_id, local_dense_scores, retrieve_catalog_context_v2
+
+    definition = get_demo_catalog(catalog)
+    if definition is None:
+        raise HTTPException(status_code=404, detail=f"Unknown demo catalog {catalog!r}")
+    tools = definition["tools"]
+    dependencies = [tuple(edge) for edge in definition.get("dependencies", [])]
+    conditional = [tuple(edge) for edge in definition.get("conditional_dependencies", [])]
+    declared_active, dependency_types = active_dependency_edges(dependencies, body.task, conditional)
+    servers = [(tool["key"], tool["server"]) for tool in tools]
+    catalog_edges = [(tool["key"], catalog) for tool in tools]
+    started = time.perf_counter()
+    try:
+        if body.strategy == "static":
+            result = retrieve_catalog_context(catalog=catalog, task=body.task, tools=tools,
+                dependencies=declared_active, servers=servers, catalog_edges=catalog_edges,
+                max_tools=body.max_tools)
+            for edge in result["edges"]:
+                edge_key = (edge["from"], edge["to"])
+                if edge_key in dependency_types:
+                    edge["type"] = dependency_types[edge_key]
+            result["strategy"] = "static"
+        else:
+            active = declared_active if body.strategy == "dense_graph" else list(dependencies)
+            # Dense-only comparison uses identical candidates and scoring but
+            # deliberately omits graph expansion; dense_graph adds declared rules.
+            if body.strategy == "dense_only":
+                active = []
+            scores = local_dense_scores(body.task, tools)
+            result = retrieve_catalog_context_v2(catalog=catalog, task=body.task, tools=tools,
+                dependencies=active, servers=servers, catalog_edges=catalog_edges,
+                dense_scores=scores, max_tools=body.max_tools,
+                conditional_dependencies=conditional if body.strategy == "dense_graph" else [],
+                mode="dense", use_exact_matching=False)
+            result["strategy"] = body.strategy
+            if body.strategy == "dense_only":
+                selected = {node["id"] for node in result["nodes"] if node["type"] == "Tool"}
+                required = [(src, dst) for src, dst in dependencies if src in selected]
+                if not has_context7_library_id(body.task):
+                    required.extend((src, dst) for src, dst, condition in conditional
+                        if src in selected and condition == "context7_library_id_missing")
+                missing = set(result.get("missing_dependencies", []))
+                missing.update(dst for src, dst in required if dst not in selected)
+                result["missing_dependencies"] = sorted(missing)
+                result["complete"] = not missing and not result.get("omitted_tool_ids")
+        # Represent each unsatisfied edge as a visibly missing graph node.
+        # It remains outside the exposed-tool count and token estimate.
+        selected_ids = {node["id"] for node in result["nodes"] if node["type"] in {"Tool", "KnownTool"}}
+        by_id = {tool["key"]: tool for tool in tools}
+        returned_node_ids = {node["id"] for node in result["nodes"]}
+        returned_edges = {(edge["from"], edge["to"], edge["type"]) for edge in result["edges"]}
+        for source, target in declared_active:
+            if source not in selected_ids or target not in result.get("missing_dependencies", []):
+                continue
+            target_row = by_id.get(target)
+            if target not in returned_node_ids:
+                reason = f"Required prerequisite of {source}; not included in the exposed tool context"
+                result["nodes"].append({"id": target,
+                    "label": (target_row or {}).get("name") or target.rsplit(".", 1)[-1],
+                    "type": "MissingTool", "metadata": {"name": (target_row or {}).get("name") or target,
+                        "description": (target_row or {}).get("description") or "Required tool is unavailable in the selected context.",
+                        "input_schema": (target_row or {}).get("input_schema") or {},
+                        "server": (target_row or {}).get("server"), "catalog": catalog,
+                        "why": [reason], "missing": True, "execution_provenance": "declared_catalog_metadata"}})
+                returned_node_ids.add(target)
+            edge_type = dependency_types.get((source, target), "DEPENDS_ON")
+            if (source, target, edge_type) not in returned_edges:
+                result["edges"].append({"from": source, "to": target, "type": edge_type})
+                returned_edges.add((source, target, edge_type))
+            if target_row:
+                server_id = f"server:{target_row['server']}"
+                if server_id not in returned_node_ids:
+                    result["nodes"].append({"id": server_id, "label": target_row["server"],
+                        "type": "MCPServer", "metadata": {"name": target_row["server"], "catalog": catalog}})
+                    returned_node_ids.add(server_id)
+                if (target, server_id, "PROVIDED_BY") not in returned_edges:
+                    result["edges"].append({"from": target, "to": server_id, "type": "PROVIDED_BY"})
+                    returned_edges.add((target, server_id, "PROVIDED_BY"))
+                if (target, catalog) in catalog_edges and (target, f"catalog:{catalog}", "IN_CATALOG") not in returned_edges:
+                    if f"catalog:{catalog}" not in returned_node_ids:
+                        result["nodes"].append({"id": f"catalog:{catalog}", "label": catalog,
+                            "type": "Catalog", "metadata": {"catalog": catalog}})
+                        returned_node_ids.add(f"catalog:{catalog}")
+                    result["edges"].append({"from": target, "to": f"catalog:{catalog}", "type": "IN_CATALOG"})
+                    returned_edges.add((target, f"catalog:{catalog}", "IN_CATALOG"))
+        result["catalog_version"] = definition["version"]
+        result["catalog_source"] = definition["source"]
+        result["catalog_tool_count"] = len(tools)
+        result["catalog_tool_definitions"] = tools
+        selected_ids = {node["id"] for node in result["nodes"] if node["type"] in {"Tool", "KnownTool"}}
+        result["estimated_tool_context_tokens"] = estimate_tool_context_tokens(
+            [tool for tool in tools if tool["key"] in selected_ids])
+        result["full_catalog_estimated_tool_context_tokens"] = estimate_tool_context_tokens(tools)
+        result["token_estimation_method"] = "ceil(UTF-8 bytes of compact canonical tool JSON / 4)"
+        result["retrieval_ms"] = round((time.perf_counter() - started) * 1000, 3)
+        return result
+    except HTTPException:
+        raise
+    except ImportError as exc:
+        raise HTTPException(status_code=503,
+            detail="Dense retrieval is optional. Install requirements-retrieval-v2.txt and retry.") from exc
+    except RuntimeError as exc:
+        if "FastEmbed" in str(exc) or "fastembed" in str(exc):
+            raise HTTPException(status_code=503,
+                detail="Dense retrieval is optional. Install requirements-retrieval-v2.txt and retry.") from exc
+        raise HTTPException(status_code=503, detail=f"Demo retrieval unavailable: {exc}") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Demo retrieval unavailable: {exc}") from exc
 
 
 def as_http_error(exc: Exception) -> HTTPException:
@@ -265,6 +412,34 @@ async def register_tools(catalog: str, request: Request, body: RegisterToolsRequ
         raise as_http_error(exc) from exc
 
 
+@app.post("/api/v1/catalogs/{catalog}/conditional-dependencies")
+async def register_conditional_dependencies(catalog: str, request: Request, body: ConditionalDependenciesRequest):
+    """Replace retrieval-time conditional prerequisite rules for a local catalog."""
+    if not _local_catalog_registration_allowed(request):
+        raise HTTPException(status_code=403, detail="Developer catalog writes are disabled; enable trusted loopback development mode.")
+    try:
+        return await replace_catalog_conditional_dependencies(db,catalog,[x.model_dump() for x in body.relations])
+    except ValueError as exc:
+        raise HTTPException(status_code=422,detail=str(exc)) from exc
+    except Exception as exc:
+        raise as_http_error(exc) from exc
+
+
+@app.get("/api/v1/catalogs/{catalog}/relations")
+async def catalog_relations(catalog: str):
+    """Read back catalog dependency metadata for local, offline evaluation."""
+    try:
+        _,hard,_=await db.query("MATCH (a:Tool {catalog:$catalog})-[:DEPENDS_ON]->(b:Tool) "
+            "RETURN a.key AS source,b.key AS target LIMIT 20000",{"catalog":catalog})
+        _,conditional,_=await db.query("MATCH (a:Tool {catalog:$catalog})-[:CONDITIONAL_DEPENDS_ON_CONTEXT7_LIBRARY_ID_MISSING]->(b:Tool) "
+            "RETURN a.key AS source,b.key AS target LIMIT 20000",{"catalog":catalog})
+        return {"catalog":catalog,"dependencies":[[str(a),str(b)] for a,b in hard],
+            "conditional_dependencies":[{"source_tool_id":str(a),"required_tool_id":str(b),
+                "condition":"context7_library_id_missing"} for a,b in conditional]}
+    except Exception as exc:
+        raise as_http_error(exc) from exc
+
+
 @app.post("/api/v1/catalogs/{catalog}/retrieve")
 async def retrieve_developer_catalog(catalog: str, body: CatalogRetrievalRequest):
     """Return bounded graph context for one explicitly selected developer catalog."""
@@ -287,6 +462,11 @@ async def retrieve_developer_catalog(catalog: str, body: CatalogRetrievalRequest
             "MATCH (a:Tool {catalog: $catalog})-[:DEPENDS_ON]->(b:Tool) RETURN a.key AS source,b.key AS target LIMIT 1000",
             {"catalog": catalog})
         dependencies = [(str(source), str(target)) for source, target in edge_rows]
+        conditional_dependencies=[]
+        if body.strategy=="v2":
+            _,conditional_rows,_=await db.query("MATCH (a:Tool {catalog:$catalog})-[:CONDITIONAL_DEPENDS_ON_CONTEXT7_LIBRARY_ID_MISSING]->(b:Tool {catalog:$catalog}) "
+                "RETURN a.key AS source,b.key AS target LIMIT 1000",{"catalog":catalog})
+            conditional_dependencies=[(str(source),str(target),"context7_library_id_missing") for source,target in conditional_rows]
         _, server_rows, _ = await db.query(
             "MATCH (t:Tool {catalog: $catalog})-[:PROVIDED_BY]->(s:MCPServer) RETURN t.key AS tool,s.key AS server LIMIT 200",
             {"catalog": catalog})
@@ -295,6 +475,16 @@ async def retrieve_developer_catalog(catalog: str, body: CatalogRetrievalRequest
             "MATCH (t:Tool {catalog: $catalog})-[:IN_CATALOG]->(c:Catalog) RETURN t.key AS tool,c.key AS catalog LIMIT 200",
             {"catalog": catalog})
         catalog_edges = [(str(tool), str(key)) for tool, key in catalog_edge_rows]
+        if body.strategy == "v2":
+            from .catalog_retrieval_v2 import local_dense_scores, retrieve_catalog_context_v2
+            dense_scores = ({str(row["key"]): 0.0 for row in tools} if body.ranking_mode == "bm25"
+                else local_dense_scores(body.task, tools))
+            return retrieve_catalog_context_v2(catalog=catalog, task=body.task, tools=tools,
+                dependencies=dependencies, servers=servers, catalog_edges=catalog_edges,
+                dense_scores=dense_scores, max_tools=body.max_tools,
+                known_tool_ids=body.known_tool_ids, exclude_tool_ids=body.exclude_tool_ids,
+                conditional_dependencies=conditional_dependencies, mode=body.ranking_mode,
+                use_exact_matching=body.exact_matching)
         return retrieve_catalog_context(catalog=catalog, task=body.task, tools=tools,
             dependencies=dependencies, servers=servers, catalog_edges=catalog_edges, max_tools=body.max_tools,
             known_tool_ids=body.known_tool_ids, exclude_tool_ids=body.exclude_tool_ids)

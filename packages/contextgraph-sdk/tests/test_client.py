@@ -116,8 +116,45 @@ def test_generic_catalog_retrieval_posts_bounded_filters_and_preserves_incomplet
     assert seen[0].method == "POST"
     assert seen[0].url.path == "/api/v1/catalogs/ops/retrieve"
     assert json.loads(seen[0].content)["exclude_tool_ids"] == ["ops.orders.get"]
+    assert json.loads(seen[0].content)["strategy"] == "static"
     assert result.tools[0].input_schema == {"type": "object"}
     assert result.missing_dependencies == ["ops.orders.get"]
     assert result.complete is False
     assert result.execution_performed is False
+
+
+def test_catalog_retrieval_strategy_is_opt_in_and_forwarded():
+    seen = []
+    def handler(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json={**GRAPH, "catalog": "ops"})
+    with ContextGraph("https://example.test", retries=0, http_client=mock_client(handler)) as cg:
+        cg.retrieve("What is the order status?", catalog="ops", strategy="v2",
+            ranking_mode="hybrid", exact_matching=True)
+    assert seen[0]["strategy"] == "v2"
+    assert seen[0]["ranking_mode"] == "hybrid"
+    assert seen[0]["exact_matching"] is True
+
+
+def test_experimental_retrieval_strategy_requires_catalog_and_known_mode():
+    client = mock_client(lambda request: pytest.fail("unexpected HTTP request"))
+    with ContextGraph("https://example.test", retries=0, http_client=client) as cg:
+        with pytest.raises(ValueError, match="explicit catalog"):
+            cg.retrieve("Check the latest branch", strategy="v2")
+        with pytest.raises(ValueError, match="strategy must"):
+            cg.retrieve("Check the latest branch", catalog="ops", strategy="experimental")
+        with pytest.raises(ValueError, match="only available with strategy='v2'"):
+            cg.retrieve("Check the latest branch", catalog="ops", exact_matching=True)
+
+
+def test_conditional_prerequisite_edge_is_exposed_with_its_relationship_type():
+    payload={"task":"Find docs for SQLAlchemy","catalog":"ops","nodes":[
+        {"id":"ops.context7.query-docs","label":"query-docs","type":"Tool","metadata":{"name":"query-docs","description":"Query docs","dependencies":["ops.context7.resolve-library-id"]}},
+        {"id":"ops.context7.resolve-library-id","label":"resolve-library-id","type":"Tool","metadata":{"name":"resolve-library-id","description":"Resolve a library ID"}}],
+        "edges":[{"from":"ops.context7.query-docs","to":"ops.context7.resolve-library-id","type":"CONDITIONAL_DEPENDS_ON"}],
+        "resolved_entities":[],"bounded":{"max_tools":2},"missing_dependencies":[],"complete":True}
+    with ContextGraph("https://example.test",retries=0,http_client=mock_client(lambda request:httpx.Response(200,json=payload))) as cg:
+        result=cg.retrieve(payload['task'],catalog='ops',strategy='v2')
+    assert len(result.dependencies)==1
+    assert result.dependencies[0].relationship=="CONDITIONAL_DEPENDS_ON"
 

@@ -1,0 +1,128 @@
+{
+  "dataset": "ContextGraph retrieval-v2 development set v1",
+  "label_status": "Assistant-authored candidate labels, checked against the pinned catalog tool contracts; not independently human-verified and not execution-verified. Frozen before retrieval-v2 implementation.",
+  "catalog": "contextgraph-external-test",
+  "catalog_revision": "@modelcontextprotocol/server-filesystem 2.4.1; mcp-server-git 2026.11.27; @upstash/context7-mcp 4.9.1",
+  "split_policy": "Evaluation tasks are separate from all previously inspected task records. Development and holdout prompts differ, but action families copy_file and git_checkout appear in both splits as intentional controls; this is not a family-disjoint split, so generalization evidence is limited. Do not use holdout metrics for ranking changes.",
+  "unsupported_policy": "Empty required_tools indicates no tool in this catalog can fulfill the requested task.",
+  "tasks": [
+    {
+      "id": "V2D01",
+      "family": "fs_copy",
+      "bucket": "paraphrase",
+      "task": "Make a second copy of README.md called README-backup.md in the same directory.",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.copy_file"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D02",
+      "family": "fs_append",
+      "bucket": "paraphrase",
+      "task": "Add a short closing note to the bottom of notes.txt, keeping its current text.",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.append_file"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D03",
+      "family": "fs_write",
+      "bucket": "paraphrase",
+      "task": "Create report.txt containing the words \"daily summary\".",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.write_file"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D04",
+      "family": "fs_move",
+      "bucket": "paraphrase",
+      "task": "Rename draft.txt to final.txt.",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.move_file"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D05",
+      "family": "fs_create_directory",
+      "bucket": "paraphrase",
+      "task": "Create an empty folder named exports under the workspace.",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.create_directory"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D06",
+      "family": "fs_search",
+      "bucket": "paraphrase",
+      "task": "Find files below the workspace whose contents mention a migration.",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.search_files"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D07",
+      "family": "git_checkout",
+      "bucket": "paraphrase",
+      "task": "Switch the working tree to the existing branch release-candidate.",
+      "required_tools": [
+        "contextgraph-external-test.git.git_checkout"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D08",
+      "family": "git_branch",
+      "bucket": "contrast",
+      "task": "Show the branch names available in this repository.",
+      "required_tools": [
+        "contextgraph-external-test.git.git_branch"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D09",
+      "family": "git_log",
+      "bucket": "paraphrase",
+      "task": "List the last few repository revisions.",
+      "required_tools": [
+        "contextgraph-external-test.git.git_log"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D10",
+      "family": "git_diff",
+      "bucket": "paraphrase",
+      "task": "Show me what changed between the current working copy and its index.",
+      "required_tools": [
+        "contextgraph-external-test.git.git_diff"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D11",
+      "family": "ctx_query_known",
+      "bucket": "conditional",
+      "task": "Look up SQLAlchemy ORM relationship guidance using Context7 library ID /sqlalchemy/sqlalchemy.",
+      "required_tools": [
+        "contextgraph-external-test.context7.query-docs"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2D12",
+      "family": "unsupported_calendar",
+      "bucket": "unsupported",
+      "task": "Schedule a video call with the release team for tomorrow. ",
+      "required_tools": [],
+      "prerequisite_ids": []
+    }
+  ]
+}

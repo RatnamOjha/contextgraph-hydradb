@@ -1,0 +1,729 @@
+{
+  "benchmark": "ContextGraph synthetic feedback retrieval benchmark v1",
+  "catalogs": {
+    "field_service": {
+      "dependency_edges": 2,
+      "task_count": 10,
+      "tool_count": 8
+    },
+    "service_desk": {
+      "dependency_edges": 2,
+      "task_count": 10,
+      "tool_count": 8
+    }
+  },
+  "evidence_type": "constructed synthetic MCP catalogs and synthetic deterministic verifier labels; no external tool execution or LLM",
+  "held_out_by_strategy": {
+    "flat_lexical": {
+      "dependency_completeness": {
+        "mean": 0.875,
+        "stdev": 0.0
+      },
+      "estimated_context_tokens": {
+        "mean": 136.625,
+        "stdev": 0.0
+      },
+      "held_out_retrieval_failure_rate": {
+        "mean": 0.125,
+        "stdev": 0.0
+      },
+      "irrelevant_tools": {
+        "mean": 0.625,
+        "stdev": 0.0
+      },
+      "required_tool_recall": {
+        "mean": 0.9375,
+        "stdev": 0.0
+      },
+      "retrieval_latency_ms": {
+        "mean": 0.030121923191472888,
+        "stdev": 0.0018984365906964625
+      }
+    },
+    "flat_lexical_dependency_expanded": {
+      "dependency_completeness": {
+        "mean": 0.875,
+        "stdev": 0.0
+      },
+      "estimated_context_tokens": {
+        "mean": 145.75,
+        "stdev": 0.0
+      },
+      "held_out_retrieval_failure_rate": {
+        "mean": 0.125,
+        "stdev": 0.0
+      },
+      "irrelevant_tools": {
+        "mean": 0.75,
+        "stdev": 0.0
+      },
+      "required_tool_recall": {
+        "mean": 0.9375,
+        "stdev": 0.0
+      },
+      "retrieval_latency_ms": {
+        "mean": 0.030865680309943855,
+        "stdev": 0.0019972207142215826
+      }
+    },
+    "frequency_learned_no_graph": {
+      "dependency_completeness": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "estimated_context_tokens": {
+        "mean": 136.625,
+        "stdev": 0.0
+      },
+      "held_out_retrieval_failure_rate": {
+        "mean": 0.0,
+        "stdev": 0.0
+      },
+      "irrelevant_tools": {
+        "mean": 0.5,
+        "stdev": 0.0
+      },
+      "required_tool_recall": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "retrieval_latency_ms": {
+        "mean": 0.029492663452401757,
+        "stdev": 0.0015630654260154636
+      }
+    },
+    "graph_no_learned_preferences": {
+      "dependency_completeness": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "estimated_context_tokens": {
+        "mean": 128,
+        "stdev": 0.0
+      },
+      "held_out_retrieval_failure_rate": {
+        "mean": 0.0,
+        "stdev": 0.0
+      },
+      "irrelevant_tools": {
+        "mean": 0.375,
+        "stdev": 0.0
+      },
+      "required_tool_recall": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "retrieval_latency_ms": {
+        "mean": 0.0762760842917487,
+        "stdev": 0.005263006272162137
+      }
+    },
+    "graph_with_learned_preferences": {
+      "dependency_completeness": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "estimated_context_tokens": {
+        "mean": 128,
+        "stdev": 0.0
+      },
+      "held_out_retrieval_failure_rate": {
+        "mean": 0.0,
+        "stdev": 0.0
+      },
+      "irrelevant_tools": {
+        "mean": 0.375,
+        "stdev": 0.0
+      },
+      "required_tool_recall": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "retrieval_latency_ms": {
+        "mean": 0.07535418844781816,
+        "stdev": 0.0040025312563322125
+      }
+    }
+  },
+  "held_out_tasks": 8,
+  "learning_readiness_probe": {
+    "evidence_type": "synthetic deterministic required-tool labels; no independently verified execution feedback was available",
+    "heldout_paraphrase_by_strategy": {
+      "frequency_learner_no_graph": {
+        "metrics": {
+          "complete_set_coverage": 0,
+          "mean_context_tokens_est": 146,
+          "mean_irrelevant_tools": 1.75,
+          "required_tool_recall": 0.125,
+          "supported_count": 4,
+          "task_count": 4,
+          "unsupported_any_tool_rate": null,
+          "unsupported_count": 0,
+          "unsupported_mean_tools": null
+        },
+        "per_task": [
+          {
+            "catalog": "service_desk",
+            "complete_task_set": false,
+            "estimated_context_tokens": 70,
+            "expected_tool_ids": [
+              "service_desk.ticket.comments",
+              "service_desk.ticket.get"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "service_desk.ticket.assign"
+            ],
+            "task": "A written recap of what the requester and support staff said in the case",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "service_desk",
+            "complete_task_set": false,
+            "estimated_context_tokens": 147,
+            "expected_tool_ids": [
+              "service_desk.ticket.comments",
+              "service_desk.ticket.get"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.5,
+            "selected_tool_ids": [
+              "service_desk.customer.get",
+              "service_desk.ticket.comments"
+            ],
+            "task": "What discussion took place between the customer and representative?",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": false,
+            "estimated_context_tokens": 148,
+            "expected_tool_ids": [
+              "field_service.workorder.get",
+              "field_service.workorder.parts"
+            ],
+            "irrelevant_tools": 2,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "field_service.technician.search",
+              "field_service.visit.history"
+            ],
+            "task": "Which components must be on hand before the technician visits?",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": false,
+            "estimated_context_tokens": 219,
+            "expected_tool_ids": [
+              "field_service.visit.history"
+            ],
+            "irrelevant_tools": 3,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "field_service.site.get",
+              "field_service.technician.search",
+              "field_service.workorder.get"
+            ],
+            "task": "Has anyone visited this site before, and what service took place?",
+            "unsupported_any_tool": null
+          }
+        ]
+      },
+      "graph_with_shadow_preferences": {
+        "metrics": {
+          "complete_set_coverage": 0,
+          "mean_context_tokens_est": 107.75,
+          "mean_irrelevant_tools": 1.25,
+          "required_tool_recall": 0.125,
+          "supported_count": 4,
+          "task_count": 4,
+          "unsupported_any_tool_rate": null,
+          "unsupported_count": 0,
+          "unsupported_mean_tools": null
+        },
+        "per_task": [
+          {
+            "catalog": "service_desk",
+            "complete_task_set": false,
+            "estimated_context_tokens": 140,
+            "expected_tool_ids": [
+              "service_desk.ticket.comments",
+              "service_desk.ticket.get"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.5,
+            "selected_tool_ids": [
+              "service_desk.ticket.assign",
+              "service_desk.ticket.get"
+            ],
+            "task": "A written recap of what the requester and support staff said in the case",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "service_desk",
+            "complete_task_set": false,
+            "estimated_context_tokens": 72,
+            "expected_tool_ids": [
+              "service_desk.ticket.comments",
+              "service_desk.ticket.get"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "service_desk.customer.get"
+            ],
+            "task": "What discussion took place between the customer and representative?",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": false,
+            "estimated_context_tokens": 148,
+            "expected_tool_ids": [
+              "field_service.workorder.get",
+              "field_service.workorder.parts"
+            ],
+            "irrelevant_tools": 2,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "field_service.technician.search",
+              "field_service.visit.history"
+            ],
+            "task": "Which components must be on hand before the technician visits?",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": false,
+            "estimated_context_tokens": 71,
+            "expected_tool_ids": [
+              "field_service.visit.history"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "field_service.site.get"
+            ],
+            "task": "Has anyone visited this site before, and what service took place?",
+            "unsupported_any_tool": null
+          }
+        ]
+      },
+      "static_graph": {
+        "metrics": {
+          "complete_set_coverage": 0,
+          "mean_context_tokens_est": 107.75,
+          "mean_irrelevant_tools": 1.25,
+          "required_tool_recall": 0.125,
+          "supported_count": 4,
+          "task_count": 4,
+          "unsupported_any_tool_rate": null,
+          "unsupported_count": 0,
+          "unsupported_mean_tools": null
+        },
+        "per_task": [
+          {
+            "catalog": "service_desk",
+            "complete_task_set": false,
+            "estimated_context_tokens": 140,
+            "expected_tool_ids": [
+              "service_desk.ticket.comments",
+              "service_desk.ticket.get"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.5,
+            "selected_tool_ids": [
+              "service_desk.ticket.assign",
+              "service_desk.ticket.get"
+            ],
+            "task": "A written recap of what the requester and support staff said in the case",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "service_desk",
+            "complete_task_set": false,
+            "estimated_context_tokens": 72,
+            "expected_tool_ids": [
+              "service_desk.ticket.comments",
+              "service_desk.ticket.get"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "service_desk.customer.get"
+            ],
+            "task": "What discussion took place between the customer and representative?",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": false,
+            "estimated_context_tokens": 148,
+            "expected_tool_ids": [
+              "field_service.workorder.get",
+              "field_service.workorder.parts"
+            ],
+            "irrelevant_tools": 2,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "field_service.technician.search",
+              "field_service.visit.history"
+            ],
+            "task": "Which components must be on hand before the technician visits?",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": false,
+            "estimated_context_tokens": 71,
+            "expected_tool_ids": [
+              "field_service.visit.history"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "field_service.site.get"
+            ],
+            "task": "Has anyone visited this site before, and what service took place?",
+            "unsupported_any_tool": null
+          }
+        ]
+      },
+      "task_feature_learner_no_graph": {
+        "metrics": {
+          "complete_set_coverage": 0.25,
+          "mean_context_tokens_est": 144,
+          "mean_irrelevant_tools": 1.25,
+          "required_tool_recall": 0.375,
+          "supported_count": 4,
+          "task_count": 4,
+          "unsupported_any_tool_rate": null,
+          "unsupported_count": 0,
+          "unsupported_mean_tools": null
+        },
+        "per_task": [
+          {
+            "catalog": "service_desk",
+            "complete_task_set": false,
+            "estimated_context_tokens": 140,
+            "expected_tool_ids": [
+              "service_desk.ticket.comments",
+              "service_desk.ticket.get"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.5,
+            "selected_tool_ids": [
+              "service_desk.ticket.assign",
+              "service_desk.ticket.get"
+            ],
+            "task": "A written recap of what the requester and support staff said in the case",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "service_desk",
+            "complete_task_set": true,
+            "estimated_context_tokens": 217,
+            "expected_tool_ids": [
+              "service_desk.ticket.comments",
+              "service_desk.ticket.get"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 1.0,
+            "selected_tool_ids": [
+              "service_desk.customer.get",
+              "service_desk.ticket.comments",
+              "service_desk.ticket.get"
+            ],
+            "task": "What discussion took place between the customer and representative?",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": false,
+            "estimated_context_tokens": 148,
+            "expected_tool_ids": [
+              "field_service.workorder.get",
+              "field_service.workorder.parts"
+            ],
+            "irrelevant_tools": 2,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "field_service.technician.search",
+              "field_service.visit.history"
+            ],
+            "task": "Which components must be on hand before the technician visits?",
+            "unsupported_any_tool": null
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": false,
+            "estimated_context_tokens": 71,
+            "expected_tool_ids": [
+              "field_service.visit.history"
+            ],
+            "irrelevant_tools": 1,
+            "required_tool_recall": 0.0,
+            "selected_tool_ids": [
+              "field_service.site.get"
+            ],
+            "task": "Has anyone visited this site before, and what service took place?",
+            "unsupported_any_tool": null
+          }
+        ]
+      }
+    },
+    "preference_policy": "task-feature proposals stay soft and shadow-only; hard DEPENDS_ON edge set was not modified",
+    "training_order_replays": 5,
+    "unrelated_regression_by_strategy": {
+      "frequency_learner_no_graph": {
+        "metrics": {
+          "complete_set_coverage": null,
+          "mean_context_tokens_est": 0,
+          "mean_irrelevant_tools": 0,
+          "required_tool_recall": null,
+          "supported_count": 0,
+          "task_count": 4,
+          "unsupported_any_tool_rate": 0,
+          "unsupported_count": 4,
+          "unsupported_mean_tools": 0
+        },
+        "per_task": [
+          {
+            "catalog": "service_desk",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Book a hotel for next week's conference",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "service_desk",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Send an email to my manager",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Tell me tomorrow's weather forecast",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Pay the electricity bill",
+            "unsupported_any_tool": false
+          }
+        ]
+      },
+      "graph_with_shadow_preferences": {
+        "metrics": {
+          "complete_set_coverage": null,
+          "mean_context_tokens_est": 0,
+          "mean_irrelevant_tools": 0,
+          "required_tool_recall": null,
+          "supported_count": 0,
+          "task_count": 4,
+          "unsupported_any_tool_rate": 0,
+          "unsupported_count": 4,
+          "unsupported_mean_tools": 0
+        },
+        "per_task": [
+          {
+            "catalog": "service_desk",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Book a hotel for next week's conference",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "service_desk",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Send an email to my manager",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Tell me tomorrow's weather forecast",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Pay the electricity bill",
+            "unsupported_any_tool": false
+          }
+        ]
+      },
+      "static_graph": {
+        "metrics": {
+          "complete_set_coverage": null,
+          "mean_context_tokens_est": 0,
+          "mean_irrelevant_tools": 0,
+          "required_tool_recall": null,
+          "supported_count": 0,
+          "task_count": 4,
+          "unsupported_any_tool_rate": 0,
+          "unsupported_count": 4,
+          "unsupported_mean_tools": 0
+        },
+        "per_task": [
+          {
+            "catalog": "service_desk",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Book a hotel for next week's conference",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "service_desk",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Send an email to my manager",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Tell me tomorrow's weather forecast",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Pay the electricity bill",
+            "unsupported_any_tool": false
+          }
+        ]
+      },
+      "task_feature_learner_no_graph": {
+        "metrics": {
+          "complete_set_coverage": null,
+          "mean_context_tokens_est": 0,
+          "mean_irrelevant_tools": 0,
+          "required_tool_recall": null,
+          "supported_count": 0,
+          "task_count": 4,
+          "unsupported_any_tool_rate": 0,
+          "unsupported_count": 4,
+          "unsupported_mean_tools": 0
+        },
+        "per_task": [
+          {
+            "catalog": "service_desk",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Book a hotel for next week's conference",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "service_desk",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Send an email to my manager",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Tell me tomorrow's weather forecast",
+            "unsupported_any_tool": false
+          },
+          {
+            "catalog": "field_service",
+            "complete_task_set": true,
+            "estimated_context_tokens": 0,
+            "expected_tool_ids": [],
+            "irrelevant_tools": 0,
+            "required_tool_recall": null,
+            "selected_tool_ids": [],
+            "task": "Pay the electricity bill",
+            "unsupported_any_tool": false
+          }
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Catalogs and task labels were authored for this experiment and are not independent real-world MCP corpora.",
+    "Synthetic verifier labels do not prove task completion or real agent behavior.",
+    "Context token counts are JSON character-count estimates divided by four, not model tokenizer counts or billed tokens.",
+    "Small held-out sample (8 tasks); results are exploratory and not a generalization claim."
+  ],
+  "max_tools": 3,
+  "task_count": 20,
+  "training_order_note": "The frequency and feature counters are commutative; all five replay orders must produce identical retrieval metrics. Latency varies only with runtime noise.",
+  "training_order_seeds": 5,
+  "training_tasks": 12
+}

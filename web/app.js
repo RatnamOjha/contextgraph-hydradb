@@ -16,11 +16,12 @@ function navigate(page) {
   state.page=page;
   $$(".page").forEach(el=>el.classList.toggle("active",el.id===`page-${page}`));
   $$(".nav-item").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
-  const label={overview:"Ask",playground:"Playground",graph:"Graph Explorer",learning:"Learning Lab",registry:"Tool Registry",evaluations:"Evaluations",docs:"Documentation"}[page];
+  const label={overview:"Overview",playground:"Playground",graph:"Graph Explorer",learning:"Learning Lab",registry:"Tool Registry",evaluations:"Evaluations",docs:"Documentation"}[page];
   $("#pageCrumb").textContent=label;
   document.body.classList.remove("nav-open");
   if(page==="graph"&&!state.graph) loadGraph();
   if(page==="registry"&&!state.tools.length) loadRegistry();
+  if(page==="playground"&&!state.demoCatalogs) loadDemoCatalogs();
 }
 $$('[data-page]').forEach(el=>el.addEventListener("click",e=>{e.preventDefault();navigate(el.dataset.page)}));
 $$('[data-go]').forEach(el=>el.addEventListener("click",()=>navigate(el.dataset.go)));
@@ -187,8 +188,64 @@ $("#registrySearch").addEventListener("input",renderRegistry);["registrySkill","
 
 function drawHistoricalBars(){const methods=[{name:"Initial graph",value:0,cls:"initial"},{name:"Corrected graph",value:100,cls:""},{name:"Flat lexical",value:100,cls:"flat"},{name:"Flat + dependency expansion",value:100,cls:"flat"}];$("#benchmarkChart").innerHTML=methods.map(m=>`<div class="bar-group ${m.cls}"><label>${esc(m.name)}</label><div class="bar-track"><div class="bar ${m.value===0?"zero":""}" style="width:${Math.max(m.value,1)}%"></div></div><span class="bar-value">${m.value===0?"0":"3/3"}</span></div>`).join("")}
 
+async function loadDemoCatalogs(){
+  const notice=$("#demoNotice");if(!notice)return;
+  try{
+    const payload=await api("/api/demo/catalogs");state.demoCatalogs=payload.catalogs||[];state.denseAvailable=!!payload.dense_available;
+    const select=$("#demoCatalog");select.innerHTML=state.demoCatalogs.map(c=>`<option value="${esc(c.id)}">${esc(c.label)} · ${c.demo?"synthetic demo":"metadata fixture"}</option>`).join("");
+    $("#demoStrategy").querySelectorAll('option[value="dense_graph"],option[value="dense_only"]').forEach(o=>{o.disabled=!state.denseAvailable});
+    select.addEventListener("change",updateDemoExamples);$("#demoExample").addEventListener("change",()=>{$("#demoTask").value=$("#demoExample").value});
+    $("#runDemoRetrieval").addEventListener("click",runDemoRetrieval);updateDemoExamples();notice.textContent=state.denseAvailable?"Read-only catalog fixtures loaded. Dense retrieval is available locally.":"Read-only catalog fixtures loaded. Static graph retrieval is ready; dense modes require the optional local FastEmbed dependency.";
+  }catch(e){notice.textContent=`Demo catalogs unavailable: ${e.message}`}
+}
+function updateDemoExamples(){
+  const catalog=state.demoCatalogs?.find(c=>c.id===$("#demoCatalog").value);if(!catalog)return;
+  $("#demoExample").innerHTML=catalog.examples.map(x=>`<option>${esc(x)}</option>`).join("");$("#demoTask").value=catalog.examples[0]||"";
+}
+function renderDemoGraph(result){
+  const nodes=result.nodes||[],edges=result.edges||[],tools=nodes.filter(n=>["Tool","KnownTool","MissingTool"].includes(n.type)),others=nodes.filter(n=>!["Tool","KnownTool","MissingTool"].includes(n.type));
+  const height=Math.max(280,Math.max(tools.length,others.length)*82+70),toolY=new Map(tools.map((n,i)=>[n.id,70+i*82])),otherY=new Map(others.map((n,i)=>[n.id,70+i*82]));
+  const toolX=new Map(tools.map(n=>[n.id,(n.metadata?.why||[]).some(r=>r.toLowerCase().includes("prerequisite"))?650:250])),w=1400;
+  let svg=`<svg viewBox="0 0 ${w} ${height}" role="img" aria-label="Actual retrieved capability relationships"><defs><marker id="demo-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#788764"/></marker></defs>`;
+  const coords=id=>{const tool=toolX.has(id);return{x:tool?toolX.get(id):nodes.find(n=>n.id===id)?.type==="Catalog"?1270:970,y:tool?toolY.get(id):otherY.get(id),tool}};
+  edges.forEach(edge=>{const a=coords(edge.from),b=coords(edge.to);if(!a.y||!b.y)return;const conditional=edge.type.includes("CONDITIONAL"),x1=a.x+(a.tool?140:130),x2=b.x-(b.tool?140:130);svg+=`<g><title>${esc(edge.from)} — ${esc(edge.type)} → ${esc(edge.to)}</title><path class="demo-edge ${conditional?"conditional":""}" d="M${x1} ${a.y} C${x1+90} ${a.y},${x2-90} ${b.y},${x2} ${b.y}" marker-end="url(#demo-arrow)"/><text x="${(x1+x2)/2}" y="${(a.y+b.y)/2-8}" class="demo-edge-label">${esc(edge.type.replaceAll("_"," "))}</text></g>`});
+  tools.forEach(node=>{const y=toolY.get(node.id),x=toolX.get(node.id),reason=(node.metadata?.why||[]).join(" · "),prerequisite=reason.toLowerCase().includes("prerequisite"),kind=node.type==="MissingTool"?"MISSING PREREQUISITE":prerequisite?"PREREQUISITE TOOL":"RETRIEVED TOOL";svg+=`<g class="demo-node ${node.type==="MissingTool"?"missingtool":prerequisite?"prerequisite":"root"}" tabindex="0"><title>${esc(node.id)}\n${esc(node.metadata?.description||"")}\nWhy: ${esc(reason||"No selection reason supplied")}</title><rect x="${x-140}" y="${y-26}" width="280" height="54" rx="10"/><text class="demo-node-kind" x="${x-126}" y="${y-7}">${kind}</text><text class="demo-node-label" x="${x-126}" y="${y+12}">${esc(node.label||node.id)}</text></g>`});
+  others.forEach(node=>{const y=otherY.get(node.id),x=node.type==="Catalog"?1270:970;svg+=`<g class="demo-node ${node.type.toLowerCase()}" tabindex="0"><title>${esc(node.type)} · ${esc(node.id)}</title><rect x="${x-130}" y="${y-23}" width="260" height="46" rx="9"/><text class="demo-node-kind" x="${x-115}" y="${y-4}">${esc(node.type.toUpperCase())}</text><text class="demo-node-label" x="${x-115}" y="${y+14}">${esc(node.label||node.id)}</text></g>`});
+  svg+=`</svg>`;$("#demoGraph").innerHTML=svg;
+}
+function renderDemoResult(result,catalog){
+  const selectedNodes=(result.nodes||[]).filter(n=>n.type==="Tool"||n.type==="KnownTool"),selectedIds=new Set(selectedNodes.map(n=>n.id));
+  const fullTools=catalog.tools,selectedTools=fullTools.filter(t=>selectedIds.has(t.key));
+  const fullTokens=result.full_catalog_estimated_tool_context_tokens??catalog.estimated_tool_context_tokens;
+  const selectedTokens=result.estimated_tool_context_tokens,delta=fullTokens-selectedTokens;
+  $("#demoFullCount").textContent=`${fullTools.length} tools · ${fullTokens.toLocaleString()} est. tokens`;
+  $("#demoSelectedCount").textContent=`${selectedTools.length} tools · ${selectedTokens.toLocaleString()} est. tokens`;
+  $("#demoSavings").textContent=delta>=0?`${delta.toLocaleString()} fewer est. tokens`:`${Math.abs(delta).toLocaleString()} more est. tokens`;
+  $("#demoComparison").hidden=false;$("#demoResult").hidden=false;
+  $("#demoResultTitle").textContent=`${selectedTools.length} of ${fullTools.length} tools selected`;
+  const complete=!!result.complete;const chip=$("#demoComplete");chip.textContent=complete?"DECLARED PREREQUISITES SATISFIED":"INCOMPLETE · SEE MISSING";chip.className=`completion-chip ${complete?"complete":"incomplete"}`;
+  const missingBox=$("#demoMissing");missingBox.hidden=!missing.length;missingBox.textContent=missing.length?`Missing prerequisites for this retrieval budget: ${missing.join(", ")}`:"";
+  renderDemoGraph(result);
+  $("#demoToolList").innerHTML=selectedNodes.map(node=>{const why=(node.metadata?.why||[]).join("; ")||"Known or supplied context";return `<details><summary><code>${esc(node.id)}</code><span>${esc(why)}</span></summary><p>${esc(node.metadata?.description||"")}</p><pre>${esc(JSON.stringify(node.metadata?.input_schema||{},null,2))}</pre></details>`}).join("")||'<p class="empty-state">No tools were selected for this request.</p>';
+  const missing=result.missing_dependencies||[],ctx7=result.catalog==="developer-tools"&&/context7|react|documentation|docs/i.test($("#demoTask").value);
+  let condition="No conditional dependency applies to this task.";
+  if(ctx7){const hasId=/\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/.test($("#demoTask").value);condition=hasId?"Context7 library ID is already present; the resolver can be skipped.":"No Context7 library ID was supplied; the conditional resolver is needed before query-docs."}
+  $("#demoTechnical").textContent=JSON.stringify({catalog:catalog.id,catalog_version:result.catalog_version,retrieval_strategy:result.strategy,max_tools:Number($("#demoBudget").value),estimated_context:{method:result.token_estimation_method,full_catalog_tokens:fullTokens,retrieved_tool_tokens:selectedTokens},selected_tool_ids:selectedNodes.map(n=>n.id),selection_reasons:Object.fromEntries(selectedNodes.map(n=>[n.id,n.metadata?.why||[]])),relationships:result.edges,missing_dependencies:missing,complete:result.complete,conditional_prerequisite_note:condition,sdk_example:`from contextgraph import ContextGraph\nwith ContextGraph("http://127.0.0.1:8001") as graph:\n    result = graph.retrieve(${JSON.stringify($("#demoTask").value)}, catalog=${JSON.stringify(catalog.id)}, max_tools=${Number($("#demoBudget").value)}, strategy="v2")`},null,2);
+  const conditionalEdges=(result.edges||[]).filter(e=>e.type.includes("CONDITIONAL"));
+  const mode=$("#demoStrategy").value;$("#demoNotice").textContent=`${catalog.source} Retrieval: ${mode}; ${result.retrieval_ms??"—"} ms. ${conditionalEdges.length?"A conditional prerequisite edge was selected.":condition} ${missing.length?`Missing prerequisites: ${missing.join(", ")}.`:""}`;
+}
+async function runDemoRetrieval(){
+  const button=$("#runDemoRetrieval"),catalog=$("#demoCatalog").value,task=$("#demoTask").value.trim(),strategy=$("#demoStrategy").value,maxTools=Number($("#demoBudget").value);
+  if(task.length<8){$("#demoNotice").textContent="Enter a task with at least 8 characters.";return}
+  if(!Number.isInteger(maxTools)||maxTools<1||maxTools>8){$("#demoNotice").textContent="Tool budget must be a whole number from 1 to 8.";return}
+  const definition=state.demoCatalogs?.find(c=>c.id===catalog);if(!definition)return;
+  button.disabled=true;button.textContent="Retrieving…";$("#demoNotice").textContent="Running bounded catalog retrieval…";
+  try{const result=await api(`/api/demo/retrieve/${encodeURIComponent(catalog)}`,{method:"POST",body:JSON.stringify({task,strategy,max_tools:maxTools})});renderDemoResult(result,definition)}catch(e){$("#demoNotice").textContent=`Retrieval failed: ${e.message}`;$("#demoResult").hidden=true;$("#demoComparison").hidden=true}
+  finally{button.disabled=false;button.innerHTML='Retrieve context <span>→</span>'}
+}
+
 async function boot(){
-  drawHistoricalBars();await Promise.allSettled([loadHealth(),loadOrders(),loadRegistry()]);updateModeNote();
+  drawHistoricalBars();await Promise.allSettled([loadHealth(),loadOrders(),loadRegistry(),loadDemoCatalogs()]);updateModeNote();
   $("#orderSelect").addEventListener("change",()=>{if(!$("#graphOrder").value)$("#graphOrder").value=$("#orderSelect").value});
 }
 boot();
