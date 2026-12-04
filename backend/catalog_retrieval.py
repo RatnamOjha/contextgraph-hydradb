@@ -9,7 +9,7 @@ _WORD = re.compile(r"[a-z0-9]+")
 _STOPWORDS = {"a", "an", "and", "are", "as", "at", "by", "for", "from", "how", "i", "in", "is", "it", "of", "on", "or", "the", "to", "with", "this", "that", "find", "get", "check", "look", "up",
     # Common request scaffolding should not route to a tool merely because its
     # description happens to say "tool", "show", or "application".
-    "what", "which", "where", "who", "when", "why", "does", "do", "did", "has", "have", "had", "we", "our", "you", "your", "here", "around", "app", "application", "tool", "tools", "show", "happening", "sort", "sorted", "out", "decide", "decides", "lately", "recently"}
+    "what", "which", "where", "who", "when", "why", "does", "do", "did", "has", "have", "had", "we", "our", "you", "your", "here", "around", "about", "anything", "app", "application", "tool", "tools", "show", "happening", "sort", "sorted", "out", "decide", "decides", "lately", "recently"}
 
 _RECENT_ACTIVITY = re.compile(r"\b(?:what(?:['’]s| is| has)?\s+(?:been\s+)?(?:changing|changed|new)|(?:recent|latest|lately)\s+(?:changes|activity|updates)|changed\s+(?:around\s+here\s+)?(?:lately|recently))\b")
 _REPOSITORY_OVERVIEW = re.compile(r"\b(?:repository|repo)\b.*\b(?:overview|default\s+branch|about|summary)\b|\b(?:overview|summary)\b.*\b(?:repository|repo)\b")
@@ -36,7 +36,17 @@ def _query_context(task: str) -> tuple[set[str], set[str], str | None]:
     terms = _tokens(task)
     intents: set[str] = set()
     entity: str | None = None
-    if _RECENT_ACTIVITY.search(normalized):
+    raw_tokens = set(_WORD.findall(normalized))
+    temporal_request = bool(raw_tokens & {"recent", "recently", "latest", "newest", "lately"})
+    # Treat common event verbs as activity language when paired with a
+    # temporal modifier. This is a token-level paraphrase rule, not a phrase
+    # template tied to one prompt.
+    activity_verbs = {"land", "merge", "ship", "add", "change", "update", "commit", "release", "publish"}
+    activity_request = any(token in activity_verbs
+        or (token.endswith("ed") and token[:-2] in activity_verbs)
+        or (token.endswith("s") and token[:-1] in activity_verbs)
+        for token in raw_tokens)
+    if _RECENT_ACTIVITY.search(normalized) or (temporal_request and activity_request):
         terms.update(_tokens("list recent commit history changes"))
         intents.add("recent_activity")
     # Treat a repository plus a request for its default branch as repository
@@ -61,6 +71,7 @@ def _query_context(task: str) -> tuple[set[str], set[str], str | None]:
         terms.update(_tokens("search issue"))
         if re.search(r"\b(?:read|detail|details|summari[sz]e|review)\b", normalized):
             terms.update(_tokens("read issue details"))
+            intents.add("issue_detail")
     if re.search(r"\blist\b.*\bissues?\b", normalized):
         intents.add("issue_list")
     if _PULL_REQUEST_ID.search(normalized):
@@ -116,11 +127,14 @@ def retrieve_catalog_context(
             continue
         if "issue_lookup" in intents and "pull_request" in ident_lc:
             continue
-        if ("field" in _tokens(str(row.get("description") or ""))
-                and "field" not in _tokens(normalized_task)):
+        name_terms = _tokens(f"{row.get('name', '')} {ident}")
+        task_terms = _tokens(normalized_task)
+        # Avoid incidental description vocabulary suppressing a tool whose
+        # own capability the task explicitly requests (issue fields mention
+        # "type" in their description because field values have types).
+        if "field" in name_terms and "field" not in task_terms:
             continue
-        if ("type" in _tokens(str(row.get("description") or ""))
-                and "type" not in _tokens(normalized_task)):
+        if "type" in name_terms and "type" not in task_terms:
             continue
         if "list_issues" in ident_lc and "issue_search" in intents:
             continue
@@ -137,7 +151,6 @@ def retrieve_catalog_context(
                 continue
             if not any(verb in ident_lc for verb in ("read", "get", "detail")):
                 continue
-        name_terms = _tokens(f"{row.get('name', '')} {ident}")
         description_terms = _tokens(str(row.get("description") or ""))
         name_matches = sorted(original_terms & name_terms)
         description_matches = sorted(original_terms & description_terms)
@@ -169,6 +182,9 @@ def retrieve_catalog_context(
             # Search must be surfaced ahead of a read operation when the task
             # asks the agent to locate an issue before inspecting it.
             score += 4.0
+        if "issue_detail" in intents and any(
+                verb in name_terms for verb in ("read", "get", "detail")):
+            score += 2.0
         if ("code_location" in intents and "search" in name_terms
                 and capability_terms & {"code", "symbol", "function", "class", "implementation"}):
             score += 6.0

@@ -7,7 +7,7 @@ def github_tools():
         ("search_commits", "Search for commits across GitHub repositories using commit search syntax."),
         ("search_repositories", "Find GitHub repositories by name, description, readme, topics, or metadata."),
         ("list_branches", "List branches in a GitHub repository."),
-        ("search_issues", "Search issues using natural-language semantic matching for conceptual or paraphrased queries."),
+        ("search_issues", "Search issues using natural-language semantic matching for conceptual or paraphrased queries, for example login fails after password reset."),
         ("issue_read", "Get information about a specific issue in a GitHub repository."),
         ("list_issues", "List issues in a GitHub repository."),
         ("list_issue_fields", "List issue fields for a repository or organization."),
@@ -39,6 +39,10 @@ def test_recent_change_paraphrase_routes_to_commit_activity_not_empty_or_search(
     reason = result["nodes"][1]["metadata"]["why"]
     assert any(item.startswith("Intent expansion matches") for item in reason)
     assert not any("Task terms match tool name/ID: list, commit" in item for item in reason)
+
+
+def test_temporal_event_wording_routes_to_commit_activity():
+    assert selected("What landed most recently?") == ["list_commits"]
 
 
 def test_explicit_pr_number_routes_to_direct_read_not_search_or_list():
@@ -75,6 +79,14 @@ def test_issue_search_and_explicit_issue_read_remain_distinct():
         "Locate the most relevant open issue about authentication, then read its details."
     ) == ["search_issues", "issue_read"]
     assert selected("List open issues.") == ["list_issues"]
+
+
+def test_generic_about_word_does_not_add_unrelated_tools_to_vague_login_search():
+    assert selected("Anything about login?") == ["search_issues"]
+
+
+def test_issue_field_capability_survives_type_vocabulary_in_its_description():
+    assert "list_issue_fields" in selected("Which fields are defined on issues for this repository?")
 
 
 def test_explicit_list_and_search_intents_are_preserved():

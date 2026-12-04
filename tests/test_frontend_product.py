@@ -50,8 +50,15 @@ def test_playground_has_accessible_task_input_and_real_retrieval_controls():
 
 def test_demo_renderer_declares_missing_dependencies_before_displaying_them():
     app = (ROOT / "web/app.js").read_text()
-    declaration = app.index('const missing=result.missing_dependencies||[],mode=$("#demoStrategy").value;')
-    display = app.index("missingBox.hidden=!missing.length")
+    declaration = app.index('const complete=!!result.complete;const missing=result.missing_dependencies||[],omitted=result.omitted_tool_ids||[]')
+    display = app.index("missingBox.hidden=!notes.length")
     assert declaration < display
     assert declaration < app.index("const sdkMode=mode===")
     assert 'mode==="static"?\'strategy="static"\'' in app
+
+
+def test_demo_renderer_distinguishes_missing_prerequisites_from_budget_omissions():
+    app = (ROOT / "web/app.js").read_text()
+    assert '"MISSING DECLARED PREREQUISITE"' in app
+    assert '"CANDIDATES OMITTED BY TOOL BUDGET"' in app
+    assert 'Other candidates omitted by the tool budget:' in app

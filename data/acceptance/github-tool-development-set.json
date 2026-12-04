@@ -1,0 +1,29 @@
+{
+  "dataset_status": "development smoke set; hand-authored to cover registered tool capabilities; not a holdout",
+  "catalog": "github-readonly",
+  "max_tools": 8,
+  "cases": [
+    {"tool": "get_commit", "task": "Inspect commit abc123 in this repository and summarize its metadata."},
+    {"tool": "get_file_contents", "task": "Open the README.md file from the project."},
+    {"tool": "get_label", "task": "Show the definition and details for the bug label."},
+    {"tool": "get_latest_release", "task": "What is the latest release published for the project?"},
+    {"tool": "get_release_by_tag", "task": "Retrieve the release associated with version v2.4."},
+    {"tool": "get_tag", "task": "Look up the tag named v2.4 and its target."},
+    {"tool": "issue_read", "task": "Read issue number 42 from repository acme/app."},
+    {"tool": "list_branches", "task": "Display all branches available for repository acme/app."},
+    {"tool": "list_commits", "task": "Show recent commit activity for repository acme/app."},
+    {"tool": "list_issue_fields", "task": "What fields are defined on issues for this repository?"},
+    {"tool": "list_issue_types", "task": "What types of issues are supported for this repository?"},
+    {"tool": "list_issues", "task": "Display the open issues in repository acme/app."},
+    {"tool": "list_pull_requests", "task": "Display open pull requests for repository acme/app."},
+    {"tool": "list_releases", "task": "Show every release published by the project."},
+    {"tool": "list_repository_collaborators", "task": "List all collaborators for this repository."},
+    {"tool": "list_tags", "task": "List repository version tags."},
+    {"tool": "pull_request_read", "task": "Get details of pull request number 17."},
+    {"tool": "search_code", "task": "Find the implementation of a retry backoff function in the source."},
+    {"tool": "search_commits", "task": "Search commit history for messages mentioning authentication."},
+    {"tool": "search_issues", "task": "Find GitHub issues about sign-in failures."},
+    {"tool": "search_pull_requests", "task": "Search pull requests mentioning caching."},
+    {"tool": "search_repositories", "task": "Find repositories named contextgraph."}
+  ]
+}

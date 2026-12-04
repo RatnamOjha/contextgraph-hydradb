@@ -223,9 +223,9 @@ function renderDemoResult(result,catalog){
   $("#demoSavings").textContent=delta>=0?`${delta.toLocaleString()} fewer est. tokens`:`${Math.abs(delta).toLocaleString()} more est. tokens`;
   $("#demoComparison").hidden=false;$("#demoResult").hidden=false;
   $("#demoResultTitle").textContent=`${selectedTools.length} of ${fullTools.length} tools selected`;
-  const complete=!!result.complete;const chip=$("#demoComplete");chip.textContent=complete?"DECLARED PREREQUISITES SATISFIED":"INCOMPLETE · SEE MISSING";chip.className=`completion-chip ${complete?"complete":"incomplete"}`;
-  const missing=result.missing_dependencies||[],mode=$("#demoStrategy").value;
-  const missingBox=$("#demoMissing");missingBox.hidden=!missing.length;missingBox.textContent=missing.length?`Missing prerequisites for this retrieval budget: ${missing.join(", ")}`:"";
+  const complete=!!result.complete;const missing=result.missing_dependencies||[],omitted=result.omitted_tool_ids||[],mode=$("#demoStrategy").value;
+  const chip=$("#demoComplete");chip.textContent=missing.length?"MISSING DECLARED PREREQUISITE":omitted.length?"CANDIDATES OMITTED BY TOOL BUDGET":complete?"DECLARED PREREQUISITES SATISFIED":"INCOMPLETE RETRIEVAL";chip.className=`completion-chip ${complete?"complete":"incomplete"}`;
+  const missingBox=$("#demoMissing"),notes=[];if(missing.length)notes.push(`Missing prerequisites: ${missing.join(", ")}`);if(omitted.length)notes.push(`Other candidates omitted by the tool budget: ${omitted.join(", ")}`);missingBox.hidden=!notes.length;missingBox.textContent=notes.join(" · ");
   renderDemoGraph(result);
   $("#demoToolList").innerHTML=selectedNodes.map(node=>{const why=(node.metadata?.why||[]).join("; ")||"Known or supplied context";return `<details><summary><code>${esc(node.id)}</code><span>${esc(why)}</span></summary><p>${esc(node.metadata?.description||"")}</p><pre>${esc(JSON.stringify(node.metadata?.input_schema||{},null,2))}</pre></details>`}).join("")||'<p class="empty-state">No tools were selected for this request.</p>';
   const ctx7=result.catalog==="developer-tools"&&/context7|react|documentation|docs/i.test($("#demoTask").value);
