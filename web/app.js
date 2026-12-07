@@ -14,6 +14,9 @@ const taskBySkill = {order_support:"What is the status of this order?",product_r
 function navigate(page) {
   if (!$("#page-"+page)) return;
   state.page=page;
+  document.body.classList.toggle("workspace-view", page !== "overview");
+  document.body.classList.remove("site-nav-open");
+  $("#publicMenuToggle").setAttribute("aria-expanded","false");
   $$(".page").forEach(el=>el.classList.toggle("active",el.id===`page-${page}`));
   $$(".nav-item").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
   const label={overview:"Overview",playground:"Playground",graph:"Graph Explorer",learning:"Learning Lab",registry:"Tool Registry",evaluations:"Evaluations",docs:"Documentation"}[page];
@@ -26,7 +29,52 @@ function navigate(page) {
 $$('[data-page]').forEach(el=>el.addEventListener("click",e=>{e.preventDefault();navigate(el.dataset.page)}));
 $$('[data-go]').forEach(el=>el.addEventListener("click",()=>navigate(el.dataset.go)));
 $("#mobileMenu").addEventListener("click",()=>document.body.classList.toggle("nav-open"));
+$("#publicMenuToggle").addEventListener("click",e=>{const open=document.body.classList.toggle("site-nav-open");e.currentTarget.setAttribute("aria-expanded",String(open))});
+$("#publicNavLinks").addEventListener("click",e=>{if(e.target.closest("a")){document.body.classList.remove("site-nav-open");$("#publicMenuToggle").setAttribute("aria-expanded","false")}});
 $("#themeToggle").addEventListener("click",()=>document.body.classList.toggle("night"));
+
+const explainerBeats=[
+  {title:"A growing catalog",text:"An agent may have many connected tools. Sending every definition can add irrelevant context before the task begins.",step:"01 — CATALOG"},
+  {title:"A task arrives",text:"The host sends a plain-language request and the catalog boundary to ContextGraph.",step:"02 — TASK"},
+  {title:"Relevant capabilities surface",text:"Retrieval selects a focused tool set and explains why each definition was included.",step:"03 — RETRIEVE"},
+  {title:"Declared prerequisites follow",text:"The graph adds get_order because the selected refund eligibility tool declares that prerequisite.",step:"04 — RESOLVE"},
+  {title:"The agent host stays in control",text:"The SDK returns tool metadata. The host executes it. The same integration pattern can serve retail, support, developer, and finance workflows.",step:"05 — INTEGRATE"},
+];
+let explainerTimer=null;
+function showExplainerStep(index){
+  const stage=$("#explainerStage"),step=(index+explainerBeats.length)%explainerBeats.length,beat=explainerBeats[step];
+  stage.dataset.step=String(step);$("#explainerCounter").textContent=`${String(step+1).padStart(2,"0")} / 05`;
+  $("#explainerBeat").textContent=String(step+1);$("#explainerBeatTitle").textContent=beat.title;
+  $("#explainerBeatText").textContent=beat.text;$("#explainerProgress").textContent=beat.step;
+  $$("[data-explainer-step]").forEach(button=>{if(Number(button.dataset.explainerStep)===step)button.setAttribute("aria-current","step");else button.removeAttribute("aria-current")});
+}
+function stopExplainer(){if(explainerTimer){clearInterval(explainerTimer);explainerTimer=null}const button=$("#explainerPlay");button.textContent="Play walkthrough";button.setAttribute("aria-pressed","false")}
+$("#explainerPlay").addEventListener("click",e=>{
+  if(explainerTimer){stopExplainer();return}
+  showExplainerStep(Number($("#explainerStage").dataset.step||0));
+  e.currentTarget.textContent="Pause walkthrough";e.currentTarget.setAttribute("aria-pressed","true");
+  explainerTimer=setInterval(()=>showExplainerStep(Number($("#explainerStage").dataset.step||0)+1),12000);
+});
+$$('[data-explainer-step]').forEach(button=>button.addEventListener("click",()=>{showExplainerStep(Number(button.dataset.explainerStep));stopExplainer()}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopExplainer()});
+
+const useCases={
+  retail:{title:"Explain a sudden sales dip",description:"An analytics assistant may need a period comparison, then inventory or campaign context to investigate the change.",task:"Why did sales drop last week, and which products were affected?",tools:["compare_periods","get_revenue","get_stock"]},
+  support:{title:"Check an order before answering",description:"A support agent may need the customer record, order state, and policy capability before responding to a refund question.",task:"Does this returned order qualify for a refund?",tools:["lookup_customer","get_order","check_eligibility"]},
+  developer:{title:"Investigate a code change",description:"A developer agent may need repository search, file inspection, and a related issue or pull request before proposing a fix.",task:"Find the retry logic and check whether an open issue reports failures there.",tools:["search_code","get_file_contents","search_issues"]},
+  finance:{title:"Review a reconciliation exception",description:"An operations assistant may need transaction lookup, account context, and reconciliation rules to explain a discrepancy.",task:"Find unmatched transactions for this period and summarize the exceptions.",tools:["list_transactions","get_account","reconcile_period"]},
+};
+function showUseCase(id){
+  const data=useCases[id];if(!data)return;const panel=$("#usecase-panel");panel.setAttribute("aria-labelledby",`usecase-tab-${id}`);
+  $("#usecaseTitle").textContent=data.title;$("#usecaseDescription").textContent=data.description;$("#usecaseTask").textContent=`“${data.task}”`;
+  $("#usecaseCapabilities").innerHTML=data.tools.map(tool=>`<code>${esc(tool)}</code>`).join("");
+  $$('[data-usecase]').forEach(button=>button.setAttribute("aria-selected",String(button.dataset.usecase===id)));
+  panel.classList.remove("usecase-enter");void panel.offsetWidth;panel.classList.add("usecase-enter");
+}
+$$('[data-usecase]').forEach((button,index,buttons)=>{
+  button.addEventListener("click",()=>showUseCase(button.dataset.usecase));
+  button.addEventListener("keydown",event=>{let next=null;if(event.key==="ArrowRight")next=(index+1)%buttons.length;else if(event.key==="ArrowLeft")next=(index+buttons.length-1)%buttons.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=buttons.length-1;if(next!==null){event.preventDefault();buttons[next].focus();showUseCase(buttons[next].dataset.usecase)}});
+});
 
 async function loadHealth(){
   const dot=$("#healthDot"),text=$("#healthText"),apiText=$("#apiState");

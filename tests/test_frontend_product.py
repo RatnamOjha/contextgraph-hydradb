@@ -62,3 +62,33 @@ def test_demo_renderer_distinguishes_missing_prerequisites_from_budget_omissions
     assert '"MISSING DECLARED PREREQUISITE"' in app
     assert '"CANDIDATES OMITTED BY TOOL BUDGET"' in app
     assert 'Other candidates omitted by the tool budget:' in app
+
+
+def test_public_homepage_has_business_agnostic_story_and_qualified_evidence():
+    html = (ROOT / "web/index.html").read_text()
+    assert "Give your agents the right tools." in html
+    assert "Not every tool you have." in html
+    for section in ('id="product"', 'id="explainer"', 'id="how-it-works"',
+                    'id="use-cases"', 'id="usecase-panel"'):
+        assert section in html
+    assert "74.1%" in html and "533" in html and "138" in html
+    assert "Single deterministic local fixture" in html
+    assert "not active customer integrations" in html
+    assert 'customer-support.refunds.check_eligibility' in html
+    assert 'customer-support.orders.get_order' in html
+    assert 'developer-tools.context7.resolve-library-id' in html
+    assert 'data-page="playground"' in html or 'data-go="playground"' in html
+
+
+def test_public_interactions_are_keyboard_accessible_and_respect_reduced_motion():
+    html = (ROOT / "web/index.html").read_text()
+    app = (ROOT / "web/app.js").read_text()
+    css = (ROOT / "web/public.css").read_text()
+    assert 'aria-controls="publicNavLinks"' in html
+    assert 'role="tablist"' in html and 'aria-selected="true"' in html
+    assert 'data-explainer-step="0"' in html and 'aria-pressed="false"' in html
+    assert 'event.key==="ArrowRight"' in app and 'event.key==="Home"' in app
+    assert 'data-explainer-step' in app and 'visibilitychange' in app
+    assert '@media (max-width: 390px)' in css and '@media (max-width: 760px)' in css
+    assert '@media (prefers-reduced-motion: reduce)' in css
+    assert 'body.workspace-view .site-nav' in css
