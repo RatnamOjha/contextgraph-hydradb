@@ -18,9 +18,9 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 SCENES_DIR = ROOT / "docs/visual-review/contextgraph-demo-scenes"
 OUTPUT_DIR = ROOT / "web/media"
-OUTPUT = OUTPUT_DIR / "contextgraph-demo.mp4"
+OUTPUT = OUTPUT_DIR / "contextgraph-demo-silent-fallback.mp4"
 POSTER = OUTPUT_DIR / "contextgraph-demo-poster.jpg"
-SUBTITLES = OUTPUT_DIR / "contextgraph-demo.en.srt"
+SUBTITLES = OUTPUT_DIR / "contextgraph-demo-silent.en.srt"
 FPS = 30
 FADE_SECONDS = 0.30
 

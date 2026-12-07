@@ -1,59 +1,134 @@
 1
-00:00:00,000 --> 00:00:06,850
-For each task, an agent may need only a small part of a connected tool catalog.
+00:00:00,000 --> 00:00:03,920
+Imagine your AI agent has access to dozens
+of tools,
 
 2
-00:00:06,850 --> 00:00:09,550
-Start with the task and the catalog you want to search.
+00:00:03,920 --> 00:00:07,720
+but for any single request, it probably
+needs only a few.
 
 3
-00:00:09,550 --> 00:00:12,250
-Retrieve the relevant capability and explain why it was selected.
+00:00:07,720 --> 00:00:09,960
+That's where ContextGraph comes in.
 
 4
-00:00:12,250 --> 00:00:14,950
-Check declared prerequisites alongside task relevance.
+00:00:09,960 --> 00:00:11,280
+Here's how it works.
 
 5
-00:00:14,950 --> 00:00:17,650
-A required tool can add context needed to complete the task.
+00:00:11,280 --> 00:00:14,440
+Start with a task and your existing tool
+catalog.
 
 6
-00:00:17,650 --> 00:00:20,350
-Report unresolved prerequisites so the host can decide what to do.
+00:00:14,440 --> 00:00:17,280
+ContextGraph finds relevant capabilities,
 
 7
-00:00:20,350 --> 00:00:28,050
-Sample support catalog: refund eligibility depends on order details.
+00:00:17,280 --> 00:00:19,280
+follows declared dependencies,
 
 8
-00:00:28,050 --> 00:00:35,750
-The Playground shows API-backed results from a synthetic catalog, not live customer data.
+00:00:19,280 --> 00:00:21,480
+and flags anything that's missing.
 
 9
-00:00:35,750 --> 00:00:49,450
-One deterministic synthetic fixture. Same checked answer: 8 tools / 533 estimated tokens → 2 tools / 138 estimated tokens (74.1% less). Tool-definition estimate only; no actual LLM usage or production savings.
+00:00:21,480 --> 00:00:23,120
+Take a refund request.
 
 10
-00:00:49,450 --> 00:00:52,650
-Illustrative retail workflow: investigate a sales dip.
+00:00:23,120 --> 00:00:25,920
+In this example, checking eligibility
+requires
 
 11
-00:00:52,650 --> 00:00:55,850
-Illustrative support workflow: inspect order and policy context.
+00:00:25,920 --> 00:00:27,720
+order details first.
 
 12
-00:00:55,850 --> 00:00:59,050
-Illustrative developer workflow: retrieve documentation capabilities.
+00:00:27,760 --> 00:00:31,040
+ContextGraph makes that relationship
+explicit.
 
 13
-00:00:59,050 --> 00:01:02,250
-Illustrative finance workflow: investigate a reconciliation exception.
+00:00:31,040 --> 00:00:32,440
+Inside the Playground,
 
 14
-00:01:02,250 --> 00:01:11,950
-The Python SDK returns definitions and dependency evidence. Your host executes tools and owns authorization.
+00:00:32,440 --> 00:00:35,680
+you can see the selected tools and their
+dependencies.
 
 15
-00:01:11,950 --> 00:01:19,800
-Connect a catalog and try ContextGraph in the Playground.
+00:00:35,680 --> 00:00:38,960
+Your application still handles tool
+execution.
+
+16
+00:00:38,960 --> 00:00:41,320
+Now, here's the interesting part.
+
+17
+00:00:41,320 --> 00:00:43,080
+In one synthetic test,
+
+18
+00:00:43,080 --> 00:00:46,240
+the full catalog used eight tool
+definitions
+
+19
+00:00:46,240 --> 00:00:49,520
+estimated at 533 tokens.
+
+20
+00:00:49,520 --> 00:00:53,880
+ContextGraph selected just two at 138.
+
+21
+00:00:53,880 --> 00:00:57,880
+That's roughly 74% less tool-definition
+context
+
+22
+00:00:57,880 --> 00:01:00,560
+with the same verified fixture answer.
+
+23
+00:01:00,560 --> 00:01:03,520
+These are estimates, not actual model usage
+
+24
+00:01:03,520 --> 00:01:05,200
+or production savings,
+
+25
+00:01:05,200 --> 00:01:07,600
+and it's not limited to customer support.
+
+26
+00:01:07,600 --> 00:01:10,120
+The same approach can work across retail,
+
+27
+00:01:10,120 --> 00:01:14,160
+developer tools, finance, and internal
+operations.
+
+28
+00:01:14,160 --> 00:01:17,440
+With the Python SDK, you control execution
+
+29
+00:01:17,440 --> 00:01:20,960
+while ContextGraph handles tool-context
+retrieval.
+
+30
+00:01:20,960 --> 00:01:23,280
+ContextGraph: give your agents
+
+31
+00:01:23,280 --> 00:01:26,280
+the right tools, not every tool you have.

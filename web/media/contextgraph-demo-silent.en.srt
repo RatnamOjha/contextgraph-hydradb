@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:06,850
+For each task, an agent may need only a small part of a connected tool catalog.
+
+2
+00:00:06,850 --> 00:00:09,550
+Start with the task and the catalog you want to search.
+
+3
+00:00:09,550 --> 00:00:12,250
+Retrieve the relevant capability and explain why it was selected.
+
+4
+00:00:12,250 --> 00:00:14,950
+Check declared prerequisites alongside task relevance.
+
+5
+00:00:14,950 --> 00:00:17,650
+A required tool can add context needed to complete the task.
+
+6
+00:00:17,650 --> 00:00:20,350
+Report unresolved prerequisites so the host can decide what to do.
+
+7
+00:00:20,350 --> 00:00:28,050
+Sample support catalog: refund eligibility depends on order details.
+
+8
+00:00:28,050 --> 00:00:35,750
+The Playground shows API-backed results from a synthetic catalog, not live customer data.
+
+9
+00:00:35,750 --> 00:00:49,450
+One deterministic synthetic fixture. Same checked answer: 8 tools / 533 estimated tokens → 2 tools / 138 estimated tokens (74.1% less). Tool-definition estimate only; no actual LLM usage or production savings.
+
+10
+00:00:49,450 --> 00:00:52,650
+Illustrative retail workflow: investigate a sales dip.
+
+11
+00:00:52,650 --> 00:00:55,850
+Illustrative support workflow: inspect order and policy context.
+
+12
+00:00:55,850 --> 00:00:59,050
+Illustrative developer workflow: retrieve documentation capabilities.
+
+13
+00:00:59,050 --> 00:01:02,250
+Illustrative finance workflow: investigate a reconciliation exception.
+
+14
+00:01:02,250 --> 00:01:11,950
+The Python SDK returns definitions and dependency evidence. Your host executes tools and owns authorization.
+
+15
+00:01:11,950 --> 00:01:19,800
+Connect a catalog and try ContextGraph in the Playground.

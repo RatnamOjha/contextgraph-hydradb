@@ -137,9 +137,10 @@ def test_homepage_video_is_native_controlled_captioned_and_lazy_loaded():
     assert 'aria-describedby="productVideoCaption"' in html
     assert 'poster="/assets/media/contextgraph-demo-poster.jpg"' in html
     assert 'src="/assets/media/contextgraph-demo.mp4" type="video/mp4"' in html
+    assert '<track kind="captions" src="/assets/media/contextgraph-demo.en.vtt" srclang="en" label="English" default>' in html
     assert 'href="/assets/media/contextgraph-demo.en.srt" download' in html
     assert 'id="productVideoTranscript"' in html
-    assert "Read the video transcript" in html and "Illustrative finance workflow" in html
+    assert "Read the video transcript" in html and "the full catalog used eight tool definitions estimated at 533 tokens" in html
     assert "autoplay" not in html
-    for asset in ("contextgraph-demo.mp4", "contextgraph-demo-poster.jpg", "contextgraph-demo.en.srt"):
+    for asset in ("contextgraph-demo.mp4", "contextgraph-demo-poster.jpg", "contextgraph-demo.en.srt", "contextgraph-demo.en.vtt", "contextgraph-demo-silent-fallback.mp4"):
         assert (ROOT / "web/media" / asset).is_file()

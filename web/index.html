@@ -77,28 +77,21 @@
             <figure class="product-video-card">
               <video controls playsinline preload="none" poster="/assets/media/contextgraph-demo-poster.jpg" aria-label="ContextGraph product tour with English captions" aria-describedby="productVideoCaption">
                 <source src="/assets/media/contextgraph-demo.mp4" type="video/mp4">
+                <track kind="captions" src="/assets/media/contextgraph-demo.en.vtt" srclang="en" label="English" default>
                 Your browser does not support HTML video. <a href="/assets/media/contextgraph-demo.mp4">Download the ContextGraph product tour.</a>
               </video>
-              <figcaption id="productVideoCaption">Caption-led recording of the local website. English captions are embedded in the video. Sample catalog and fixture results are labeled.</figcaption>
+              <figcaption id="productVideoCaption">Narrated product tour with synchronized English captions in the player controls. Sample catalog and fixture results are labeled.</figcaption>
             </figure>
             <details class="product-video-transcript" id="productVideoTranscript">
               <summary>Read the video transcript and download subtitles</summary>
               <ol>
-                <li>For each task, an agent may need only a small part of a connected tool catalog.</li>
-                <li>Start with the task and the catalog you want to search.</li>
-                <li>Retrieve the relevant capability and explain why it was selected.</li>
-                <li>Check declared prerequisites alongside task relevance.</li>
-                <li>A required tool can add context needed to complete the task.</li>
-                <li>Report unresolved prerequisites so the host can decide what to do.</li>
-                <li>Sample support catalog: refund eligibility depends on order details.</li>
-                <li>The Playground shows API-backed results from a synthetic catalog, not live customer data.</li>
-                <li>One deterministic synthetic fixture. Same checked answer: 8 tools / 533 estimated tokens to 2 tools / 138 estimated tokens (74.1% less). Tool-definition estimate only; no actual LLM usage or production savings.</li>
-                <li>Illustrative retail workflow: investigate a sales dip.</li>
-                <li>Illustrative support workflow: inspect order and policy context.</li>
-                <li>Illustrative developer workflow: retrieve documentation capabilities.</li>
-                <li>Illustrative finance workflow: investigate a reconciliation exception.</li>
-                <li>The Python SDK returns definitions and dependency evidence. Your host executes tools and owns authorization.</li>
-                <li>Connect a catalog and try ContextGraph in the Playground.</li>
+                <li>Imagine your AI agent has access to dozens of tools, but for any single request, it probably needs only a few. That's where ContextGraph comes in. Here's how it works.</li>
+                <li>Start with a task and your existing tool catalog. ContextGraph finds relevant capabilities, follows declared dependencies, and flags anything that's missing.</li>
+                <li>Take a refund request. In this example, checking eligibility requires order details first. ContextGraph makes that relationship explicit.</li>
+                <li>Inside the Playground, you can see the selected tools and their dependencies. Your application still handles tool execution.</li>
+                <li>Now, here's the interesting part. In one synthetic test, the full catalog used eight tool definitions estimated at 533 tokens. ContextGraph selected just two at 138. That's roughly 74% less tool-definition context with the same verified fixture answer. These are estimates, not actual model usage or production savings.</li>
+                <li>And it's not limited to customer support. The same approach can work across retail, developer tools, finance, and internal operations.</li>
+                <li>With the Python SDK, you control execution while ContextGraph handles tool-context retrieval. ContextGraph: give your agents the right tools, not every tool you have.</li>
               </ol>
               <a href="/assets/media/contextgraph-demo.en.srt" download>Download editable English subtitles (.srt)</a>
             </details>
