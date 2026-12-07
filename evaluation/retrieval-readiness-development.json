@@ -1,0 +1,26 @@
+{
+  "dataset": "ContextGraph retrieval readiness development set v1",
+  "label_status": "assistant-authored candidate labels, manually contract-checked against the pinned MCP tool metadata; not user-reviewed and not execution-verified",
+  "catalog": "contextgraph-external-test",
+  "catalog_revision": "@modelcontextprotocol/server-filesystem 2.4.1; mcp-server-git 2026.11.27; @upstash/context7-mcp 4.9.1",
+  "split_policy": "Family grouped. Use only for development/calibration. No task family in this file is present in the frozen holdout file.",
+  "unsupported_policy": "An empty required_tools list means no catalog tool satisfies the requested action.",
+  "tasks": [
+    {"id":"D01","family":"fs_content_read","bucket":"paraphrase","task":"Show me what's written in the sandbox notes, in plain text.","required_tools":["contextgraph-external-test.filesystem.read_text_file"],"prerequisite_ids":[]},
+    {"id":"D02","family":"fs_content_read","bucket":"overlap","task":"Open the sample README and return its text, not metadata.","required_tools":["contextgraph-external-test.filesystem.read_text_file"],"prerequisite_ids":[]},
+    {"id":"D03","family":"fs_path_lookup","bucket":"paraphrase","task":"Locate every file whose name contains 'notes' below the sandbox root.","required_tools":["contextgraph-external-test.filesystem.search_files"],"prerequisite_ids":[]},
+    {"id":"D04","family":"fs_path_lookup","bucket":"overlap","task":"Tell me the precise properties of the README file, such as its size and timestamps.","required_tools":["contextgraph-external-test.filesystem.get_file_info"],"prerequisite_ids":[]},
+    {"id":"D05","family":"fs_directory_view","bucket":"overlap","task":"Give a shallow inventory of the workspace and include sizes for each entry.","required_tools":["contextgraph-external-test.filesystem.list_directory_with_sizes"],"prerequisite_ids":[]},
+    {"id":"D06","family":"fs_directory_view","bucket":"paraphrase","task":"Reconstruct the nested layout of folders and files under the sandbox.","required_tools":["contextgraph-external-test.filesystem.directory_tree"],"prerequisite_ids":[]},
+    {"id":"D07","family":"fs_multi_file","bucket":"multi-tool","task":"Read README.md and notes.txt in one result.","required_tools":["contextgraph-external-test.filesystem.read_multiple_files"],"prerequisite_ids":[]},
+    {"id":"D08","family":"git_worktree","bucket":"paraphrase","task":"Are there edits in the checkout that have not been committed?","required_tools":["contextgraph-external-test.git.git_status"],"prerequisite_ids":[]},
+    {"id":"D09","family":"git_patch_view","bucket":"overlap","task":"Show only the tracked changes that are still outside the staging area.","required_tools":["contextgraph-external-test.git.git_diff_unstaged"],"prerequisite_ids":[]},
+    {"id":"D10","family":"git_patch_view","bucket":"overlap","task":"Review the patch that is already in the index and ready for commit.","required_tools":["contextgraph-external-test.git.git_diff_staged"],"prerequisite_ids":[]},
+    {"id":"D11","family":"git_history","bucket":"paraphrase","task":"Trace the repository's recent check-ins.","required_tools":["contextgraph-external-test.git.git_log"],"prerequisite_ids":[]},
+    {"id":"D12","family":"git_history","bucket":"multi-tool","task":"Find the newest commit and inspect the change it introduced.","required_tools":["contextgraph-external-test.git.git_log","contextgraph-external-test.git.git_show"],"prerequisite_ids":[]},
+    {"id":"D13","family":"git_change_review","bucket":"multi-tool","task":"Compare the repository's tracked modifications across the index and working tree.","required_tools":["contextgraph-external-test.git.git_diff"],"prerequisite_ids":[]},
+    {"id":"D14","family":"git_history_integration","bucket":"paraphrase","task":"Bring another branch's changes into the current line of work.","required_tools":["contextgraph-external-test.git.git_merge"],"prerequisite_ids":[]},
+    {"id":"D15","family":"email_delivery","bucket":"unsupported","task":"Send the README to my manager as an email attachment.","required_tools":[],"prerequisite_ids":[]},
+    {"id":"D16","family":"cloud_deployment","bucket":"unsupported","task":"Create a cloud deployment and publish this repository publicly.","required_tools":[],"prerequisite_ids":[]}
+  ]
+}

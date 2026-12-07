@@ -23,7 +23,9 @@ The local MCP stdio command is executable code. `add_mcp_server()` starts exactl
 
 ## Hosted deployment status
 
-Render hosts the public Olist demonstration, not a private developer-catalog service. Catalog registration is disabled there, the demo API is unauthenticated, and Render Free storage is ephemeral. Do not enable public catalog writes by setting the local flags. Production onboarding needs user authentication, per-catalog authorization, secure secret management, durable storage, and operational limits before a developer can safely upload private catalogs.
+Render hosts the public Olist demonstration, not a private developer-catalog service. Render runtime markers automatically enable public-preview safeguards, even if `CONTEXTGRAPH_PUBLIC_PREVIEW` is not set. In that mode, `/api/seed`, both evaluation endpoints, all `/api/learning/*` endpoints, catalog registration, and agent execution return HTTP 403 before touching HydraDB or a model provider. Deterministic fixture execution remains available and skips execution-trace writes; read-only catalog retrieval remains available. `/api/run` agent mode is blocked for both synthetic and historical tasks. Startup still seeds and warms the dedicated demo graph using a randomly generated, process-local bearer token sent only over loopback; ordinary local requests are also denied.
+
+Render Free storage is ephemeral. Do not enable public catalog writes by setting local flags. Production onboarding needs user authentication, per-catalog authorization, secure secret management, durable storage, and operational limits before a developer can safely upload private catalogs. The startup entrypoint still seeds and warms the dedicated demo graph as part of service initialization; public request routes cannot invoke that bootstrap operation.
 
 ## Safe testing
 

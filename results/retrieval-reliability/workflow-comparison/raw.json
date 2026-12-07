@@ -1,0 +1,2238 @@
+{
+  "tasks": [
+    {
+      "task_id": "github_history",
+      "task_family": "repository history",
+      "catalog": "github-readonly",
+      "task": "Show recent commit activity for repository acme/app.",
+      "expected_tool_ids": [
+        "github-readonly.github.list_commits"
+      ],
+      "expected_final_answer": "Latest fixture commit a1b2c3: Improve retry backoff.",
+      "response_kind": "execute",
+      "strategies": [
+        {
+          "strategy": "full_catalog",
+          "tool_ids": [
+            "github-readonly.github.get_commit",
+            "github-readonly.github.get_file_contents",
+            "github-readonly.github.get_label",
+            "github-readonly.github.get_latest_release",
+            "github-readonly.github.get_release_by_tag",
+            "github-readonly.github.get_tag",
+            "github-readonly.github.issue_read",
+            "github-readonly.github.list_branches",
+            "github-readonly.github.list_commits",
+            "github-readonly.github.list_issue_fields",
+            "github-readonly.github.list_issue_types",
+            "github-readonly.github.list_issues",
+            "github-readonly.github.list_pull_requests",
+            "github-readonly.github.list_releases",
+            "github-readonly.github.list_repository_collaborators",
+            "github-readonly.github.list_tags",
+            "github-readonly.github.pull_request_read",
+            "github-readonly.github.search_code",
+            "github-readonly.github.search_commits",
+            "github-readonly.github.search_issues",
+            "github-readonly.github.search_pull_requests",
+            "github-readonly.github.search_repositories"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.get_commit",
+              "github-readonly.github.get_file_contents",
+              "github-readonly.github.get_label",
+              "github-readonly.github.get_latest_release",
+              "github-readonly.github.get_release_by_tag",
+              "github-readonly.github.get_tag",
+              "github-readonly.github.issue_read",
+              "github-readonly.github.list_branches",
+              "github-readonly.github.list_commits",
+              "github-readonly.github.list_issue_fields",
+              "github-readonly.github.list_issue_types",
+              "github-readonly.github.list_issues",
+              "github-readonly.github.list_pull_requests",
+              "github-readonly.github.list_releases",
+              "github-readonly.github.list_repository_collaborators",
+              "github-readonly.github.list_tags",
+              "github-readonly.github.pull_request_read",
+              "github-readonly.github.search_code",
+              "github-readonly.github.search_commits",
+              "github-readonly.github.search_issues",
+              "github-readonly.github.search_pull_requests",
+              "github-readonly.github.search_repositories"
+            ]
+          ],
+          "retrieval_complete": true,
+          "agent": {
+            "answer": "Latest fixture commit a1b2c3: Improve retry backoff.",
+            "calls": [
+              "github-readonly.github.list_commits"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.list_commits",
+                "result": {
+                  "commits": [
+                    {
+                      "sha": "a1b2c3",
+                      "message": "Improve retry backoff"
+                    }
+                  ]
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": null,
+          "definition_count": 22,
+          "estimated_tool_definition_tokens": 8457,
+          "serialized_tool_definition_characters": 33825,
+          "estimated_definition_tokens_per_round": [
+            8457
+          ],
+          "estimated_total_definition_tokens_sent": 8457,
+          "estimated_tool_result_context_tokens": 40,
+          "tool_calls": [
+            "github-readonly.github.list_commits"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "dense_only",
+          "tool_ids": [
+            "github-readonly.github.search_commits",
+            "github-readonly.github.get_commit"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.search_commits",
+              "github-readonly.github.get_commit"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": null,
+            "calls": [],
+            "results": [],
+            "correct": false,
+            "missing_tool_ids": [
+              "github-readonly.github.list_commits"
+            ]
+          },
+          "retrieval_ms": 1.863,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 813,
+          "serialized_tool_definition_characters": 3252,
+          "estimated_definition_tokens_per_round": [
+            813
+          ],
+          "estimated_total_definition_tokens_sent": 813,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": false,
+          "final_answer_correct": false,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_static",
+          "tool_ids": [
+            "github-readonly.github.list_commits"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.list_commits"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "Latest fixture commit a1b2c3: Improve retry backoff.",
+            "calls": [
+              "github-readonly.github.list_commits"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.list_commits",
+                "result": {
+                  "commits": [
+                    {
+                      "sha": "a1b2c3",
+                      "message": "Improve retry backoff"
+                    }
+                  ]
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 0.783,
+          "definition_count": 1,
+          "estimated_tool_definition_tokens": 519,
+          "serialized_tool_definition_characters": 2075,
+          "estimated_definition_tokens_per_round": [
+            519
+          ],
+          "estimated_total_definition_tokens_sent": 519,
+          "estimated_tool_result_context_tokens": 40,
+          "tool_calls": [
+            "github-readonly.github.list_commits"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_with_recovery",
+          "tool_ids": [
+            "github-readonly.github.list_commits"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.list_commits"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "recovery_rounds": [
+            {
+              "budget": 2,
+              "tool_ids": [
+                "github-readonly.github.list_commits"
+              ],
+              "retrieval_complete": true,
+              "missing_dependencies": [],
+              "agent_missing_tool_ids": [],
+              "retrieval_ms": 0.471
+            }
+          ],
+          "retrieval_ms": 0.471,
+          "agent": {
+            "answer": "Latest fixture commit a1b2c3: Improve retry backoff.",
+            "calls": [
+              "github-readonly.github.list_commits"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.list_commits",
+                "result": {
+                  "commits": [
+                    {
+                      "sha": "a1b2c3",
+                      "message": "Improve retry backoff"
+                    }
+                  ]
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "definition_count": 1,
+          "estimated_tool_definition_tokens": 519,
+          "serialized_tool_definition_characters": 2075,
+          "estimated_definition_tokens_per_round": [
+            519
+          ],
+          "estimated_total_definition_tokens_sent": 519,
+          "estimated_tool_result_context_tokens": 40,
+          "tool_calls": [
+            "github-readonly.github.list_commits"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0,
+          "successful_dependency_recovery": false
+        }
+      ]
+    },
+    {
+      "task_id": "issue_investigation",
+      "task_family": "issue investigation",
+      "catalog": "github-readonly",
+      "task": "Find GitHub issues about sign-in failures and summarize the most relevant issue.",
+      "expected_tool_ids": [
+        "github-readonly.github.search_issues",
+        "github-readonly.github.issue_read"
+      ],
+      "expected_final_answer": "Issue #42, Login loop after password reset, is open.",
+      "response_kind": "execute",
+      "strategies": [
+        {
+          "strategy": "full_catalog",
+          "tool_ids": [
+            "github-readonly.github.get_commit",
+            "github-readonly.github.get_file_contents",
+            "github-readonly.github.get_label",
+            "github-readonly.github.get_latest_release",
+            "github-readonly.github.get_release_by_tag",
+            "github-readonly.github.get_tag",
+            "github-readonly.github.issue_read",
+            "github-readonly.github.list_branches",
+            "github-readonly.github.list_commits",
+            "github-readonly.github.list_issue_fields",
+            "github-readonly.github.list_issue_types",
+            "github-readonly.github.list_issues",
+            "github-readonly.github.list_pull_requests",
+            "github-readonly.github.list_releases",
+            "github-readonly.github.list_repository_collaborators",
+            "github-readonly.github.list_tags",
+            "github-readonly.github.pull_request_read",
+            "github-readonly.github.search_code",
+            "github-readonly.github.search_commits",
+            "github-readonly.github.search_issues",
+            "github-readonly.github.search_pull_requests",
+            "github-readonly.github.search_repositories"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.get_commit",
+              "github-readonly.github.get_file_contents",
+              "github-readonly.github.get_label",
+              "github-readonly.github.get_latest_release",
+              "github-readonly.github.get_release_by_tag",
+              "github-readonly.github.get_tag",
+              "github-readonly.github.issue_read",
+              "github-readonly.github.list_branches",
+              "github-readonly.github.list_commits",
+              "github-readonly.github.list_issue_fields",
+              "github-readonly.github.list_issue_types",
+              "github-readonly.github.list_issues",
+              "github-readonly.github.list_pull_requests",
+              "github-readonly.github.list_releases",
+              "github-readonly.github.list_repository_collaborators",
+              "github-readonly.github.list_tags",
+              "github-readonly.github.pull_request_read",
+              "github-readonly.github.search_code",
+              "github-readonly.github.search_commits",
+              "github-readonly.github.search_issues",
+              "github-readonly.github.search_pull_requests",
+              "github-readonly.github.search_repositories"
+            ]
+          ],
+          "retrieval_complete": true,
+          "agent": {
+            "answer": "Issue #42, Login loop after password reset, is open.",
+            "calls": [
+              "github-readonly.github.search_issues",
+              "github-readonly.github.issue_read"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.search_issues",
+                "result": {
+                  "items": [
+                    {
+                      "number": 42,
+                      "owner": "acme",
+                      "repo": "app"
+                    }
+                  ]
+                }
+              },
+              {
+                "tool": "github-readonly.github.issue_read",
+                "result": {
+                  "number": 42,
+                  "title": "Login loop after password reset",
+                  "state": "open"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": null,
+          "definition_count": 22,
+          "estimated_tool_definition_tokens": 8457,
+          "serialized_tool_definition_characters": 33825,
+          "estimated_definition_tokens_per_round": [
+            8457
+          ],
+          "estimated_total_definition_tokens_sent": 8457,
+          "estimated_tool_result_context_tokens": 73,
+          "tool_calls": [
+            "github-readonly.github.search_issues",
+            "github-readonly.github.issue_read"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "dense_only",
+          "tool_ids": [
+            "github-readonly.github.search_issues",
+            "github-readonly.github.search_commits"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.search_issues",
+              "github-readonly.github.search_commits"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": null,
+            "calls": [
+              "github-readonly.github.search_issues"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.search_issues",
+                "result": {
+                  "items": [
+                    {
+                      "number": 42,
+                      "owner": "acme",
+                      "repo": "app"
+                    }
+                  ]
+                }
+              }
+            ],
+            "correct": false,
+            "missing_tool_ids": [
+              "github-readonly.github.issue_read"
+            ]
+          },
+          "retrieval_ms": 2.72,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 1060,
+          "serialized_tool_definition_characters": 4238,
+          "estimated_definition_tokens_per_round": [
+            1060
+          ],
+          "estimated_total_definition_tokens_sent": 1060,
+          "estimated_tool_result_context_tokens": 38,
+          "tool_calls": [
+            "github-readonly.github.search_issues"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": false,
+          "final_answer_correct": false,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_static",
+          "tool_ids": [
+            "github-readonly.github.search_issues",
+            "github-readonly.github.issue_read"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.search_issues",
+              "github-readonly.github.issue_read"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "Issue #42, Login loop after password reset, is open.",
+            "calls": [
+              "github-readonly.github.search_issues",
+              "github-readonly.github.issue_read"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.search_issues",
+                "result": {
+                  "items": [
+                    {
+                      "number": 42,
+                      "owner": "acme",
+                      "repo": "app"
+                    }
+                  ]
+                }
+              },
+              {
+                "tool": "github-readonly.github.issue_read",
+                "result": {
+                  "number": 42,
+                  "title": "Login loop after password reset",
+                  "state": "open"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 0.335,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 1042,
+          "serialized_tool_definition_characters": 4168,
+          "estimated_definition_tokens_per_round": [
+            1042
+          ],
+          "estimated_total_definition_tokens_sent": 1042,
+          "estimated_tool_result_context_tokens": 73,
+          "tool_calls": [
+            "github-readonly.github.search_issues",
+            "github-readonly.github.issue_read"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_with_recovery",
+          "tool_ids": [
+            "github-readonly.github.search_issues",
+            "github-readonly.github.issue_read"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.search_issues",
+              "github-readonly.github.issue_read"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "recovery_rounds": [
+            {
+              "budget": 2,
+              "tool_ids": [
+                "github-readonly.github.search_issues",
+                "github-readonly.github.issue_read"
+              ],
+              "retrieval_complete": true,
+              "missing_dependencies": [],
+              "agent_missing_tool_ids": [],
+              "retrieval_ms": 0.254
+            }
+          ],
+          "retrieval_ms": 0.254,
+          "agent": {
+            "answer": "Issue #42, Login loop after password reset, is open.",
+            "calls": [
+              "github-readonly.github.search_issues",
+              "github-readonly.github.issue_read"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.search_issues",
+                "result": {
+                  "items": [
+                    {
+                      "number": 42,
+                      "owner": "acme",
+                      "repo": "app"
+                    }
+                  ]
+                }
+              },
+              {
+                "tool": "github-readonly.github.issue_read",
+                "result": {
+                  "number": 42,
+                  "title": "Login loop after password reset",
+                  "state": "open"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 1042,
+          "serialized_tool_definition_characters": 4168,
+          "estimated_definition_tokens_per_round": [
+            1042
+          ],
+          "estimated_total_definition_tokens_sent": 1042,
+          "estimated_tool_result_context_tokens": 73,
+          "tool_calls": [
+            "github-readonly.github.search_issues",
+            "github-readonly.github.issue_read"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0,
+          "successful_dependency_recovery": false
+        }
+      ]
+    },
+    {
+      "task_id": "pr_investigation",
+      "task_family": "pull request investigation",
+      "catalog": "github-readonly",
+      "task": "What is the current status of pull request number 17?",
+      "expected_tool_ids": [
+        "github-readonly.github.pull_request_read"
+      ],
+      "expected_final_answer": "Pull request #17 is open and not a draft.",
+      "response_kind": "execute",
+      "strategies": [
+        {
+          "strategy": "full_catalog",
+          "tool_ids": [
+            "github-readonly.github.get_commit",
+            "github-readonly.github.get_file_contents",
+            "github-readonly.github.get_label",
+            "github-readonly.github.get_latest_release",
+            "github-readonly.github.get_release_by_tag",
+            "github-readonly.github.get_tag",
+            "github-readonly.github.issue_read",
+            "github-readonly.github.list_branches",
+            "github-readonly.github.list_commits",
+            "github-readonly.github.list_issue_fields",
+            "github-readonly.github.list_issue_types",
+            "github-readonly.github.list_issues",
+            "github-readonly.github.list_pull_requests",
+            "github-readonly.github.list_releases",
+            "github-readonly.github.list_repository_collaborators",
+            "github-readonly.github.list_tags",
+            "github-readonly.github.pull_request_read",
+            "github-readonly.github.search_code",
+            "github-readonly.github.search_commits",
+            "github-readonly.github.search_issues",
+            "github-readonly.github.search_pull_requests",
+            "github-readonly.github.search_repositories"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.get_commit",
+              "github-readonly.github.get_file_contents",
+              "github-readonly.github.get_label",
+              "github-readonly.github.get_latest_release",
+              "github-readonly.github.get_release_by_tag",
+              "github-readonly.github.get_tag",
+              "github-readonly.github.issue_read",
+              "github-readonly.github.list_branches",
+              "github-readonly.github.list_commits",
+              "github-readonly.github.list_issue_fields",
+              "github-readonly.github.list_issue_types",
+              "github-readonly.github.list_issues",
+              "github-readonly.github.list_pull_requests",
+              "github-readonly.github.list_releases",
+              "github-readonly.github.list_repository_collaborators",
+              "github-readonly.github.list_tags",
+              "github-readonly.github.pull_request_read",
+              "github-readonly.github.search_code",
+              "github-readonly.github.search_commits",
+              "github-readonly.github.search_issues",
+              "github-readonly.github.search_pull_requests",
+              "github-readonly.github.search_repositories"
+            ]
+          ],
+          "retrieval_complete": true,
+          "agent": {
+            "answer": "Pull request #17 is open and not a draft.",
+            "calls": [
+              "github-readonly.github.pull_request_read"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.pull_request_read",
+                "result": {
+                  "number": 17,
+                  "state": "open",
+                  "draft": false
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": null,
+          "definition_count": 22,
+          "estimated_tool_definition_tokens": 8457,
+          "serialized_tool_definition_characters": 33825,
+          "estimated_definition_tokens_per_round": [
+            8457
+          ],
+          "estimated_total_definition_tokens_sent": 8457,
+          "estimated_tool_result_context_tokens": 35,
+          "tool_calls": [
+            "github-readonly.github.pull_request_read"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "dense_only",
+          "tool_ids": [
+            "github-readonly.github.pull_request_read",
+            "github-readonly.github.search_pull_requests"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.pull_request_read",
+              "github-readonly.github.search_pull_requests"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "Pull request #17 is open and not a draft.",
+            "calls": [
+              "github-readonly.github.pull_request_read"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.pull_request_read",
+                "result": {
+                  "number": 17,
+                  "state": "open",
+                  "draft": false
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 2.137,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 1307,
+          "serialized_tool_definition_characters": 5225,
+          "estimated_definition_tokens_per_round": [
+            1307
+          ],
+          "estimated_total_definition_tokens_sent": 1307,
+          "estimated_tool_result_context_tokens": 35,
+          "tool_calls": [
+            "github-readonly.github.pull_request_read"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_static",
+          "tool_ids": [
+            "github-readonly.github.pull_request_read"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.pull_request_read"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "Pull request #17 is open and not a draft.",
+            "calls": [
+              "github-readonly.github.pull_request_read"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.pull_request_read",
+                "result": {
+                  "number": 17,
+                  "state": "open",
+                  "draft": false
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 0.504,
+          "definition_count": 1,
+          "estimated_tool_definition_tokens": 743,
+          "serialized_tool_definition_characters": 2969,
+          "estimated_definition_tokens_per_round": [
+            743
+          ],
+          "estimated_total_definition_tokens_sent": 743,
+          "estimated_tool_result_context_tokens": 35,
+          "tool_calls": [
+            "github-readonly.github.pull_request_read"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_with_recovery",
+          "tool_ids": [
+            "github-readonly.github.pull_request_read"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.pull_request_read"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "recovery_rounds": [
+            {
+              "budget": 2,
+              "tool_ids": [
+                "github-readonly.github.pull_request_read"
+              ],
+              "retrieval_complete": true,
+              "missing_dependencies": [],
+              "agent_missing_tool_ids": [],
+              "retrieval_ms": 0.443
+            }
+          ],
+          "retrieval_ms": 0.443,
+          "agent": {
+            "answer": "Pull request #17 is open and not a draft.",
+            "calls": [
+              "github-readonly.github.pull_request_read"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.pull_request_read",
+                "result": {
+                  "number": 17,
+                  "state": "open",
+                  "draft": false
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "definition_count": 1,
+          "estimated_tool_definition_tokens": 743,
+          "serialized_tool_definition_characters": 2969,
+          "estimated_definition_tokens_per_round": [
+            743
+          ],
+          "estimated_total_definition_tokens_sent": 743,
+          "estimated_tool_result_context_tokens": 35,
+          "tool_calls": [
+            "github-readonly.github.pull_request_read"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0,
+          "successful_dependency_recovery": false
+        }
+      ]
+    },
+    {
+      "task_id": "code_search",
+      "task_family": "code search",
+      "catalog": "github-readonly",
+      "task": "Search the repository source for the retry backoff implementation.",
+      "expected_tool_ids": [
+        "github-readonly.github.search_code"
+      ],
+      "expected_final_answer": "The retry_with_backoff implementation is in src/retry.py.",
+      "response_kind": "execute",
+      "strategies": [
+        {
+          "strategy": "full_catalog",
+          "tool_ids": [
+            "github-readonly.github.get_commit",
+            "github-readonly.github.get_file_contents",
+            "github-readonly.github.get_label",
+            "github-readonly.github.get_latest_release",
+            "github-readonly.github.get_release_by_tag",
+            "github-readonly.github.get_tag",
+            "github-readonly.github.issue_read",
+            "github-readonly.github.list_branches",
+            "github-readonly.github.list_commits",
+            "github-readonly.github.list_issue_fields",
+            "github-readonly.github.list_issue_types",
+            "github-readonly.github.list_issues",
+            "github-readonly.github.list_pull_requests",
+            "github-readonly.github.list_releases",
+            "github-readonly.github.list_repository_collaborators",
+            "github-readonly.github.list_tags",
+            "github-readonly.github.pull_request_read",
+            "github-readonly.github.search_code",
+            "github-readonly.github.search_commits",
+            "github-readonly.github.search_issues",
+            "github-readonly.github.search_pull_requests",
+            "github-readonly.github.search_repositories"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.get_commit",
+              "github-readonly.github.get_file_contents",
+              "github-readonly.github.get_label",
+              "github-readonly.github.get_latest_release",
+              "github-readonly.github.get_release_by_tag",
+              "github-readonly.github.get_tag",
+              "github-readonly.github.issue_read",
+              "github-readonly.github.list_branches",
+              "github-readonly.github.list_commits",
+              "github-readonly.github.list_issue_fields",
+              "github-readonly.github.list_issue_types",
+              "github-readonly.github.list_issues",
+              "github-readonly.github.list_pull_requests",
+              "github-readonly.github.list_releases",
+              "github-readonly.github.list_repository_collaborators",
+              "github-readonly.github.list_tags",
+              "github-readonly.github.pull_request_read",
+              "github-readonly.github.search_code",
+              "github-readonly.github.search_commits",
+              "github-readonly.github.search_issues",
+              "github-readonly.github.search_pull_requests",
+              "github-readonly.github.search_repositories"
+            ]
+          ],
+          "retrieval_complete": true,
+          "agent": {
+            "answer": "The retry_with_backoff implementation is in src/retry.py.",
+            "calls": [
+              "github-readonly.github.search_code"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.search_code",
+                "result": {
+                  "path": "src/retry.py",
+                  "symbol": "retry_with_backoff"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": null,
+          "definition_count": 22,
+          "estimated_tool_definition_tokens": 8457,
+          "serialized_tool_definition_characters": 33825,
+          "estimated_definition_tokens_per_round": [
+            8457
+          ],
+          "estimated_total_definition_tokens_sent": 8457,
+          "estimated_tool_result_context_tokens": 36,
+          "tool_calls": [
+            "github-readonly.github.search_code"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "dense_only",
+          "tool_ids": [
+            "github-readonly.github.issue_read",
+            "github-readonly.github.pull_request_read"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.issue_read",
+              "github-readonly.github.pull_request_read"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": null,
+            "calls": [],
+            "results": [],
+            "correct": false,
+            "missing_tool_ids": [
+              "github-readonly.github.search_code"
+            ]
+          },
+          "retrieval_ms": 1.74,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 1182,
+          "serialized_tool_definition_characters": 4726,
+          "estimated_definition_tokens_per_round": [
+            1182
+          ],
+          "estimated_total_definition_tokens_sent": 1182,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": false,
+          "final_answer_correct": false,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_static",
+          "tool_ids": [
+            "github-readonly.github.search_repositories",
+            "github-readonly.github.search_code"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.search_repositories",
+              "github-readonly.github.search_code"
+            ]
+          ],
+          "retrieval_complete": false,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "The retry_with_backoff implementation is in src/retry.py.",
+            "calls": [
+              "github-readonly.github.search_code"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.search_code",
+                "result": {
+                  "path": "src/retry.py",
+                  "symbol": "retry_with_backoff"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 0.481,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 882,
+          "serialized_tool_definition_characters": 3526,
+          "estimated_definition_tokens_per_round": [
+            882
+          ],
+          "estimated_total_definition_tokens_sent": 882,
+          "estimated_tool_result_context_tokens": 36,
+          "tool_calls": [
+            "github-readonly.github.search_code"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_with_recovery",
+          "tool_ids": [
+            "github-readonly.github.search_repositories",
+            "github-readonly.github.search_code"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.search_repositories",
+              "github-readonly.github.search_code"
+            ]
+          ],
+          "retrieval_complete": false,
+          "missing_dependencies": [],
+          "recovery_rounds": [
+            {
+              "budget": 2,
+              "tool_ids": [
+                "github-readonly.github.search_repositories",
+                "github-readonly.github.search_code"
+              ],
+              "retrieval_complete": false,
+              "missing_dependencies": [],
+              "agent_missing_tool_ids": [],
+              "retrieval_ms": 0.457
+            }
+          ],
+          "retrieval_ms": 0.457,
+          "agent": {
+            "answer": "The retry_with_backoff implementation is in src/retry.py.",
+            "calls": [
+              "github-readonly.github.search_code"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.search_code",
+                "result": {
+                  "path": "src/retry.py",
+                  "symbol": "retry_with_backoff"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 882,
+          "serialized_tool_definition_characters": 3526,
+          "estimated_definition_tokens_per_round": [
+            882
+          ],
+          "estimated_total_definition_tokens_sent": 882,
+          "estimated_tool_result_context_tokens": 36,
+          "tool_calls": [
+            "github-readonly.github.search_code"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0,
+          "successful_dependency_recovery": false
+        }
+      ]
+    },
+    {
+      "task_id": "file_inspection",
+      "task_family": "file inspection",
+      "catalog": "github-readonly",
+      "task": "Open the README.md file from the project.",
+      "expected_tool_ids": [
+        "github-readonly.github.get_file_contents"
+      ],
+      "expected_final_answer": "README fixture: retry backoff is documented in the reliability section.",
+      "response_kind": "execute",
+      "strategies": [
+        {
+          "strategy": "full_catalog",
+          "tool_ids": [
+            "github-readonly.github.get_commit",
+            "github-readonly.github.get_file_contents",
+            "github-readonly.github.get_label",
+            "github-readonly.github.get_latest_release",
+            "github-readonly.github.get_release_by_tag",
+            "github-readonly.github.get_tag",
+            "github-readonly.github.issue_read",
+            "github-readonly.github.list_branches",
+            "github-readonly.github.list_commits",
+            "github-readonly.github.list_issue_fields",
+            "github-readonly.github.list_issue_types",
+            "github-readonly.github.list_issues",
+            "github-readonly.github.list_pull_requests",
+            "github-readonly.github.list_releases",
+            "github-readonly.github.list_repository_collaborators",
+            "github-readonly.github.list_tags",
+            "github-readonly.github.pull_request_read",
+            "github-readonly.github.search_code",
+            "github-readonly.github.search_commits",
+            "github-readonly.github.search_issues",
+            "github-readonly.github.search_pull_requests",
+            "github-readonly.github.search_repositories"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.get_commit",
+              "github-readonly.github.get_file_contents",
+              "github-readonly.github.get_label",
+              "github-readonly.github.get_latest_release",
+              "github-readonly.github.get_release_by_tag",
+              "github-readonly.github.get_tag",
+              "github-readonly.github.issue_read",
+              "github-readonly.github.list_branches",
+              "github-readonly.github.list_commits",
+              "github-readonly.github.list_issue_fields",
+              "github-readonly.github.list_issue_types",
+              "github-readonly.github.list_issues",
+              "github-readonly.github.list_pull_requests",
+              "github-readonly.github.list_releases",
+              "github-readonly.github.list_repository_collaborators",
+              "github-readonly.github.list_tags",
+              "github-readonly.github.pull_request_read",
+              "github-readonly.github.search_code",
+              "github-readonly.github.search_commits",
+              "github-readonly.github.search_issues",
+              "github-readonly.github.search_pull_requests",
+              "github-readonly.github.search_repositories"
+            ]
+          ],
+          "retrieval_complete": true,
+          "agent": {
+            "answer": "README fixture: retry backoff is documented in the reliability section.",
+            "calls": [
+              "github-readonly.github.get_file_contents"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.get_file_contents",
+                "result": {
+                  "path": "README.md",
+                  "text": "retry backoff is documented in the reliability section"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": null,
+          "definition_count": 22,
+          "estimated_tool_definition_tokens": 8457,
+          "serialized_tool_definition_characters": 33825,
+          "estimated_definition_tokens_per_round": [
+            8457
+          ],
+          "estimated_total_definition_tokens_sent": 8457,
+          "estimated_tool_result_context_tokens": 45,
+          "tool_calls": [
+            "github-readonly.github.get_file_contents"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "dense_only",
+          "tool_ids": [
+            "github-readonly.github.pull_request_read",
+            "github-readonly.github.get_latest_release"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.pull_request_read",
+              "github-readonly.github.get_latest_release"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": null,
+            "calls": [],
+            "results": [],
+            "correct": false,
+            "missing_tool_ids": [
+              "github-readonly.github.get_file_contents"
+            ]
+          },
+          "retrieval_ms": 1.836,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 903,
+          "serialized_tool_definition_characters": 3612,
+          "estimated_definition_tokens_per_round": [
+            903
+          ],
+          "estimated_total_definition_tokens_sent": 903,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": false,
+          "final_answer_correct": false,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_static",
+          "tool_ids": [
+            "github-readonly.github.get_file_contents"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.get_file_contents"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "README fixture: retry backoff is documented in the reliability section.",
+            "calls": [
+              "github-readonly.github.get_file_contents"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.get_file_contents",
+                "result": {
+                  "path": "README.md",
+                  "text": "retry backoff is documented in the reliability section"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 0.446,
+          "definition_count": 1,
+          "estimated_tool_definition_tokens": 381,
+          "serialized_tool_definition_characters": 1521,
+          "estimated_definition_tokens_per_round": [
+            381
+          ],
+          "estimated_total_definition_tokens_sent": 381,
+          "estimated_tool_result_context_tokens": 45,
+          "tool_calls": [
+            "github-readonly.github.get_file_contents"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_with_recovery",
+          "tool_ids": [
+            "github-readonly.github.get_file_contents"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.get_file_contents"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "recovery_rounds": [
+            {
+              "budget": 2,
+              "tool_ids": [
+                "github-readonly.github.get_file_contents"
+              ],
+              "retrieval_complete": true,
+              "missing_dependencies": [],
+              "agent_missing_tool_ids": [],
+              "retrieval_ms": 0.428
+            }
+          ],
+          "retrieval_ms": 0.428,
+          "agent": {
+            "answer": "README fixture: retry backoff is documented in the reliability section.",
+            "calls": [
+              "github-readonly.github.get_file_contents"
+            ],
+            "results": [
+              {
+                "tool": "github-readonly.github.get_file_contents",
+                "result": {
+                  "path": "README.md",
+                  "text": "retry backoff is documented in the reliability section"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "definition_count": 1,
+          "estimated_tool_definition_tokens": 381,
+          "serialized_tool_definition_characters": 1521,
+          "estimated_definition_tokens_per_round": [
+            381
+          ],
+          "estimated_total_definition_tokens_sent": 381,
+          "estimated_tool_result_context_tokens": 45,
+          "tool_calls": [
+            "github-readonly.github.get_file_contents"
+          ],
+          "tool_call_count": 1,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0,
+          "successful_dependency_recovery": false
+        }
+      ]
+    },
+    {
+      "task_id": "refund_eligibility",
+      "task_family": "customer support and prerequisite recovery",
+      "catalog": "customer-support",
+      "task": "Check refund eligibility for order 123.",
+      "expected_tool_ids": [
+        "customer-support.orders.get_order",
+        "customer-support.refunds.check_eligibility"
+      ],
+      "expected_final_answer": "Order 123 is eligible for a refund. The fixture order is delivered, its return is received, and the policy check returned eligible=true.",
+      "response_kind": "execute",
+      "strategies": [
+        {
+          "strategy": "full_catalog",
+          "tool_ids": [
+            "customer-support.customers.lookup_customer",
+            "customer-support.orders.list_orders",
+            "customer-support.orders.get_order",
+            "customer-support.tickets.search_tickets",
+            "customer-support.tickets.get_ticket",
+            "customer-support.payments.get_payment",
+            "customer-support.refunds.check_eligibility",
+            "customer-support.refunds.get_refund"
+          ],
+          "rounds": [
+            [
+              "customer-support.customers.lookup_customer",
+              "customer-support.orders.list_orders",
+              "customer-support.orders.get_order",
+              "customer-support.tickets.search_tickets",
+              "customer-support.tickets.get_ticket",
+              "customer-support.payments.get_payment",
+              "customer-support.refunds.check_eligibility",
+              "customer-support.refunds.get_refund"
+            ]
+          ],
+          "retrieval_complete": true,
+          "agent": {
+            "answer": "Order 123 is eligible for a refund. The fixture order is delivered, its return is received, and the policy check returned eligible=true.",
+            "calls": [
+              "customer-support.orders.get_order",
+              "customer-support.refunds.check_eligibility"
+            ],
+            "results": [
+              {
+                "tool": "customer-support.orders.get_order",
+                "result": {
+                  "order_id": "123",
+                  "status": "delivered",
+                  "return_status": "received"
+                }
+              },
+              {
+                "tool": "customer-support.refunds.check_eligibility",
+                "result": {
+                  "eligible": true,
+                  "reason": "delivered order with a received return"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": null,
+          "definition_count": 8,
+          "estimated_tool_definition_tokens": 533,
+          "serialized_tool_definition_characters": 2130,
+          "estimated_definition_tokens_per_round": [
+            533
+          ],
+          "estimated_total_definition_tokens_sent": 533,
+          "estimated_tool_result_context_tokens": 76,
+          "tool_calls": [
+            "customer-support.orders.get_order",
+            "customer-support.refunds.check_eligibility"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "dense_only",
+          "tool_ids": [
+            "customer-support.refunds.check_eligibility",
+            "customer-support.refunds.get_refund"
+          ],
+          "rounds": [
+            [
+              "customer-support.refunds.check_eligibility",
+              "customer-support.refunds.get_refund"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": null,
+            "calls": [],
+            "results": [],
+            "correct": false,
+            "missing_tool_ids": [
+              "customer-support.orders.get_order"
+            ]
+          },
+          "retrieval_ms": 1.361,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 134,
+          "serialized_tool_definition_characters": 534,
+          "estimated_definition_tokens_per_round": [
+            134
+          ],
+          "estimated_total_definition_tokens_sent": 134,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": false,
+          "final_answer_correct": false,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_static",
+          "tool_ids": [
+            "customer-support.refunds.check_eligibility",
+            "customer-support.orders.get_order"
+          ],
+          "rounds": [
+            [
+              "customer-support.refunds.check_eligibility",
+              "customer-support.orders.get_order"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "Order 123 is eligible for a refund. The fixture order is delivered, its return is received, and the policy check returned eligible=true.",
+            "calls": [
+              "customer-support.orders.get_order",
+              "customer-support.refunds.check_eligibility"
+            ],
+            "results": [
+              {
+                "tool": "customer-support.orders.get_order",
+                "result": {
+                  "order_id": "123",
+                  "status": "delivered",
+                  "return_status": "received"
+                }
+              },
+              {
+                "tool": "customer-support.refunds.check_eligibility",
+                "result": {
+                  "eligible": true,
+                  "reason": "delivered order with a received return"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 0.148,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 138,
+          "serialized_tool_definition_characters": 550,
+          "estimated_definition_tokens_per_round": [
+            138
+          ],
+          "estimated_total_definition_tokens_sent": 138,
+          "estimated_tool_result_context_tokens": 76,
+          "tool_calls": [
+            "customer-support.orders.get_order",
+            "customer-support.refunds.check_eligibility"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_with_recovery",
+          "tool_ids": [
+            "customer-support.refunds.check_eligibility",
+            "customer-support.orders.get_order"
+          ],
+          "rounds": [
+            [
+              "customer-support.refunds.check_eligibility"
+            ],
+            [
+              "customer-support.refunds.check_eligibility",
+              "customer-support.orders.get_order"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "recovery_rounds": [
+            {
+              "budget": 1,
+              "tool_ids": [
+                "customer-support.refunds.check_eligibility"
+              ],
+              "retrieval_complete": false,
+              "missing_dependencies": [
+                "customer-support.orders.get_order"
+              ],
+              "agent_missing_tool_ids": [
+                "customer-support.orders.get_order"
+              ],
+              "retrieval_ms": 0.131
+            },
+            {
+              "budget": 2,
+              "tool_ids": [
+                "customer-support.refunds.check_eligibility",
+                "customer-support.orders.get_order"
+              ],
+              "retrieval_complete": true,
+              "missing_dependencies": [],
+              "agent_missing_tool_ids": [],
+              "retrieval_ms": 0.126
+            }
+          ],
+          "retrieval_ms": 0.257,
+          "agent": {
+            "answer": "Order 123 is eligible for a refund. The fixture order is delivered, its return is received, and the policy check returned eligible=true.",
+            "calls": [
+              "customer-support.orders.get_order",
+              "customer-support.refunds.check_eligibility"
+            ],
+            "results": [
+              {
+                "tool": "customer-support.orders.get_order",
+                "result": {
+                  "order_id": "123",
+                  "status": "delivered",
+                  "return_status": "received"
+                }
+              },
+              {
+                "tool": "customer-support.refunds.check_eligibility",
+                "result": {
+                  "eligible": true,
+                  "reason": "delivered order with a received return"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 138,
+          "serialized_tool_definition_characters": 550,
+          "estimated_definition_tokens_per_round": [
+            72,
+            138
+          ],
+          "estimated_total_definition_tokens_sent": 210,
+          "estimated_tool_result_context_tokens": 76,
+          "tool_calls": [
+            "customer-support.orders.get_order",
+            "customer-support.refunds.check_eligibility"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0,
+          "successful_dependency_recovery": true
+        }
+      ]
+    },
+    {
+      "task_id": "support_ticket",
+      "task_family": "customer support ticket investigation",
+      "catalog": "customer-support",
+      "task": "Find the newest open support ticket for a customer.",
+      "expected_tool_ids": [
+        "customer-support.tickets.search_tickets",
+        "customer-support.tickets.get_ticket"
+      ],
+      "expected_final_answer": "Ticket T-5, Delivery status unclear, is open.",
+      "response_kind": "execute",
+      "strategies": [
+        {
+          "strategy": "full_catalog",
+          "tool_ids": [
+            "customer-support.customers.lookup_customer",
+            "customer-support.orders.list_orders",
+            "customer-support.orders.get_order",
+            "customer-support.tickets.search_tickets",
+            "customer-support.tickets.get_ticket",
+            "customer-support.payments.get_payment",
+            "customer-support.refunds.check_eligibility",
+            "customer-support.refunds.get_refund"
+          ],
+          "rounds": [
+            [
+              "customer-support.customers.lookup_customer",
+              "customer-support.orders.list_orders",
+              "customer-support.orders.get_order",
+              "customer-support.tickets.search_tickets",
+              "customer-support.tickets.get_ticket",
+              "customer-support.payments.get_payment",
+              "customer-support.refunds.check_eligibility",
+              "customer-support.refunds.get_refund"
+            ]
+          ],
+          "retrieval_complete": true,
+          "agent": {
+            "answer": "Ticket T-5, Delivery status unclear, is open.",
+            "calls": [
+              "customer-support.tickets.search_tickets",
+              "customer-support.tickets.get_ticket"
+            ],
+            "results": [
+              {
+                "tool": "customer-support.tickets.search_tickets",
+                "result": {
+                  "items": [
+                    {
+                      "ticket_id": "T-5"
+                    }
+                  ]
+                }
+              },
+              {
+                "tool": "customer-support.tickets.get_ticket",
+                "result": {
+                  "ticket_id": "T-5",
+                  "title": "Delivery status unclear",
+                  "status": "open"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": null,
+          "definition_count": 8,
+          "estimated_tool_definition_tokens": 533,
+          "serialized_tool_definition_characters": 2130,
+          "estimated_definition_tokens_per_round": [
+            533
+          ],
+          "estimated_total_definition_tokens_sent": 533,
+          "estimated_tool_result_context_tokens": 67,
+          "tool_calls": [
+            "customer-support.tickets.search_tickets",
+            "customer-support.tickets.get_ticket"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "dense_only",
+          "tool_ids": [
+            "customer-support.tickets.get_ticket",
+            "customer-support.tickets.search_tickets"
+          ],
+          "rounds": [
+            [
+              "customer-support.tickets.get_ticket",
+              "customer-support.tickets.search_tickets"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "Ticket T-5, Delivery status unclear, is open.",
+            "calls": [
+              "customer-support.tickets.search_tickets",
+              "customer-support.tickets.get_ticket"
+            ],
+            "results": [
+              {
+                "tool": "customer-support.tickets.search_tickets",
+                "result": {
+                  "items": [
+                    {
+                      "ticket_id": "T-5"
+                    }
+                  ]
+                }
+              },
+              {
+                "tool": "customer-support.tickets.get_ticket",
+                "result": {
+                  "ticket_id": "T-5",
+                  "title": "Delivery status unclear",
+                  "status": "open"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 1.535,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 138,
+          "serialized_tool_definition_characters": 549,
+          "estimated_definition_tokens_per_round": [
+            138
+          ],
+          "estimated_total_definition_tokens_sent": 138,
+          "estimated_tool_result_context_tokens": 67,
+          "tool_calls": [
+            "customer-support.tickets.search_tickets",
+            "customer-support.tickets.get_ticket"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_static",
+          "tool_ids": [
+            "customer-support.tickets.search_tickets",
+            "customer-support.tickets.get_ticket"
+          ],
+          "rounds": [
+            [
+              "customer-support.tickets.search_tickets",
+              "customer-support.tickets.get_ticket"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "Ticket T-5, Delivery status unclear, is open.",
+            "calls": [
+              "customer-support.tickets.search_tickets",
+              "customer-support.tickets.get_ticket"
+            ],
+            "results": [
+              {
+                "tool": "customer-support.tickets.search_tickets",
+                "result": {
+                  "items": [
+                    {
+                      "ticket_id": "T-5"
+                    }
+                  ]
+                }
+              },
+              {
+                "tool": "customer-support.tickets.get_ticket",
+                "result": {
+                  "ticket_id": "T-5",
+                  "title": "Delivery status unclear",
+                  "status": "open"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 0.152,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 138,
+          "serialized_tool_definition_characters": 549,
+          "estimated_definition_tokens_per_round": [
+            138
+          ],
+          "estimated_total_definition_tokens_sent": 138,
+          "estimated_tool_result_context_tokens": 67,
+          "tool_calls": [
+            "customer-support.tickets.search_tickets",
+            "customer-support.tickets.get_ticket"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_with_recovery",
+          "tool_ids": [
+            "customer-support.tickets.search_tickets",
+            "customer-support.tickets.get_ticket"
+          ],
+          "rounds": [
+            [
+              "customer-support.tickets.search_tickets",
+              "customer-support.tickets.get_ticket"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "recovery_rounds": [
+            {
+              "budget": 2,
+              "tool_ids": [
+                "customer-support.tickets.search_tickets",
+                "customer-support.tickets.get_ticket"
+              ],
+              "retrieval_complete": true,
+              "missing_dependencies": [],
+              "agent_missing_tool_ids": [],
+              "retrieval_ms": 0.142
+            }
+          ],
+          "retrieval_ms": 0.142,
+          "agent": {
+            "answer": "Ticket T-5, Delivery status unclear, is open.",
+            "calls": [
+              "customer-support.tickets.search_tickets",
+              "customer-support.tickets.get_ticket"
+            ],
+            "results": [
+              {
+                "tool": "customer-support.tickets.search_tickets",
+                "result": {
+                  "items": [
+                    {
+                      "ticket_id": "T-5"
+                    }
+                  ]
+                }
+              },
+              {
+                "tool": "customer-support.tickets.get_ticket",
+                "result": {
+                  "ticket_id": "T-5",
+                  "title": "Delivery status unclear",
+                  "status": "open"
+                }
+              }
+            ],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 138,
+          "serialized_tool_definition_characters": 549,
+          "estimated_definition_tokens_per_round": [
+            138
+          ],
+          "estimated_total_definition_tokens_sent": 138,
+          "estimated_tool_result_context_tokens": 67,
+          "tool_calls": [
+            "customer-support.tickets.search_tickets",
+            "customer-support.tickets.get_ticket"
+          ],
+          "tool_call_count": 2,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0,
+          "successful_dependency_recovery": false
+        }
+      ]
+    },
+    {
+      "task_id": "ambiguous_login",
+      "task_family": "ambiguous request",
+      "catalog": "github-readonly",
+      "task": "Anything about login?",
+      "expected_tool_ids": [],
+      "expected_final_answer": "Which repository, and are you asking about an issue, a pull request, or code?",
+      "response_kind": "clarify",
+      "strategies": [
+        {
+          "strategy": "full_catalog",
+          "tool_ids": [
+            "github-readonly.github.get_commit",
+            "github-readonly.github.get_file_contents",
+            "github-readonly.github.get_label",
+            "github-readonly.github.get_latest_release",
+            "github-readonly.github.get_release_by_tag",
+            "github-readonly.github.get_tag",
+            "github-readonly.github.issue_read",
+            "github-readonly.github.list_branches",
+            "github-readonly.github.list_commits",
+            "github-readonly.github.list_issue_fields",
+            "github-readonly.github.list_issue_types",
+            "github-readonly.github.list_issues",
+            "github-readonly.github.list_pull_requests",
+            "github-readonly.github.list_releases",
+            "github-readonly.github.list_repository_collaborators",
+            "github-readonly.github.list_tags",
+            "github-readonly.github.pull_request_read",
+            "github-readonly.github.search_code",
+            "github-readonly.github.search_commits",
+            "github-readonly.github.search_issues",
+            "github-readonly.github.search_pull_requests",
+            "github-readonly.github.search_repositories"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.get_commit",
+              "github-readonly.github.get_file_contents",
+              "github-readonly.github.get_label",
+              "github-readonly.github.get_latest_release",
+              "github-readonly.github.get_release_by_tag",
+              "github-readonly.github.get_tag",
+              "github-readonly.github.issue_read",
+              "github-readonly.github.list_branches",
+              "github-readonly.github.list_commits",
+              "github-readonly.github.list_issue_fields",
+              "github-readonly.github.list_issue_types",
+              "github-readonly.github.list_issues",
+              "github-readonly.github.list_pull_requests",
+              "github-readonly.github.list_releases",
+              "github-readonly.github.list_repository_collaborators",
+              "github-readonly.github.list_tags",
+              "github-readonly.github.pull_request_read",
+              "github-readonly.github.search_code",
+              "github-readonly.github.search_commits",
+              "github-readonly.github.search_issues",
+              "github-readonly.github.search_pull_requests",
+              "github-readonly.github.search_repositories"
+            ]
+          ],
+          "retrieval_complete": true,
+          "agent": {
+            "answer": "Which repository, and are you asking about an issue, a pull request, or code?",
+            "calls": [],
+            "results": [],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": null,
+          "definition_count": 22,
+          "estimated_tool_definition_tokens": 8457,
+          "serialized_tool_definition_characters": 33825,
+          "estimated_definition_tokens_per_round": [
+            8457
+          ],
+          "estimated_total_definition_tokens_sent": 8457,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "dense_only",
+          "tool_ids": [
+            "github-readonly.github.search_commits",
+            "github-readonly.github.list_repository_collaborators"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.search_commits",
+              "github-readonly.github.list_repository_collaborators"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "Which repository, and are you asking about an issue, a pull request, or code?",
+            "calls": [],
+            "results": [],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 1.521,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 800,
+          "serialized_tool_definition_characters": 3200,
+          "estimated_definition_tokens_per_round": [
+            800
+          ],
+          "estimated_total_definition_tokens_sent": 800,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_static",
+          "tool_ids": [
+            "github-readonly.github.search_issues"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.search_issues"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "Which repository, and are you asking about an issue, a pull request, or code?",
+            "calls": [],
+            "results": [],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 0.794,
+          "definition_count": 1,
+          "estimated_tool_definition_tokens": 603,
+          "serialized_tool_definition_characters": 2411,
+          "estimated_definition_tokens_per_round": [
+            603
+          ],
+          "estimated_total_definition_tokens_sent": 603,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_with_recovery",
+          "tool_ids": [
+            "github-readonly.github.search_issues"
+          ],
+          "rounds": [
+            [
+              "github-readonly.github.search_issues"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "recovery_rounds": [
+            {
+              "budget": 2,
+              "tool_ids": [
+                "github-readonly.github.search_issues"
+              ],
+              "retrieval_complete": true,
+              "missing_dependencies": [],
+              "agent_missing_tool_ids": [],
+              "retrieval_ms": 0.739
+            }
+          ],
+          "retrieval_ms": 0.739,
+          "agent": {
+            "answer": "Which repository, and are you asking about an issue, a pull request, or code?",
+            "calls": [],
+            "results": [],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "definition_count": 1,
+          "estimated_tool_definition_tokens": 603,
+          "serialized_tool_definition_characters": 2411,
+          "estimated_definition_tokens_per_round": [
+            603
+          ],
+          "estimated_total_definition_tokens_sent": 603,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0,
+          "successful_dependency_recovery": false
+        }
+      ]
+    },
+    {
+      "task_id": "unsupported_booking",
+      "task_family": "unsupported request",
+      "catalog": "customer-support",
+      "task": "Book a restaurant table for six tonight.",
+      "expected_tool_ids": [],
+      "expected_final_answer": "I can\u2019t book a restaurant table with this customer-support catalog.",
+      "response_kind": "unsupported",
+      "strategies": [
+        {
+          "strategy": "full_catalog",
+          "tool_ids": [
+            "customer-support.customers.lookup_customer",
+            "customer-support.orders.list_orders",
+            "customer-support.orders.get_order",
+            "customer-support.tickets.search_tickets",
+            "customer-support.tickets.get_ticket",
+            "customer-support.payments.get_payment",
+            "customer-support.refunds.check_eligibility",
+            "customer-support.refunds.get_refund"
+          ],
+          "rounds": [
+            [
+              "customer-support.customers.lookup_customer",
+              "customer-support.orders.list_orders",
+              "customer-support.orders.get_order",
+              "customer-support.tickets.search_tickets",
+              "customer-support.tickets.get_ticket",
+              "customer-support.payments.get_payment",
+              "customer-support.refunds.check_eligibility",
+              "customer-support.refunds.get_refund"
+            ]
+          ],
+          "retrieval_complete": true,
+          "agent": {
+            "answer": "I can\u2019t book a restaurant table with this customer-support catalog.",
+            "calls": [],
+            "results": [],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": null,
+          "definition_count": 8,
+          "estimated_tool_definition_tokens": 533,
+          "serialized_tool_definition_characters": 2130,
+          "estimated_definition_tokens_per_round": [
+            533
+          ],
+          "estimated_total_definition_tokens_sent": 533,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "dense_only",
+          "tool_ids": [
+            "customer-support.orders.get_order",
+            "customer-support.payments.get_payment"
+          ],
+          "rounds": [
+            [
+              "customer-support.orders.get_order",
+              "customer-support.payments.get_payment"
+            ]
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "I can\u2019t book a restaurant table with this customer-support catalog.",
+            "calls": [],
+            "results": [],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 2.32,
+          "definition_count": 2,
+          "estimated_tool_definition_tokens": 135,
+          "serialized_tool_definition_characters": 538,
+          "estimated_definition_tokens_per_round": [
+            135
+          ],
+          "estimated_total_definition_tokens_sent": 135,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_static",
+          "tool_ids": [],
+          "rounds": [
+            []
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "agent": {
+            "answer": "I can\u2019t book a restaurant table with this customer-support catalog.",
+            "calls": [],
+            "results": [],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "retrieval_ms": 0.281,
+          "definition_count": 0,
+          "estimated_tool_definition_tokens": 1,
+          "serialized_tool_definition_characters": 2,
+          "estimated_definition_tokens_per_round": [
+            1
+          ],
+          "estimated_total_definition_tokens_sent": 1,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0
+        },
+        {
+          "strategy": "contextgraph_with_recovery",
+          "tool_ids": [],
+          "rounds": [
+            []
+          ],
+          "retrieval_complete": true,
+          "missing_dependencies": [],
+          "recovery_rounds": [
+            {
+              "budget": 2,
+              "tool_ids": [],
+              "retrieval_complete": true,
+              "missing_dependencies": [],
+              "agent_missing_tool_ids": [],
+              "retrieval_ms": 0.245
+            }
+          ],
+          "retrieval_ms": 0.245,
+          "agent": {
+            "answer": "I can\u2019t book a restaurant table with this customer-support catalog.",
+            "calls": [],
+            "results": [],
+            "correct": true,
+            "missing_tool_ids": []
+          },
+          "definition_count": 0,
+          "estimated_tool_definition_tokens": 1,
+          "serialized_tool_definition_characters": 2,
+          "estimated_definition_tokens_per_round": [
+            1
+          ],
+          "estimated_total_definition_tokens_sent": 1,
+          "estimated_tool_result_context_tokens": 6,
+          "tool_calls": [],
+          "tool_call_count": 0,
+          "required_tools_retrieved": true,
+          "final_answer_correct": true,
+          "unnecessary_calls": 0,
+          "successful_dependency_recovery": false
+        }
+      ]
+    }
+  ]
+}

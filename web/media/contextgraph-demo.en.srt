@@ -1,0 +1,134 @@
+1
+00:00:00,000 --> 00:00:03,920
+Imagine your AI agent has access to dozens
+of tools,
+
+2
+00:00:03,920 --> 00:00:07,720
+but for any single request, it probably
+needs only a few.
+
+3
+00:00:07,720 --> 00:00:09,960
+That's where ContextGraph comes in.
+
+4
+00:00:09,960 --> 00:00:11,280
+Here's how it works.
+
+5
+00:00:11,280 --> 00:00:14,440
+Start with a task and your existing tool
+catalog.
+
+6
+00:00:14,440 --> 00:00:17,280
+ContextGraph finds relevant capabilities,
+
+7
+00:00:17,280 --> 00:00:19,280
+follows declared dependencies,
+
+8
+00:00:19,280 --> 00:00:21,480
+and flags anything that's missing.
+
+9
+00:00:21,480 --> 00:00:23,120
+Take a refund request.
+
+10
+00:00:23,120 --> 00:00:25,920
+In this example, checking eligibility
+requires
+
+11
+00:00:25,920 --> 00:00:27,720
+order details first.
+
+12
+00:00:27,760 --> 00:00:31,040
+ContextGraph makes that relationship
+explicit.
+
+13
+00:00:31,040 --> 00:00:32,440
+Inside the Playground,
+
+14
+00:00:32,440 --> 00:00:35,680
+you can see the selected tools and their
+dependencies.
+
+15
+00:00:35,680 --> 00:00:38,960
+Your application still handles tool
+execution.
+
+16
+00:00:38,960 --> 00:00:41,320
+Now, here's the interesting part.
+
+17
+00:00:41,320 --> 00:00:43,080
+In one synthetic test,
+
+18
+00:00:43,080 --> 00:00:46,240
+the full catalog used eight tool
+definitions
+
+19
+00:00:46,240 --> 00:00:49,520
+estimated at 533 tokens.
+
+20
+00:00:49,520 --> 00:00:53,880
+ContextGraph selected just two at 138.
+
+21
+00:00:53,880 --> 00:00:57,880
+That's roughly 74% less tool-definition
+context
+
+22
+00:00:57,880 --> 00:01:00,560
+with the same verified fixture answer.
+
+23
+00:01:00,560 --> 00:01:03,520
+These are estimates, not actual model usage
+
+24
+00:01:03,520 --> 00:01:05,200
+or production savings,
+
+25
+00:01:05,200 --> 00:01:07,600
+and it's not limited to customer support.
+
+26
+00:01:07,600 --> 00:01:10,120
+The same approach can work across retail,
+
+27
+00:01:10,120 --> 00:01:14,160
+developer tools, finance, and internal
+operations.
+
+28
+00:01:14,160 --> 00:01:17,440
+With the Python SDK, you control execution
+
+29
+00:01:17,440 --> 00:01:20,960
+while ContextGraph handles tool-context
+retrieval.
+
+30
+00:01:20,960 --> 00:01:23,280
+ContextGraph: give your agents
+
+31
+00:01:23,280 --> 00:01:26,280
+the right tools, not every tool you have.

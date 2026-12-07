@@ -142,6 +142,28 @@ def test_new_mcp_catalog_retrieves_only_task_context_and_expands_prerequisites()
                             (edge.source_tool_id, edge.required_tool_id)
                             for edge in known_dependency_result.dependencies}
 
+                        # Conditional tool requirements are persisted as a
+                        # typed conditional edge, not an unconditional prerequisite.
+                        graph.register_tools("docs", [
+                            {"name":"context7.query-docs","server":"context7",
+                                "description":"Query Context7 documentation","prerequisites":[]},
+                            {"name":"context7.resolve-library-id","server":"context7",
+                                "description":"Resolve a Context7 library ID","prerequisites":[]},
+                        ])
+                        conditional_body={"relations":[{"source_tool_id":"docs.context7.query-docs",
+                            "required_tool_id":"docs.context7.resolve-library-id",
+                            "condition":"context7_library_id_missing"}]}
+                        conditional_request=urllib.request.Request(
+                            f"http://127.0.0.1:{api_port}/api/v1/catalogs/docs/conditional-dependencies",
+                            data=json.dumps(conditional_body).encode(),headers={"Content-Type":"application/json"},method="POST")
+                        with urllib.request.urlopen(conditional_request,timeout=10) as response:
+                            conditional_write=json.load(response)
+                        assert conditional_write["count"]==1
+                        with urllib.request.urlopen(f"http://127.0.0.1:{api_port}/api/v1/catalogs/docs/relations",timeout=10) as response:
+                            relation_state=json.load(response)
+                        assert ["ops.context7.query-docs","ops.context7.resolve-library-id"] not in relation_state["dependencies"]
+                        assert relation_state["conditional_dependencies"]==conditional_body["relations"]
+
                         # MCP refresh omits prerequisite metadata, so it must
                         # preserve the explicit dependency and catalog identity.
                         refreshed = graph.add_mcp_server("factory", sys.executable, [str(MCP_FIXTURE)],

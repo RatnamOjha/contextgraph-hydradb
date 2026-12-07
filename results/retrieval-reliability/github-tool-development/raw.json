@@ -1,0 +1,735 @@
+{
+  "per_tool_results": [
+    {
+      "case_id": "get_commit",
+      "task": "Inspect commit abc123 in this repository and summarize its metadata.",
+      "expected_tool_id": "github-readonly.github.get_commit",
+      "selected_tool_ids": [
+        "github-readonly.github.get_commit",
+        "github-readonly.github.list_commits",
+        "github-readonly.github.search_commits",
+        "github-readonly.github.search_repositories"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [
+        "github-readonly.github.list_commits",
+        "github-readonly.github.search_commits",
+        "github-readonly.github.search_repositories"
+      ],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: commit",
+        "Task terms match tool description: commit, repository"
+      ],
+      "latency_ms_http_plus_hydradb": 49.677
+    },
+    {
+      "case_id": "get_file_contents",
+      "task": "Open the README.md file from the project.",
+      "expected_tool_id": "github-readonly.github.get_file_contents",
+      "selected_tool_ids": [
+        "github-readonly.github.get_file_contents"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: file",
+        "Task terms match tool description: file"
+      ],
+      "latency_ms_http_plus_hydradb": 45.578
+    },
+    {
+      "case_id": "get_label",
+      "task": "Show the definition and details for the bug label.",
+      "expected_tool_id": "github-readonly.github.get_label",
+      "selected_tool_ids": [
+        "github-readonly.github.get_label"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: label",
+        "Task terms match tool description: label"
+      ],
+      "latency_ms_http_plus_hydradb": 44.594
+    },
+    {
+      "case_id": "get_latest_release",
+      "task": "What is the latest release published for the project?",
+      "expected_tool_id": "github-readonly.github.get_latest_release",
+      "selected_tool_ids": [
+        "github-readonly.github.list_commits",
+        "github-readonly.github.get_latest_release",
+        "github-readonly.github.list_releases"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [
+        "github-readonly.github.list_commits",
+        "github-readonly.github.list_releases"
+      ],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: latest, release",
+        "Task terms match tool description: latest, release"
+      ],
+      "latency_ms_http_plus_hydradb": 45.095
+    },
+    {
+      "case_id": "get_release_by_tag",
+      "task": "Retrieve the release associated with version v2.4.",
+      "expected_tool_id": "github-readonly.github.get_release_by_tag",
+      "selected_tool_ids": [
+        "github-readonly.github.get_latest_release",
+        "github-readonly.github.get_release_by_tag",
+        "github-readonly.github.list_releases"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [
+        "github-readonly.github.get_latest_release",
+        "github-readonly.github.list_releases"
+      ],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: release",
+        "Task terms match tool description: release"
+      ],
+      "latency_ms_http_plus_hydradb": 45.227
+    },
+    {
+      "case_id": "get_tag",
+      "task": "Look up the tag named v2.4 and its target.",
+      "expected_tool_id": "github-readonly.github.get_tag",
+      "selected_tool_ids": [
+        "github-readonly.github.get_release_by_tag",
+        "github-readonly.github.get_tag"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [
+        "github-readonly.github.get_release_by_tag"
+      ],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: tag",
+        "Task terms match tool description: tag"
+      ],
+      "latency_ms_http_plus_hydradb": 50.01
+    },
+    {
+      "case_id": "issue_read",
+      "task": "Read issue number 42 from repository acme/app.",
+      "expected_tool_id": "github-readonly.github.issue_read",
+      "selected_tool_ids": [
+        "github-readonly.github.issue_read"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: issue, read",
+        "Task terms match tool description: issue, repository",
+        "Explicit issue identifier prefers a direct read tool"
+      ],
+      "latency_ms_http_plus_hydradb": 51.694
+    },
+    {
+      "case_id": "list_branches",
+      "task": "Display all branches available for repository acme/app.",
+      "expected_tool_id": "github-readonly.github.list_branches",
+      "selected_tool_ids": [
+        "github-readonly.github.list_branches"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: branche",
+        "Task terms match tool description: branche, repository"
+      ],
+      "latency_ms_http_plus_hydradb": 71.289
+    },
+    {
+      "case_id": "list_commits",
+      "task": "Show recent commit activity for repository acme/app.",
+      "expected_tool_id": "github-readonly.github.list_commits",
+      "selected_tool_ids": [
+        "github-readonly.github.list_commits"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: commit",
+        "Task terms match tool description: commit, repository",
+        "Intent expansion matches tool name/ID: list",
+        "Intent expansion matches tool description: list",
+        "Recent-change phrasing prefers an activity-list capability"
+      ],
+      "latency_ms_http_plus_hydradb": 89.857
+    },
+    {
+      "case_id": "list_issue_fields",
+      "task": "What fields are defined on issues for this repository?",
+      "expected_tool_id": "github-readonly.github.list_issue_fields",
+      "selected_tool_ids": [
+        "github-readonly.github.list_issue_fields"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: field, issue",
+        "Task terms match tool description: field, issue, repository"
+      ],
+      "latency_ms_http_plus_hydradb": 94.448
+    },
+    {
+      "case_id": "list_issue_types",
+      "task": "What types of issues are supported for this repository?",
+      "expected_tool_id": "github-readonly.github.list_issue_types",
+      "selected_tool_ids": [
+        "github-readonly.github.list_issue_types"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: issue, type",
+        "Task terms match tool description: issue, repository, supported, type"
+      ],
+      "latency_ms_http_plus_hydradb": 84.823
+    },
+    {
+      "case_id": "list_issues",
+      "task": "Display the open issues in repository acme/app.",
+      "expected_tool_id": "github-readonly.github.list_issues",
+      "selected_tool_ids": [
+        "github-readonly.github.issue_read",
+        "github-readonly.github.list_issues",
+        "github-readonly.github.search_issues"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [
+        "github-readonly.github.issue_read",
+        "github-readonly.github.search_issues"
+      ],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: issue",
+        "Task terms match tool description: issue, repository"
+      ],
+      "latency_ms_http_plus_hydradb": 68.666
+    },
+    {
+      "case_id": "list_pull_requests",
+      "task": "Display open pull requests for repository acme/app.",
+      "expected_tool_id": "github-readonly.github.list_pull_requests",
+      "selected_tool_ids": [
+        "github-readonly.github.list_pull_requests",
+        "github-readonly.github.pull_request_read",
+        "github-readonly.github.search_pull_requests"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [
+        "github-readonly.github.pull_request_read",
+        "github-readonly.github.search_pull_requests"
+      ],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: pull, request",
+        "Task terms match tool description: pull, repository, request"
+      ],
+      "latency_ms_http_plus_hydradb": 86.756
+    },
+    {
+      "case_id": "list_releases",
+      "task": "Show every release published by the project.",
+      "expected_tool_id": "github-readonly.github.list_releases",
+      "selected_tool_ids": [
+        "github-readonly.github.get_latest_release",
+        "github-readonly.github.get_release_by_tag",
+        "github-readonly.github.list_releases"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [
+        "github-readonly.github.get_latest_release",
+        "github-readonly.github.get_release_by_tag"
+      ],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: release",
+        "Task terms match tool description: release"
+      ],
+      "latency_ms_http_plus_hydradb": 84.688
+    },
+    {
+      "case_id": "list_repository_collaborators",
+      "task": "List all collaborators for this repository.",
+      "expected_tool_id": "github-readonly.github.list_repository_collaborators",
+      "selected_tool_ids": [
+        "github-readonly.github.list_repository_collaborators"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: collaborator, list, repository",
+        "Task terms match tool description: collaborator, list, repository"
+      ],
+      "latency_ms_http_plus_hydradb": 75.021
+    },
+    {
+      "case_id": "list_tags",
+      "task": "List repository version tags.",
+      "expected_tool_id": "github-readonly.github.list_tags",
+      "selected_tool_ids": [
+        "github-readonly.github.list_tags"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: list, tags",
+        "Task terms match tool description: list, repository, tags"
+      ],
+      "latency_ms_http_plus_hydradb": 46.411
+    },
+    {
+      "case_id": "pull_request_read",
+      "task": "Get details of pull request number 17.",
+      "expected_tool_id": "github-readonly.github.pull_request_read",
+      "selected_tool_ids": [
+        "github-readonly.github.pull_request_read"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: pull, request",
+        "Task terms match tool description: pull, request",
+        "Intent expansion matches tool name/ID: read",
+        "Explicit pull request identifier prefers a direct read tool"
+      ],
+      "latency_ms_http_plus_hydradb": 42.142
+    },
+    {
+      "case_id": "search_code",
+      "task": "Find the implementation of a retry backoff function in the source.",
+      "expected_tool_id": "github-readonly.github.search_code",
+      "selected_tool_ids": [
+        "github-readonly.github.search_code"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool description: function"
+      ],
+      "latency_ms_http_plus_hydradb": 39.104
+    },
+    {
+      "case_id": "search_commits",
+      "task": "Search commit history for messages mentioning authentication.",
+      "expected_tool_id": "github-readonly.github.search_commits",
+      "selected_tool_ids": [
+        "github-readonly.github.search_commits"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: commit, search",
+        "Task terms match tool description: commit, message, search"
+      ],
+      "latency_ms_http_plus_hydradb": 38.597
+    },
+    {
+      "case_id": "search_issues",
+      "task": "Find GitHub issues about sign-in failures.",
+      "expected_tool_id": "github-readonly.github.search_issues",
+      "selected_tool_ids": [
+        "github-readonly.github.search_issues"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: github, issue",
+        "Task terms match tool description: issue",
+        "Intent expansion matches tool name/ID: search",
+        "Intent expansion matches tool description: search",
+        "Issue-location request prefers a search capability before reading a result"
+      ],
+      "latency_ms_http_plus_hydradb": 40.152
+    },
+    {
+      "case_id": "search_pull_requests",
+      "task": "Search pull requests mentioning caching.",
+      "expected_tool_id": "github-readonly.github.search_pull_requests",
+      "selected_tool_ids": [
+        "github-readonly.github.search_pull_requests"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: pull, request, search",
+        "Task terms match tool description: pull, request, search"
+      ],
+      "latency_ms_http_plus_hydradb": 41.71
+    },
+    {
+      "case_id": "search_repositories",
+      "task": "Find repositories named contextgraph.",
+      "expected_tool_id": "github-readonly.github.search_repositories",
+      "selected_tool_ids": [
+        "github-readonly.github.list_repository_collaborators",
+        "github-readonly.github.search_repositories"
+      ],
+      "expected_selected": true,
+      "extra_selected_tool_ids": [
+        "github-readonly.github.list_repository_collaborators"
+      ],
+      "complete_dependency_context": true,
+      "missing_dependencies": [],
+      "selection_reason": [
+        "Task terms match tool name/ID: repository",
+        "Task terms match tool description: repository"
+      ],
+      "latency_ms_http_plus_hydradb": 40.739
+    }
+  ],
+  "schema_details": [
+    {
+      "tool_id": "github-readonly.github.get_commit",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 6,
+      "required_fields": [
+        "owner",
+        "repo",
+        "sha"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.get_file_contents",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 6,
+      "required_fields": [
+        "owner",
+        "repo"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.get_label",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 3,
+      "required_fields": [
+        "owner",
+        "repo",
+        "name"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.get_latest_release",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 2,
+      "required_fields": [
+        "owner",
+        "repo"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.get_release_by_tag",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 3,
+      "required_fields": [
+        "owner",
+        "repo",
+        "tag"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.get_tag",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 3,
+      "required_fields": [
+        "owner",
+        "repo",
+        "tag"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.issue_read",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 6,
+      "required_fields": [
+        "method",
+        "owner",
+        "repo",
+        "issue_number"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.list_branches",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 4,
+      "required_fields": [
+        "owner",
+        "repo"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.list_commits",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 10,
+      "required_fields": [
+        "owner",
+        "repo"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.list_issue_fields",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 2,
+      "required_fields": [
+        "owner"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.list_issue_types",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 2,
+      "required_fields": [
+        "owner"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.list_issues",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 11,
+      "required_fields": [
+        "owner",
+        "repo"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.list_pull_requests",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 10,
+      "required_fields": [
+        "owner",
+        "repo"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.list_releases",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 5,
+      "required_fields": [
+        "owner",
+        "repo"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.list_repository_collaborators",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 5,
+      "required_fields": [
+        "owner",
+        "repo"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.list_tags",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 4,
+      "required_fields": [
+        "owner",
+        "repo"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.pull_request_read",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 7,
+      "required_fields": [
+        "method",
+        "owner",
+        "repo",
+        "pullNumber"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.search_code",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 6,
+      "required_fields": [
+        "query"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.search_commits",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 5,
+      "required_fields": [
+        "query"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.search_issues",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 8,
+      "required_fields": [
+        "query"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.search_pull_requests",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 8,
+      "required_fields": [
+        "query"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    },
+    {
+      "tool_id": "github-readonly.github.search_repositories",
+      "schema_present": true,
+      "schema_shape_valid": true,
+      "property_count": 6,
+      "required_fields": [
+        "query"
+      ],
+      "output_schema_present": false,
+      "provenance": "developer_registered",
+      "execution_status": "metadata_only",
+      "server": "github-readonly.github"
+    }
+  ]
+}

@@ -1,0 +1,2322 @@
+{
+  "arms": {
+    "bm25_dense_rrf": {
+      "by_split": {
+        "development": {
+          "complete_set_coverage": 0.7142857142857143,
+          "f1": 0.2585034013605442,
+          "mean_context_tokens_cl100k": 1508.125,
+          "mean_irrelevant_tools": 4.3125,
+          "precision": 0.15714285714285714,
+          "required_tool_recall": 0.75,
+          "retrieval_latency_p50_ms": 2.6926875580102205,
+          "retrieval_latency_p95_ms": 3.064142307266593,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        },
+        "holdout": {
+          "complete_set_coverage": 0.75,
+          "f1": 0.2946428571428572,
+          "mean_context_tokens_cl100k": 1751.2777777777778,
+          "mean_irrelevant_tools": 4.166666666666667,
+          "precision": 0.1875,
+          "required_tool_recall": 0.75,
+          "retrieval_latency_p50_ms": 2.679062483366579,
+          "retrieval_latency_p95_ms": 3.448883036617189,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        }
+      },
+      "complete_set_coverage": 0.7333333333333333,
+      "dependency_complete_rate": null,
+      "f1": 0.2777777777777778,
+      "mean_context_tokens_cl100k": 1636.8529411764705,
+      "mean_irrelevant_tools": 4.235294117647059,
+      "precision": 0.17333333333333334,
+      "required_tool_recall": 0.75,
+      "retrieval_latency_p50_ms": 2.683770493604243,
+      "retrieval_latency_p95_ms": 3.2824293477460724,
+      "task_count": 34,
+      "timed_retrieval_samples": 170,
+      "unsupported_any_tool_rate": 1,
+      "unsupported_mean_tools": 5
+    },
+    "bm25_edge_closure": {
+      "by_split": {
+        "development": {
+          "complete_set_coverage": 0.42857142857142855,
+          "f1": 0.163265306122449,
+          "mean_context_tokens_cl100k": 1533.8125,
+          "mean_irrelevant_tools": 4.5625,
+          "precision": 0.1,
+          "required_tool_recall": 0.4642857142857143,
+          "retrieval_latency_p50_ms": 0.8547710604034364,
+          "retrieval_latency_p95_ms": 0.8799618342891335,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        },
+        "holdout": {
+          "complete_set_coverage": 0.625,
+          "f1": 0.23809523809523814,
+          "mean_context_tokens_cl100k": 1782.8333333333333,
+          "mean_irrelevant_tools": 4.333333333333333,
+          "precision": 0.15000000000000002,
+          "required_tool_recall": 0.625,
+          "retrieval_latency_p50_ms": 0.8598545100539923,
+          "retrieval_latency_p95_ms": 0.9099769406020641,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        }
+      },
+      "complete_set_coverage": 0.5333333333333333,
+      "dependency_complete_rate": 0.7352941176470589,
+      "f1": 0.2031746031746032,
+      "mean_context_tokens_cl100k": 1665.6470588235295,
+      "mean_irrelevant_tools": 4.4411764705882355,
+      "precision": 0.12666666666666668,
+      "required_tool_recall": 0.55,
+      "retrieval_latency_p50_ms": 0.8585210307501256,
+      "retrieval_latency_p95_ms": 0.9008126449771225,
+      "task_count": 34,
+      "timed_retrieval_samples": 170,
+      "unsupported_any_tool_rate": 1,
+      "unsupported_mean_tools": 5
+    },
+    "bm25_flat": {
+      "by_split": {
+        "development": {
+          "complete_set_coverage": 0.42857142857142855,
+          "f1": 0.163265306122449,
+          "mean_context_tokens_cl100k": 1533.8125,
+          "mean_irrelevant_tools": 4.5625,
+          "precision": 0.1,
+          "required_tool_recall": 0.4642857142857143,
+          "retrieval_latency_p50_ms": 0.9010205394588411,
+          "retrieval_latency_p95_ms": 1.0231246647890657,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        },
+        "holdout": {
+          "complete_set_coverage": 0.625,
+          "f1": 0.23809523809523814,
+          "mean_context_tokens_cl100k": 1782.8333333333333,
+          "mean_irrelevant_tools": 4.333333333333333,
+          "precision": 0.15000000000000002,
+          "required_tool_recall": 0.625,
+          "retrieval_latency_p50_ms": 0.8975209784694016,
+          "retrieval_latency_p95_ms": 1.0284414573106915,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        }
+      },
+      "complete_set_coverage": 0.5333333333333333,
+      "dependency_complete_rate": null,
+      "f1": 0.2031746031746032,
+      "mean_context_tokens_cl100k": 1665.6470588235295,
+      "mean_irrelevant_tools": 4.4411764705882355,
+      "precision": 0.12666666666666668,
+      "required_tool_recall": 0.55,
+      "retrieval_latency_p50_ms": 0.9001455036923289,
+      "retrieval_latency_p95_ms": 1.0264064010698348,
+      "task_count": 34,
+      "timed_retrieval_samples": 170,
+      "unsupported_any_tool_rate": 1,
+      "unsupported_mean_tools": 5
+    },
+    "contextgraph_static": {
+      "by_split": {
+        "development": {
+          "complete_set_coverage": 0.42857142857142855,
+          "f1": 0.2785714285714286,
+          "mean_context_tokens_cl100k": 567.5,
+          "mean_irrelevant_tools": 1.6875,
+          "precision": 0.2226190476190476,
+          "required_tool_recall": 0.4642857142857143,
+          "retrieval_latency_p50_ms": 36.59995854832232,
+          "retrieval_latency_p95_ms": 38.99323719670065,
+          "unsupported_any_tool_rate": 0.5,
+          "unsupported_mean_tools": 1
+        },
+        "holdout": {
+          "complete_set_coverage": 0.5,
+          "f1": 0.3520833333333333,
+          "mean_context_tokens_cl100k": 857.2777777777778,
+          "mean_irrelevant_tools": 2.1666666666666665,
+          "precision": 0.3145833333333333,
+          "required_tool_recall": 0.53125,
+          "retrieval_latency_p50_ms": 36.94843745324761,
+          "retrieval_latency_p95_ms": 38.960183796007186,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 4
+        }
+      },
+      "complete_set_coverage": 0.4666666666666667,
+      "dependency_complete_rate": 1,
+      "f1": 0.31777777777777777,
+      "mean_context_tokens_cl100k": 720.9117647058823,
+      "mean_irrelevant_tools": 1.9411764705882353,
+      "precision": 0.27166666666666667,
+      "required_tool_recall": 0.5,
+      "retrieval_latency_p50_ms": 36.79720847867429,
+      "retrieval_latency_p95_ms": 39.030346035724506,
+      "task_count": 34,
+      "timed_retrieval_samples": 170,
+      "unsupported_any_tool_rate": 0.75,
+      "unsupported_mean_tools": 2.5
+    },
+    "fastembed_dense_local": {
+      "by_split": {
+        "development": {
+          "complete_set_coverage": 0.8571428571428571,
+          "f1": 0.3027210884353742,
+          "mean_context_tokens_cl100k": 1484.5,
+          "mean_irrelevant_tools": 4.1875,
+          "precision": 0.18571428571428572,
+          "required_tool_recall": 0.8571428571428571,
+          "retrieval_latency_p50_ms": 1.8344789859838784,
+          "retrieval_latency_p95_ms": 2.2544128354638815,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        },
+        "holdout": {
+          "complete_set_coverage": 0.8125,
+          "f1": 0.3154761904761905,
+          "mean_context_tokens_cl100k": 1485.5555555555557,
+          "mean_irrelevant_tools": 4.111111111111111,
+          "precision": 0.2,
+          "required_tool_recall": 0.8125,
+          "retrieval_latency_p50_ms": 1.8392294878140092,
+          "retrieval_latency_p95_ms": 2.292639500228688,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        }
+      },
+      "complete_set_coverage": 0.8333333333333334,
+      "dependency_complete_rate": null,
+      "f1": 0.30952380952380953,
+      "mean_context_tokens_cl100k": 1485.0588235294117,
+      "mean_irrelevant_tools": 4.147058823529412,
+      "precision": 0.19333333333333336,
+      "required_tool_recall": 0.8333333333333334,
+      "retrieval_latency_p50_ms": 1.8383749993517995,
+      "retrieval_latency_p95_ms": 2.28348538512364,
+      "task_count": 34,
+      "timed_retrieval_samples": 170,
+      "unsupported_any_tool_rate": 1,
+      "unsupported_mean_tools": 5
+    },
+    "fastembed_edge_closure": {
+      "by_split": {
+        "development": {
+          "complete_set_coverage": 0.8571428571428571,
+          "f1": 0.3027210884353742,
+          "mean_context_tokens_cl100k": 1484.5,
+          "mean_irrelevant_tools": 4.1875,
+          "precision": 0.18571428571428572,
+          "required_tool_recall": 0.8571428571428571,
+          "retrieval_latency_p50_ms": 2.757583453785628,
+          "retrieval_latency_p95_ms": 3.1063774426002055,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        },
+        "holdout": {
+          "complete_set_coverage": 0.8125,
+          "f1": 0.3154761904761905,
+          "mean_context_tokens_cl100k": 1485.5555555555557,
+          "mean_irrelevant_tools": 4.111111111111111,
+          "precision": 0.2,
+          "required_tool_recall": 0.8125,
+          "retrieval_latency_p50_ms": 2.7297295164316893,
+          "retrieval_latency_p95_ms": 3.364278993103653,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        }
+      },
+      "complete_set_coverage": 0.8333333333333334,
+      "dependency_complete_rate": 0.9411764705882353,
+      "f1": 0.30952380952380953,
+      "mean_context_tokens_cl100k": 1485.0588235294117,
+      "mean_irrelevant_tools": 4.147058823529412,
+      "precision": 0.19333333333333336,
+      "required_tool_recall": 0.8333333333333334,
+      "retrieval_latency_p50_ms": 2.7509164647199214,
+      "retrieval_latency_p95_ms": 3.311756526818498,
+      "task_count": 34,
+      "timed_retrieval_samples": 170,
+      "unsupported_any_tool_rate": 1,
+      "unsupported_mean_tools": 5
+    },
+    "full_catalog": {
+      "by_split": {
+        "development": {
+          "complete_set_coverage": 1,
+          "f1": 0.0646804176215941,
+          "mean_context_tokens_cl100k": 7985,
+          "mean_irrelevant_tools": 31.0625,
+          "precision": 0.033482142857142856,
+          "required_tool_recall": 1.0,
+          "retrieval_latency_p50_ms": null,
+          "retrieval_latency_p95_ms": null,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 32
+        },
+        "holdout": {
+          "complete_set_coverage": 1,
+          "f1": 0.07130124777183601,
+          "mean_context_tokens_cl100k": 7985,
+          "mean_irrelevant_tools": 30.944444444444443,
+          "precision": 0.037109375,
+          "required_tool_recall": 1.0,
+          "retrieval_latency_p50_ms": null,
+          "retrieval_latency_p95_ms": null,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 32
+        }
+      },
+      "complete_set_coverage": 1,
+      "dependency_complete_rate": null,
+      "f1": 0.06821152703505645,
+      "mean_context_tokens_cl100k": 7985,
+      "mean_irrelevant_tools": 31,
+      "precision": 0.035416666666666666,
+      "required_tool_recall": 1.0,
+      "retrieval_latency_p50_ms": null,
+      "retrieval_latency_p95_ms": null,
+      "task_count": 34,
+      "timed_retrieval_samples": 0,
+      "unsupported_any_tool_rate": 1,
+      "unsupported_mean_tools": 32
+    },
+    "hybrid_adjacency_snapshot": {
+      "by_split": {
+        "development": {
+          "complete_set_coverage": 0.7142857142857143,
+          "f1": 0.2585034013605442,
+          "mean_context_tokens_cl100k": 1508.125,
+          "mean_irrelevant_tools": 4.3125,
+          "precision": 0.15714285714285714,
+          "required_tool_recall": 0.75,
+          "retrieval_latency_p50_ms": 2.6832909788936377,
+          "retrieval_latency_p95_ms": 3.2381062512286007,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        },
+        "holdout": {
+          "complete_set_coverage": 0.75,
+          "f1": 0.2946428571428572,
+          "mean_context_tokens_cl100k": 1751.2777777777778,
+          "mean_irrelevant_tools": 4.166666666666667,
+          "precision": 0.1875,
+          "required_tool_recall": 0.75,
+          "retrieval_latency_p50_ms": 2.686437510419637,
+          "retrieval_latency_p95_ms": 3.2413957989774644,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        }
+      },
+      "complete_set_coverage": 0.7333333333333333,
+      "dependency_complete_rate": 0.8235294117647058,
+      "f1": 0.2777777777777778,
+      "mean_context_tokens_cl100k": 1636.8529411764705,
+      "mean_irrelevant_tools": 4.235294117647059,
+      "precision": 0.17333333333333334,
+      "required_tool_recall": 0.75,
+      "retrieval_latency_p50_ms": 2.6832909788936377,
+      "retrieval_latency_p95_ms": 3.2429187442176044,
+      "task_count": 34,
+      "timed_retrieval_samples": 170,
+      "unsupported_any_tool_rate": 1,
+      "unsupported_mean_tools": 5
+    },
+    "hybrid_hydradb_edges": {
+      "by_split": {
+        "development": {
+          "complete_set_coverage": 0.7142857142857143,
+          "f1": 0.2585034013605442,
+          "mean_context_tokens_cl100k": 1508.125,
+          "mean_irrelevant_tools": 4.3125,
+          "precision": 0.15714285714285714,
+          "required_tool_recall": 0.75,
+          "retrieval_latency_p50_ms": 2.6623335434123874,
+          "retrieval_latency_p95_ms": 3.086803521728143,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        },
+        "holdout": {
+          "complete_set_coverage": 0.75,
+          "f1": 0.2946428571428572,
+          "mean_context_tokens_cl100k": 1751.2777777777778,
+          "mean_irrelevant_tools": 4.166666666666667,
+          "precision": 0.1875,
+          "required_tool_recall": 0.75,
+          "retrieval_latency_p50_ms": 2.696771000046283,
+          "retrieval_latency_p95_ms": 3.1951606390066445,
+          "unsupported_any_tool_rate": 1,
+          "unsupported_mean_tools": 5
+        }
+      },
+      "complete_set_coverage": 0.7333333333333333,
+      "dependency_complete_rate": 0.8235294117647058,
+      "f1": 0.2777777777777778,
+      "mean_context_tokens_cl100k": 1636.8529411764705,
+      "mean_irrelevant_tools": 4.235294117647059,
+      "precision": 0.17333333333333334,
+      "required_tool_recall": 0.75,
+      "retrieval_latency_p50_ms": 2.687791537027806,
+      "retrieval_latency_p95_ms": 3.181930974824354,
+      "task_count": 34,
+      "timed_retrieval_samples": 170,
+      "unsupported_any_tool_rate": 1,
+      "unsupported_mean_tools": 5
+    }
+  },
+  "benchmark": "ContextGraph Retrieval Readiness local external MCP evaluation",
+  "budget": 5,
+  "catalog": "contextgraph-external-test",
+  "catalog_tool_count": 32,
+  "catalog_tool_ids": [
+    "contextgraph-external-test.context7.query-docs",
+    "contextgraph-external-test.context7.resolve-library-id",
+    "contextgraph-external-test.filesystem.append_file",
+    "contextgraph-external-test.filesystem.copy_file",
+    "contextgraph-external-test.filesystem.create_directory",
+    "contextgraph-external-test.filesystem.directory_tree",
+    "contextgraph-external-test.filesystem.edit_file",
+    "contextgraph-external-test.filesystem.get_file_info",
+    "contextgraph-external-test.filesystem.list_allowed_directories",
+    "contextgraph-external-test.filesystem.list_directory",
+    "contextgraph-external-test.filesystem.list_directory_with_sizes",
+    "contextgraph-external-test.filesystem.move_file",
+    "contextgraph-external-test.filesystem.read_file",
+    "contextgraph-external-test.filesystem.read_media_file",
+    "contextgraph-external-test.filesystem.read_multiple_files",
+    "contextgraph-external-test.filesystem.read_text_file",
+    "contextgraph-external-test.filesystem.search_files",
+    "contextgraph-external-test.filesystem.write_file",
+    "contextgraph-external-test.git.git_add",
+    "contextgraph-external-test.git.git_branch",
+    "contextgraph-external-test.git.git_checkout",
+    "contextgraph-external-test.git.git_commit",
+    "contextgraph-external-test.git.git_create_branch",
+    "contextgraph-external-test.git.git_diff",
+    "contextgraph-external-test.git.git_diff_staged",
+    "contextgraph-external-test.git.git_diff_unstaged",
+    "contextgraph-external-test.git.git_log",
+    "contextgraph-external-test.git.git_merge",
+    "contextgraph-external-test.git.git_remote",
+    "contextgraph-external-test.git.git_reset",
+    "contextgraph-external-test.git.git_show",
+    "contextgraph-external-test.git.git_status"
+  ],
+  "catalog_version": "7c8a923c0a771b7e",
+  "dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dense_model_load_and_catalog_embedding_seconds": 0.4142668329877779,
+  "dependency_edges": [
+    [
+      "contextgraph-external-test.context7.query-docs",
+      "contextgraph-external-test.context7.resolve-library-id"
+    ]
+  ],
+  "development_label_status": "assistant-authored candidate labels, manually contract-checked against the pinned MCP tool metadata; not user-reviewed and not execution-verified",
+  "development_sha256": "9e17f18c8ed54707b4d17b925b7dcb3fdaf073b98325601c46a759719ddd016f",
+  "experimental_abstention": {
+    "by_split": {
+      "development": {
+        "abstention_rate": 0.3125,
+        "false_abstention_rate_supported": 0.2857142857142857,
+        "rows": [
+          {
+            "expected_supported": true,
+            "id": "D01",
+            "max_lexical_score": 7.01414288413071,
+            "status": "ambiguous",
+            "top_score_margin": 0.36721132971743753
+          },
+          {
+            "expected_supported": true,
+            "id": "D02",
+            "max_lexical_score": 7.01414288413071,
+            "status": "supported",
+            "top_score_margin": 1.2904507366937237
+          },
+          {
+            "expected_supported": true,
+            "id": "D03",
+            "max_lexical_score": 6.445434528997186,
+            "status": "supported",
+            "top_score_margin": 2.028561069178819
+          },
+          {
+            "expected_supported": true,
+            "id": "D04",
+            "max_lexical_score": 12.610208439310759,
+            "status": "supported",
+            "top_score_margin": 5.860675079232449
+          },
+          {
+            "expected_supported": true,
+            "id": "D05",
+            "max_lexical_score": 12.53118805256739,
+            "status": "supported",
+            "top_score_margin": 6.004664846354345
+          },
+          {
+            "expected_supported": true,
+            "id": "D06",
+            "max_lexical_score": 7.2693937454982684,
+            "status": "supported",
+            "top_score_margin": 2.8525202856799012
+          },
+          {
+            "expected_supported": true,
+            "id": "D07",
+            "max_lexical_score": 8.826942398970694,
+            "status": "supported",
+            "top_score_margin": 1.812799514839984
+          },
+          {
+            "expected_supported": true,
+            "id": "D08",
+            "max_lexical_score": 13.311761333172871,
+            "status": "supported",
+            "top_score_margin": 5.705040571359802
+          },
+          {
+            "expected_supported": true,
+            "id": "D09",
+            "max_lexical_score": 6.646931554413272,
+            "status": "supported",
+            "top_score_margin": 0.9418909830534696
+          },
+          {
+            "expected_supported": true,
+            "id": "D10",
+            "max_lexical_score": 5.101194824822334,
+            "status": "supported",
+            "top_score_margin": 2.248674539142433
+          },
+          {
+            "expected_supported": true,
+            "id": "D11",
+            "max_lexical_score": 2.332659900259942,
+            "status": "ambiguous",
+            "top_score_margin": 0.0
+          },
+          {
+            "expected_supported": true,
+            "id": "D12",
+            "max_lexical_score": 7.129755894001153,
+            "status": "supported",
+            "top_score_margin": 2.364287549012877
+          },
+          {
+            "expected_supported": true,
+            "id": "D13",
+            "max_lexical_score": 7.4380572536556695,
+            "status": "ambiguous",
+            "top_score_margin": 0.9115340474426237
+          },
+          {
+            "expected_supported": true,
+            "id": "D14",
+            "max_lexical_score": 8.55308630095312,
+            "status": "ambiguous",
+            "top_score_margin": 0.8194846604145001
+          },
+          {
+            "expected_supported": false,
+            "id": "D15",
+            "max_lexical_score": 0.0,
+            "status": "unsupported",
+            "top_score_margin": 0.0
+          },
+          {
+            "expected_supported": false,
+            "id": "D16",
+            "max_lexical_score": 8.55308630095312,
+            "status": "ambiguous",
+            "top_score_margin": 0.0
+          }
+        ],
+        "supported_task_count": 14,
+        "unsupported_correct_rate": 0.5,
+        "unsupported_false_positive_rate": 0.0,
+        "unsupported_task_count": 2
+      },
+      "holdout": {
+        "abstention_rate": 0.4444444444444444,
+        "false_abstention_rate_supported": 0.4375,
+        "rows": [
+          {
+            "expected_supported": true,
+            "id": "H01",
+            "max_lexical_score": 7.60672076181307,
+            "status": "supported",
+            "top_score_margin": 1.21693872319549
+          },
+          {
+            "expected_supported": true,
+            "id": "H02",
+            "max_lexical_score": 2.8525202856799012,
+            "status": "ambiguous",
+            "top_score_margin": 0.0
+          },
+          {
+            "expected_supported": true,
+            "id": "H03",
+            "max_lexical_score": 7.2693937454982684,
+            "status": "ambiguous",
+            "top_score_margin": 0.0
+          },
+          {
+            "expected_supported": true,
+            "id": "H04",
+            "max_lexical_score": 2.8525202856799012,
+            "status": "ambiguous",
+            "top_score_margin": 0.8239592165010823
+          },
+          {
+            "expected_supported": true,
+            "id": "H05",
+            "max_lexical_score": 4.852520285679901,
+            "status": "ambiguous",
+            "top_score_margin": 0.0
+          },
+          {
+            "expected_supported": true,
+            "id": "H06",
+            "max_lexical_score": 9.179445120904994,
+            "status": "ambiguous",
+            "top_score_margin": 0.0
+          },
+          {
+            "expected_supported": true,
+            "id": "H07",
+            "max_lexical_score": 9.562564338729487,
+            "status": "supported",
+            "top_score_margin": 4.465721429531931
+          },
+          {
+            "expected_supported": true,
+            "id": "H08",
+            "max_lexical_score": 10.963201183005346,
+            "status": "supported",
+            "top_score_margin": 5.253388593766954
+          },
+          {
+            "expected_supported": true,
+            "id": "H09",
+            "max_lexical_score": 9.986478708254447,
+            "status": "ambiguous",
+            "top_score_margin": 0.04709804618143565
+          },
+          {
+            "expected_supported": true,
+            "id": "H10",
+            "max_lexical_score": 8.55308630095312,
+            "status": "supported",
+            "top_score_margin": 2.3326599002599417
+          },
+          {
+            "expected_supported": true,
+            "id": "H11",
+            "max_lexical_score": 8.55308630095312,
+            "status": "supported",
+            "top_score_margin": 2.3326599002599417
+          },
+          {
+            "expected_supported": true,
+            "id": "H12",
+            "max_lexical_score": 6.646931554413272,
+            "status": "supported",
+            "top_score_margin": 1.4617513684734291
+          },
+          {
+            "expected_supported": true,
+            "id": "H13",
+            "max_lexical_score": 12.494595429440317,
+            "status": "supported",
+            "top_score_margin": 2.512319249759262
+          },
+          {
+            "expected_supported": true,
+            "id": "H14",
+            "max_lexical_score": 5.101194824822334,
+            "status": "supported",
+            "top_score_margin": 3.1882467655139592
+          },
+          {
+            "expected_supported": true,
+            "id": "H15",
+            "max_lexical_score": 41.95383052455968,
+            "status": "supported",
+            "top_score_margin": 20.387371636790228
+          },
+          {
+            "expected_supported": true,
+            "id": "H16",
+            "max_lexical_score": 19.499354216607365,
+            "status": "ambiguous",
+            "top_score_margin": 0.8109302162163274
+          },
+          {
+            "expected_supported": false,
+            "id": "H17",
+            "max_lexical_score": 2.548421454598778,
+            "status": "ambiguous",
+            "top_score_margin": 0.0
+          },
+          {
+            "expected_supported": false,
+            "id": "H18",
+            "max_lexical_score": 6.88108135485872,
+            "status": "supported",
+            "top_score_margin": 2.028561069178819
+          }
+        ],
+        "supported_task_count": 16,
+        "unsupported_correct_rate": 0.0,
+        "unsupported_false_positive_rate": 0.5,
+        "unsupported_task_count": 2
+      }
+    },
+    "calibrated_only_on_development": true,
+    "calibration": {
+      "development_balanced_accuracy": 0.75,
+      "development_sample_count": 16,
+      "margin_cut_q25_of_supported": 0.9191232813453352,
+      "supported_count": 14,
+      "unsupported_count": 2
+    },
+    "margin_threshold": 0.9191232813453352,
+    "note": "This offline policy reports a tri-state retrieval judgment; it does not alter the API or imply task answerability.",
+    "score_threshold": 2.332659900259942
+  },
+  "fusion": "Reciprocal rank fusion, equal weight, k=60; fixed before holdout run.",
+  "holdout_label_status": "assistant-authored candidate labels, manually contract-checked against the pinned MCP tool metadata; not user-reviewed and not execution-verified",
+  "holdout_sha256": "9e04ea5af4c03cbd0d04d9ce1a4ae0357543d9e9556737fbd343c7e6793d3579",
+  "lexical_relative_threshold_sweep": {
+    "current_default_factor": 0.65,
+    "development": {
+      "0.4": {
+        "complete_set_coverage": 0.5714285714285714,
+        "f1": 0.24285714285714288,
+        "mean_selected_tools": 3.5,
+        "precision": 0.15714285714285714,
+        "required_tool_recall": 0.6071428571428571,
+        "rows": [
+          {
+            "complete_set": true,
+            "f1": 0.5,
+            "id": "D01",
+            "precision": 0.3333333333333333,
+            "required_tool_recall": 1.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.read_text_file",
+              "contextgraph-external-test.git.git_show"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D02",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.copy_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.get_file_info",
+              "contextgraph-external-test.filesystem.read_media_file",
+              "contextgraph-external-test.filesystem.read_text_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D03",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.append_file",
+              "contextgraph-external-test.filesystem.copy_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.get_file_info",
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D04",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.copy_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.get_file_info",
+              "contextgraph-external-test.filesystem.list_directory_with_sizes",
+              "contextgraph-external-test.filesystem.read_media_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.5,
+            "id": "D05",
+            "precision": 0.3333333333333333,
+            "required_tool_recall": 1.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.directory_tree",
+              "contextgraph-external-test.filesystem.list_directory",
+              "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D06",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.append_file",
+              "contextgraph-external-test.filesystem.copy_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.get_file_info",
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D07",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.context7.query-docs",
+              "contextgraph-external-test.filesystem.read_file",
+              "contextgraph-external-test.filesystem.read_media_file",
+              "contextgraph-external-test.filesystem.read_multiple_files",
+              "contextgraph-external-test.filesystem.read_text_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D08",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.git.git_checkout"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D09",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.git.git_add",
+              "contextgraph-external-test.git.git_diff_staged",
+              "contextgraph-external-test.git.git_diff_unstaged",
+              "contextgraph-external-test.git.git_show"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D10",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.create_directory",
+              "contextgraph-external-test.git.git_commit"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D11",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit",
+              "contextgraph-external-test.git.git_merge",
+              "contextgraph-external-test.git.git_remote"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.4,
+            "id": "D12",
+            "precision": 0.3333333333333333,
+            "required_tool_recall": 0.5,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit",
+              "contextgraph-external-test.git.git_diff_staged",
+              "contextgraph-external-test.git.git_log"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D13",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.directory_tree",
+              "contextgraph-external-test.git.git_merge",
+              "contextgraph-external-test.git.git_status"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D14",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.append_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.git.git_branch",
+              "contextgraph-external-test.git.git_create_branch",
+              "contextgraph-external-test.git.git_merge"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D15",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 0,
+            "selected_ids": [],
+            "supported": false
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D16",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.create_directory",
+              "contextgraph-external-test.git.git_create_branch"
+            ],
+            "supported": false
+          }
+        ],
+        "unsupported_any_tool_rate": 0.5
+      },
+      "0.5": {
+        "complete_set_coverage": 0.5714285714285714,
+        "f1": 0.2523809523809524,
+        "mean_selected_tools": 3.375,
+        "precision": 0.16428571428571428,
+        "required_tool_recall": 0.6071428571428571,
+        "rows": [
+          {
+            "complete_set": true,
+            "f1": 0.5,
+            "id": "D01",
+            "precision": 0.3333333333333333,
+            "required_tool_recall": 1.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.read_text_file",
+              "contextgraph-external-test.git.git_show"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D02",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.copy_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.get_file_info",
+              "contextgraph-external-test.filesystem.read_media_file",
+              "contextgraph-external-test.filesystem.read_text_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D03",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.append_file",
+              "contextgraph-external-test.filesystem.copy_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.get_file_info",
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D04",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.copy_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.get_file_info",
+              "contextgraph-external-test.filesystem.list_directory_with_sizes",
+              "contextgraph-external-test.filesystem.read_media_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.5,
+            "id": "D05",
+            "precision": 0.3333333333333333,
+            "required_tool_recall": 1.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.directory_tree",
+              "contextgraph-external-test.filesystem.list_directory",
+              "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D06",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.append_file",
+              "contextgraph-external-test.filesystem.copy_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.get_file_info",
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.4,
+            "id": "D07",
+            "precision": 0.25,
+            "required_tool_recall": 1.0,
+            "selected_count": 4,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.read_file",
+              "contextgraph-external-test.filesystem.read_media_file",
+              "contextgraph-external-test.filesystem.read_multiple_files",
+              "contextgraph-external-test.filesystem.read_text_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D08",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.git.git_checkout"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D09",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.git.git_add",
+              "contextgraph-external-test.git.git_diff_staged",
+              "contextgraph-external-test.git.git_diff_unstaged",
+              "contextgraph-external-test.git.git_show"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D10",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.create_directory",
+              "contextgraph-external-test.git.git_commit"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D11",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit",
+              "contextgraph-external-test.git.git_merge",
+              "contextgraph-external-test.git.git_remote"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.4,
+            "id": "D12",
+            "precision": 0.3333333333333333,
+            "required_tool_recall": 0.5,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit",
+              "contextgraph-external-test.git.git_diff_staged",
+              "contextgraph-external-test.git.git_log"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D13",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.directory_tree",
+              "contextgraph-external-test.git.git_merge",
+              "contextgraph-external-test.git.git_status"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.4,
+            "id": "D14",
+            "precision": 0.25,
+            "required_tool_recall": 1.0,
+            "selected_count": 4,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.git.git_branch",
+              "contextgraph-external-test.git.git_create_branch",
+              "contextgraph-external-test.git.git_merge"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D15",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 0,
+            "selected_ids": [],
+            "supported": false
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D16",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.create_directory",
+              "contextgraph-external-test.git.git_create_branch"
+            ],
+            "supported": false
+          }
+        ],
+        "unsupported_any_tool_rate": 0.5
+      },
+      "0.65": {
+        "complete_set_coverage": 0.42857142857142855,
+        "f1": 0.2785714285714286,
+        "mean_selected_tools": 2.125,
+        "precision": 0.2226190476190476,
+        "required_tool_recall": 0.4642857142857143,
+        "rows": [
+          {
+            "complete_set": true,
+            "f1": 0.5,
+            "id": "D01",
+            "precision": 0.3333333333333333,
+            "required_tool_recall": 1.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.read_text_file",
+              "contextgraph-external-test.git.git_show"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.6666666666666666,
+            "id": "D02",
+            "precision": 0.5,
+            "required_tool_recall": 1.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.read_text_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.33333333333333337,
+            "id": "D03",
+            "precision": 0.2,
+            "required_tool_recall": 1.0,
+            "selected_count": 5,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.append_file",
+              "contextgraph-external-test.filesystem.copy_file",
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.get_file_info",
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D04",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 1.0,
+            "id": "D05",
+            "precision": 1.0,
+            "required_tool_recall": 1.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D06",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.4,
+            "id": "D07",
+            "precision": 0.25,
+            "required_tool_recall": 1.0,
+            "selected_count": 4,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.read_file",
+              "contextgraph-external-test.filesystem.read_media_file",
+              "contextgraph-external-test.filesystem.read_multiple_files",
+              "contextgraph-external-test.filesystem.read_text_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D08",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D09",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.git.git_add",
+              "contextgraph-external-test.git.git_show"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D10",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D11",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit",
+              "contextgraph-external-test.git.git_merge",
+              "contextgraph-external-test.git.git_remote"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.5,
+            "id": "D12",
+            "precision": 0.5,
+            "required_tool_recall": 0.5,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit",
+              "contextgraph-external-test.git.git_log"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D13",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.directory_tree",
+              "contextgraph-external-test.git.git_merge"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.5,
+            "id": "D14",
+            "precision": 0.3333333333333333,
+            "required_tool_recall": 1.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_branch",
+              "contextgraph-external-test.git.git_create_branch",
+              "contextgraph-external-test.git.git_merge"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D15",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 0,
+            "selected_ids": [],
+            "supported": false
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D16",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.create_directory",
+              "contextgraph-external-test.git.git_create_branch"
+            ],
+            "supported": false
+          }
+        ],
+        "unsupported_any_tool_rate": 0.5
+      },
+      "0.8": {
+        "complete_set_coverage": 0.42857142857142855,
+        "f1": 0.34523809523809523,
+        "mean_selected_tools": 1.5,
+        "precision": 0.30952380952380953,
+        "required_tool_recall": 0.42857142857142855,
+        "rows": [
+          {
+            "complete_set": true,
+            "f1": 0.5,
+            "id": "D01",
+            "precision": 0.3333333333333333,
+            "required_tool_recall": 1.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.read_text_file",
+              "contextgraph-external-test.git.git_show"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.6666666666666666,
+            "id": "D02",
+            "precision": 0.5,
+            "required_tool_recall": 1.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file",
+              "contextgraph-external-test.filesystem.read_text_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 1.0,
+            "id": "D03",
+            "precision": 1.0,
+            "required_tool_recall": 1.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D04",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 1.0,
+            "id": "D05",
+            "precision": 1.0,
+            "required_tool_recall": 1.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D06",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 1.0,
+            "id": "D07",
+            "precision": 1.0,
+            "required_tool_recall": 1.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.read_multiple_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D08",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D09",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_add",
+              "contextgraph-external-test.git.git_show"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D10",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D11",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit",
+              "contextgraph-external-test.git.git_merge",
+              "contextgraph-external-test.git.git_remote"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D12",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D13",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.directory_tree",
+              "contextgraph-external-test.git.git_merge"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 0.6666666666666666,
+            "id": "D14",
+            "precision": 0.5,
+            "required_tool_recall": 1.0,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_create_branch",
+              "contextgraph-external-test.git.git_merge"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D15",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 0,
+            "selected_ids": [],
+            "supported": false
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D16",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.create_directory",
+              "contextgraph-external-test.git.git_create_branch"
+            ],
+            "supported": false
+          }
+        ],
+        "unsupported_any_tool_rate": 0.5
+      },
+      "1.0": {
+        "complete_set_coverage": 0.35714285714285715,
+        "f1": 0.35714285714285715,
+        "mean_selected_tools": 1.125,
+        "precision": 0.35714285714285715,
+        "required_tool_recall": 0.35714285714285715,
+        "rows": [
+          {
+            "complete_set": true,
+            "f1": 1.0,
+            "id": "D01",
+            "precision": 1.0,
+            "required_tool_recall": 1.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.read_text_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 1.0,
+            "id": "D02",
+            "precision": 1.0,
+            "required_tool_recall": 1.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.read_text_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 1.0,
+            "id": "D03",
+            "precision": 1.0,
+            "required_tool_recall": 1.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D04",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 1.0,
+            "id": "D05",
+            "precision": 1.0,
+            "required_tool_recall": 1.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.list_directory_with_sizes"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D06",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.search_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": 1.0,
+            "id": "D07",
+            "precision": 1.0,
+            "required_tool_recall": 1.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.read_multiple_files"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D08",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.edit_file"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D09",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_show"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D10",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D11",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 3,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit",
+              "contextgraph-external-test.git.git_merge",
+              "contextgraph-external-test.git.git_remote"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D12",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_commit"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D13",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.directory_tree"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": false,
+            "f1": 0.0,
+            "id": "D14",
+            "precision": 0.0,
+            "required_tool_recall": 0.0,
+            "selected_count": 1,
+            "selected_ids": [
+              "contextgraph-external-test.git.git_create_branch"
+            ],
+            "supported": true
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D15",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 0,
+            "selected_ids": [],
+            "supported": false
+          },
+          {
+            "complete_set": true,
+            "f1": null,
+            "id": "D16",
+            "precision": null,
+            "required_tool_recall": null,
+            "selected_count": 2,
+            "selected_ids": [
+              "contextgraph-external-test.filesystem.create_directory",
+              "contextgraph-external-test.git.git_create_branch"
+            ],
+            "supported": false
+          }
+        ],
+        "unsupported_any_tool_rate": 0.5
+      }
+    },
+    "factors": [
+      0.4,
+      0.5,
+      0.65,
+      0.8,
+      1.0
+    ],
+    "selected_on_development": 1.0,
+    "selection_rule": "maximum development supported-task macro F1; ties favor lower development mean selected tool count",
+    "untouched_holdout_at_current_default": {
+      "complete_set_coverage": 0.5,
+      "f1": 0.3520833333333333,
+      "mean_selected_tools": 2.6666666666666665,
+      "precision": 0.3145833333333333,
+      "required_tool_recall": 0.53125,
+      "rows": [
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H01",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.git.git_add"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H02",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.move_file",
+            "contextgraph-external-test.filesystem.search_files"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 0.4,
+          "id": "H03",
+          "precision": 0.25,
+          "required_tool_recall": 1.0,
+          "selected_count": 4,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.copy_file",
+            "contextgraph-external-test.filesystem.edit_file",
+            "contextgraph-external-test.filesystem.move_file",
+            "contextgraph-external-test.filesystem.search_files"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 0.33333333333333337,
+          "id": "H04",
+          "precision": 0.2,
+          "required_tool_recall": 1.0,
+          "selected_count": 5,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.append_file",
+            "contextgraph-external-test.filesystem.copy_file",
+            "contextgraph-external-test.filesystem.create_directory",
+            "contextgraph-external-test.filesystem.edit_file",
+            "contextgraph-external-test.filesystem.write_file"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H05",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 5,
+          "selected_ids": [
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.append_file",
+            "contextgraph-external-test.filesystem.copy_file",
+            "contextgraph-external-test.filesystem.edit_file",
+            "contextgraph-external-test.filesystem.get_file_info"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 0.4,
+          "id": "H06",
+          "precision": 0.25,
+          "required_tool_recall": 1.0,
+          "selected_count": 4,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.read_file",
+            "contextgraph-external-test.filesystem.read_media_file",
+            "contextgraph-external-test.filesystem.read_multiple_files",
+            "contextgraph-external-test.filesystem.read_text_file"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H07",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.read_text_file"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 1.0,
+          "id": "H08",
+          "precision": 1.0,
+          "required_tool_recall": 1.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H09",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 4,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories",
+            "contextgraph-external-test.filesystem.list_directory",
+            "contextgraph-external-test.filesystem.list_directory_with_sizes",
+            "contextgraph-external-test.git.git_checkout"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 0.5,
+          "id": "H10",
+          "precision": 0.3333333333333333,
+          "required_tool_recall": 1.0,
+          "selected_count": 3,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.append_file",
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_create_branch"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H11",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_branch",
+            "contextgraph-external-test.git.git_create_branch"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 0.6666666666666666,
+          "id": "H12",
+          "precision": 0.5,
+          "required_tool_recall": 1.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_remote",
+            "contextgraph-external-test.git.git_show"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 0.6666666666666666,
+          "id": "H13",
+          "precision": 0.5,
+          "required_tool_recall": 1.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_commit",
+            "contextgraph-external-test.git.git_diff_staged"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H14",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_commit"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.6666666666666666,
+          "id": "H15",
+          "precision": 1.0,
+          "required_tool_recall": 0.5,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 1.0,
+          "id": "H16",
+          "precision": 1.0,
+          "required_tool_recall": 1.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": null,
+          "id": "H17",
+          "precision": null,
+          "required_tool_recall": null,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.filesystem.append_file"
+          ],
+          "supported": false
+        },
+        {
+          "complete_set": true,
+          "f1": null,
+          "id": "H18",
+          "precision": null,
+          "required_tool_recall": null,
+          "selected_count": 5,
+          "selected_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.create_directory",
+            "contextgraph-external-test.filesystem.edit_file",
+            "contextgraph-external-test.git.git_log"
+          ],
+          "supported": false
+        }
+      ],
+      "unsupported_any_tool_rate": 1
+    },
+    "untouched_holdout_at_development_selected_factor": {
+      "complete_set_coverage": 0.1875,
+      "f1": 0.25,
+      "mean_selected_tools": 1.2777777777777777,
+      "precision": 0.28125,
+      "required_tool_recall": 0.25,
+      "rows": [
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H01",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_add"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H02",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.move_file",
+            "contextgraph-external-test.filesystem.search_files"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 0.6666666666666666,
+          "id": "H03",
+          "precision": 0.5,
+          "required_tool_recall": 1.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.copy_file",
+            "contextgraph-external-test.filesystem.move_file"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H04",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.edit_file"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H05",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.context7.resolve-library-id",
+            "contextgraph-external-test.filesystem.edit_file"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H06",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.read_media_file",
+            "contextgraph-external-test.filesystem.read_multiple_files"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H07",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.read_text_file"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 1.0,
+          "id": "H08",
+          "precision": 1.0,
+          "required_tool_recall": 1.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H09",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.filesystem.list_allowed_directories"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": 1.0,
+          "id": "H10",
+          "precision": 1.0,
+          "required_tool_recall": 1.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_create_branch"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H11",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_create_branch"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H12",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_show"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H13",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_diff_staged"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.0,
+          "id": "H14",
+          "precision": 0.0,
+          "required_tool_recall": 0.0,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.git.git_commit"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.6666666666666666,
+          "id": "H15",
+          "precision": 1.0,
+          "required_tool_recall": 0.5,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.context7.resolve-library-id"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": false,
+          "f1": 0.6666666666666666,
+          "id": "H16",
+          "precision": 1.0,
+          "required_tool_recall": 0.5,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.context7.query-docs"
+          ],
+          "supported": true
+        },
+        {
+          "complete_set": true,
+          "f1": null,
+          "id": "H17",
+          "precision": null,
+          "required_tool_recall": null,
+          "selected_count": 2,
+          "selected_ids": [
+            "contextgraph-external-test.context7.query-docs",
+            "contextgraph-external-test.filesystem.append_file"
+          ],
+          "supported": false
+        },
+        {
+          "complete_set": true,
+          "f1": null,
+          "id": "H18",
+          "precision": null,
+          "required_tool_recall": null,
+          "selected_count": 1,
+          "selected_ids": [
+            "contextgraph-external-test.context7.query-docs"
+          ],
+          "supported": false
+        }
+      ],
+      "unsupported_any_tool_rate": 1
+    },
+    "warning": "Offline diagnostic only; does not change retrieval code or the API."
+  },
+  "limitations": [
+    "Candidate labels are assistant-authored and contract-checked, not user-reviewed and not execution-verified.",
+    "The external catalog has only one independently documented prerequisite contract; dependency results are low-sample and specific to Context7.",
+    "The hybrid_hydradb_edges and hybrid_adjacency_snapshot arms traverse the same edge snapshot, so this isolates edge provenance/readback, not a database traversal implementation from a local adjacency traversal.",
+    "No MCP business tools, Groq, or paid model APIs were called. Tool-set coverage does not establish task completion.",
+    "The heldout set is family-separated from the development file but small and author-created; it is not a final user study."
+  ],
+  "repeats": 5,
+  "run_at_utc": "2026-11-30T10:18:18.061544+00:00",
+  "token_estimate": "cl100k_base over compact JSON public tool definitions; comparative estimate only, no model billable token claim.",
+  "verified_dependency_contract": "context7.query-docs requires an exact Context7 libraryId from resolve-library-id unless the caller provides a Context7-formatted ID directly; package README shipped with @upstash/context7-mcp 4.9.1, tools section."
+}

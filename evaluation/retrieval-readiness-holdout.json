@@ -1,0 +1,28 @@
+{
+  "dataset": "ContextGraph retrieval readiness frozen holdout v1",
+  "label_status": "assistant-authored candidate labels, manually contract-checked against the pinned MCP tool metadata; not user-reviewed and not execution-verified",
+  "catalog": "contextgraph-external-test",
+  "catalog_revision": "@modelcontextprotocol/server-filesystem 2.4.1; mcp-server-git 2026.11.27; @upstash/context7-mcp 4.9.1",
+  "split_policy": "Frozen before retrieval implementation changes. Task families are distinct from the development set. Do not use for parameter selection.",
+  "unsupported_policy": "An empty required_tools list means no catalog tool satisfies the requested action.",
+  "tasks": [
+    {"id":"H01","family":"fs_append","bucket":"paraphrase","task":"Add one line to the end of the sandbox notes without replacing what's there.","required_tools":["contextgraph-external-test.filesystem.append_file"],"prerequisite_ids":[]},
+    {"id":"H02","family":"fs_copy_move","bucket":"overlap","task":"Duplicate the sample README under a second filename in the same workspace.","required_tools":["contextgraph-external-test.filesystem.copy_file"],"prerequisite_ids":[]},
+    {"id":"H03","family":"fs_copy_move","bucket":"overlap","task":"Rename the disposable notes file while keeping it inside the sandbox.","required_tools":["contextgraph-external-test.filesystem.move_file"],"prerequisite_ids":[]},
+    {"id":"H04","family":"fs_creation","bucket":"paraphrase","task":"Make a new subfolder called reports in the sandbox.","required_tools":["contextgraph-external-test.filesystem.create_directory"],"prerequisite_ids":[]},
+    {"id":"H05","family":"fs_creation","bucket":"overlap","task":"Replace the contents of notes.txt with a short test sentence.","required_tools":["contextgraph-external-test.filesystem.write_file"],"prerequisite_ids":[]},
+    {"id":"H06","family":"fs_read_modes","bucket":"overlap","task":"Read the README while preserving its formatting and line boundaries.","required_tools":["contextgraph-external-test.filesystem.read_file"],"prerequisite_ids":[]},
+    {"id":"H07","family":"fs_read_modes","bucket":"multi-tool","task":"Collect the text from both sandbox documents in a single response.","required_tools":["contextgraph-external-test.filesystem.read_multiple_files"],"prerequisite_ids":[]},
+    {"id":"H08","family":"fs_access_scope","bucket":"paraphrase","task":"Which root directories is this file server permitted to touch?","required_tools":["contextgraph-external-test.filesystem.list_allowed_directories"],"prerequisite_ids":[]},
+    {"id":"H09","family":"git_branching","bucket":"paraphrase","task":"List the names of the branches available in this checkout.","required_tools":["contextgraph-external-test.git.git_branch"],"prerequisite_ids":[]},
+    {"id":"H10","family":"git_branching","bucket":"overlap","task":"Start a separate line of work called benchmark-review from the current branch.","required_tools":["contextgraph-external-test.git.git_create_branch"],"prerequisite_ids":[]},
+    {"id":"H11","family":"git_branching","bucket":"overlap","task":"Switch the disposable repository over to its existing main branch.","required_tools":["contextgraph-external-test.git.git_checkout"],"prerequisite_ids":[]},
+    {"id":"H12","family":"git_remote","bucket":"paraphrase","task":"Show which upstream locations are configured for this repository.","required_tools":["contextgraph-external-test.git.git_remote"],"prerequisite_ids":[]},
+    {"id":"H13","family":"git_commit","bucket":"paraphrase","task":"Record the staged project changes as a new commit with a short message.","required_tools":["contextgraph-external-test.git.git_commit"],"prerequisite_ids":[]},
+    {"id":"H14","family":"git_commit","bucket":"multi-tool","task":"Inspect the commit history and display the initial sample commit's details.","required_tools":["contextgraph-external-test.git.git_log","contextgraph-external-test.git.git_show"],"prerequisite_ids":[]},
+    {"id":"H15","family":"docs_id_resolution_and_search","bucket":"dependency","task":"Resolve the library name SQLAlchemy to its Context7 ID, then find its ORM relationship documentation.","required_tools":["contextgraph-external-test.context7.resolve-library-id","contextgraph-external-test.context7.query-docs"],"prerequisite_ids":["contextgraph-external-test.context7.resolve-library-id"]},
+    {"id":"H16","family":"docs_id_resolution_and_search","bucket":"dependency","task":"Identify the Context7 library handle for React and search the latest docs for server rendering.","required_tools":["contextgraph-external-test.context7.resolve-library-id","contextgraph-external-test.context7.query-docs"],"prerequisite_ids":["contextgraph-external-test.context7.resolve-library-id"]},
+    {"id":"H17","family":"calendar_booking","bucket":"unsupported","task":"Book a video meeting with the team for next Tuesday.","required_tools":[],"prerequisite_ids":[]},
+    {"id":"H18","family":"test_execution","bucket":"unsupported","task":"Run the project's unit tests and tell me whether they pass.","required_tools":[],"prerequisite_ids":[]}
+  ]
+}

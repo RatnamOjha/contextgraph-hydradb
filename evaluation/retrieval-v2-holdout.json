@@ -1,0 +1,168 @@
+{
+  "dataset": "ContextGraph retrieval-v2 holdout set v1",
+  "label_status": "Assistant-authored candidate labels, checked against the pinned catalog tool contracts; not independently human-verified and not execution-verified. Frozen before retrieval-v2 implementation.",
+  "catalog": "contextgraph-external-test",
+  "catalog_revision": "@modelcontextprotocol/server-filesystem 2.4.1; mcp-server-git 2026.11.27; @upstash/context7-mcp 4.9.1",
+  "split_policy": "Evaluation tasks are separate from all previously inspected task records. Development and holdout prompts differ, but action families copy_file and git_checkout appear in both splits as intentional controls; this is not a family-disjoint split, so generalization evidence is limited. Do not use holdout metrics for ranking changes.",
+  "unsupported_policy": "Empty required_tools indicates no tool in this catalog can fulfill the requested task.",
+  "tasks": [
+    {
+      "id": "V2H01",
+      "family": "fs_copy",
+      "bucket": "contrast",
+      "task": "Replicate the onboarding guide beside itself as onboarding-copy.md.",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.copy_file"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H02",
+      "family": "fs_multi_file",
+      "bucket": "paraphrase",
+      "task": "Return the contents of both README.md and changelog.txt together.",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.read_multiple_files"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H03",
+      "family": "fs_info",
+      "bucket": "paraphrase",
+      "task": "How large is package.json and when was it last changed?",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.get_file_info"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H04",
+      "family": "fs_tree",
+      "bucket": "paraphrase",
+      "task": "Map the nested folders and files below the project root.",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.directory_tree"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H05",
+      "family": "fs_list_sizes",
+      "bucket": "contrast",
+      "task": "Give me a directory listing with each entry’s size.",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.list_directory_with_sizes"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H06",
+      "family": "fs_permissions",
+      "bucket": "paraphrase",
+      "task": "Which folders is this server allowed to access?",
+      "required_tools": [
+        "contextgraph-external-test.filesystem.list_allowed_directories"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H07",
+      "family": "git_checkout",
+      "bucket": "contrast",
+      "task": "Move HEAD and the working tree onto branch hotfix/login.",
+      "required_tools": [
+        "contextgraph-external-test.git.git_checkout"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H08",
+      "family": "git_branch_create",
+      "bucket": "paraphrase",
+      "task": "Start a new branch called chore/docs-cleanup.",
+      "required_tools": [
+        "contextgraph-external-test.git.git_create_branch"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H09",
+      "family": "git_commit",
+      "bucket": "paraphrase",
+      "task": "Record the staged changes with commit message \"update docs\".",
+      "required_tools": [
+        "contextgraph-external-test.git.git_commit"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H10",
+      "family": "git_remote",
+      "bucket": "paraphrase",
+      "task": "Show the configured fetch and push destinations.",
+      "required_tools": [
+        "contextgraph-external-test.git.git_remote"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H11",
+      "family": "git_diff_staged",
+      "bucket": "contrast",
+      "task": "Review only the patch that has already been added to the index.",
+      "required_tools": [
+        "contextgraph-external-test.git.git_diff_staged"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H12",
+      "family": "git_diff_unstaged",
+      "bucket": "contrast",
+      "task": "Display tracked edits that have not yet been staged.",
+      "required_tools": [
+        "contextgraph-external-test.git.git_diff_unstaged"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H13",
+      "family": "ctx_query_needs_resolve",
+      "bucket": "conditional",
+      "task": "Find Context7 docs for SQLAlchemy ORM relationships; I only know the package name.",
+      "required_tools": [
+        "contextgraph-external-test.context7.query-docs"
+      ],
+      "prerequisite_ids": [
+        "contextgraph-external-test.context7.resolve-library-id"
+      ]
+    },
+    {
+      "id": "V2H14",
+      "family": "ctx_resolve",
+      "bucket": "paraphrase",
+      "task": "Find the Context7 identifier for the Python package Pydantic.",
+      "required_tools": [
+        "contextgraph-external-test.context7.resolve-library-id"
+      ],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H15",
+      "family": "unsupported_email",
+      "bucket": "unsupported",
+      "task": "Email the current branch patch to the product director. ",
+      "required_tools": [],
+      "prerequisite_ids": []
+    },
+    {
+      "id": "V2H16",
+      "family": "unsupported_deploy",
+      "bucket": "unsupported",
+      "task": "Deploy the repository to our cloud account. ",
+      "required_tools": [],
+      "prerequisite_ids": []
+    }
+  ]
+}

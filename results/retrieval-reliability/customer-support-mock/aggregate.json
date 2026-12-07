@@ -1,0 +1,58 @@
+{
+  "catalog": "customer-support",
+  "catalog_source": "Synthetic business capability demo; not connected to customer records or a live CRM.",
+  "catalog_version": "synthetic-demo-v1",
+  "task": "Check refund eligibility for order 123.",
+  "task_status": "single synthetic development scenario; not an evaluation holdout",
+  "declared_dependencies": [
+    [
+      "customer-support.refunds.check_eligibility",
+      "customer-support.orders.get_order"
+    ]
+  ],
+  "required_tool_ids": [
+    "customer-support.orders.get_order",
+    "customer-support.refunds.check_eligibility"
+  ],
+  "tool_context_estimator": "ceil(UTF-8 bytes of compact canonical tool JSON / 4); proxy only, not tokenizer/model usage",
+  "agent_type": "deterministic mock workflow; not an LLM agent",
+  "execution_environment": "in-process mock functions; no network, HydraDB writes, or business tool calls",
+  "catalog_tool_count": 8,
+  "full_catalog_definition_tokens": 533,
+  "first_dense_score_pipeline_ms": 600.186,
+  "dense_model_load_ms_reported_by_fastembed": 559.541,
+  "warm_retrieval_latency_same_in_process_boundary": {
+    "contextgraph_static": {
+      "p50_ms": 0.224,
+      "p95_ms_nearest_rank": 0.353
+    },
+    "dense_only": {
+      "p50_ms": 1.811,
+      "p95_ms_nearest_rank": 2.169
+    }
+  },
+  "tool_call_counts": {
+    "full_catalog": 2,
+    "dense_only": 0,
+    "contextgraph_static": 2,
+    "contextgraph_with_bounded_recovery": 2
+  },
+  "correct_answers": {
+    "full_catalog": true,
+    "dense_only": false,
+    "contextgraph_static": true,
+    "contextgraph_with_bounded_recovery": true
+  },
+  "unnecessary_tool_calls": {
+    "full_catalog": 0,
+    "dense_only": 0,
+    "contextgraph_static": 0,
+    "contextgraph_with_bounded_recovery": 0
+  },
+  "limitations": [
+    "The workflow and tool outputs are deterministic fixtures, not actual MCP execution or LLM behavior.",
+    "Tool-definition token counts are byte-based estimates; actual model token usage was not measured.",
+    "The full-catalog mock follows the same two-step oracle plan and therefore does not model unnecessary calls by a real model.",
+    "This single synthetic scenario demonstrates prerequisite safety and retrieval-time recovery only; it is not evidence of general retrieval quality."
+  ]
+}

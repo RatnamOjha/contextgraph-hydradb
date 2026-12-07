@@ -1,0 +1,125 @@
+{
+  "business_tools_executed": false,
+  "cases": [
+    {
+      "case": "dense_default",
+      "complete": true,
+      "dependency_edges": [
+        {
+          "from": "contextgraph-external-test.context7.query-docs",
+          "to": "contextgraph-external-test.context7.resolve-library-id",
+          "type": "CONDITIONAL_DEPENDS_ON"
+        }
+      ],
+      "exact_matching": false,
+      "missing_dependencies": [],
+      "ranking_mode": "dense",
+      "selected_tool_ids": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id",
+        "contextgraph-external-test.filesystem.copy_file",
+        "contextgraph-external-test.git.git_show",
+        "contextgraph-external-test.filesystem.move_file"
+      ],
+      "task": "Make a copy of README under a second name in this workspace."
+    },
+    {
+      "case": "bm25",
+      "complete": true,
+      "dependency_edges": [
+        {
+          "from": "contextgraph-external-test.context7.query-docs",
+          "to": "contextgraph-external-test.context7.resolve-library-id",
+          "type": "CONDITIONAL_DEPENDS_ON"
+        }
+      ],
+      "exact_matching": false,
+      "missing_dependencies": [],
+      "ranking_mode": "bm25",
+      "selected_tool_ids": [
+        "contextgraph-external-test.filesystem.search_files",
+        "contextgraph-external-test.filesystem.edit_file",
+        "contextgraph-external-test.context7.resolve-library-id",
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.filesystem.copy_file"
+      ],
+      "task": "Make a copy of README under a second name in this workspace."
+    },
+    {
+      "case": "hybrid_exact",
+      "complete": true,
+      "dependency_edges": [
+        {
+          "from": "contextgraph-external-test.context7.query-docs",
+          "to": "contextgraph-external-test.context7.resolve-library-id",
+          "type": "CONDITIONAL_DEPENDS_ON"
+        }
+      ],
+      "exact_matching": true,
+      "missing_dependencies": [],
+      "ranking_mode": "hybrid",
+      "selected_tool_ids": [
+        "contextgraph-external-test.filesystem.edit_file",
+        "contextgraph-external-test.filesystem.search_files",
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id",
+        "contextgraph-external-test.filesystem.copy_file"
+      ],
+      "task": "Make a copy of README under a second name in this workspace."
+    },
+    {
+      "case": "missing_library_id",
+      "complete": true,
+      "dependency_edges": [
+        {
+          "from": "contextgraph-external-test.context7.query-docs",
+          "to": "contextgraph-external-test.context7.resolve-library-id",
+          "type": "CONDITIONAL_DEPENDS_ON"
+        }
+      ],
+      "exact_matching": false,
+      "missing_dependencies": [],
+      "ranking_mode": "dense",
+      "selected_tool_ids": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.context7.resolve-library-id",
+        "contextgraph-external-test.git.git_remote",
+        "contextgraph-external-test.git.git_log",
+        "contextgraph-external-test.git.git_diff_staged",
+        "contextgraph-external-test.filesystem.get_file_info",
+        "contextgraph-external-test.git.git_branch",
+        "contextgraph-external-test.git.git_show"
+      ],
+      "task": "Find documentation about the React hooks API."
+    },
+    {
+      "case": "provided_library_id",
+      "complete": true,
+      "dependency_edges": [],
+      "exact_matching": false,
+      "missing_dependencies": [],
+      "ranking_mode": "dense",
+      "selected_tool_ids": [
+        "contextgraph-external-test.context7.query-docs",
+        "contextgraph-external-test.git.git_log",
+        "contextgraph-external-test.git.git_remote",
+        "contextgraph-external-test.git.git_diff_staged",
+        "contextgraph-external-test.filesystem.get_file_info",
+        "contextgraph-external-test.filesystem.search_files",
+        "contextgraph-external-test.git.git_checkout",
+        "contextgraph-external-test.git.git_branch"
+      ],
+      "task": "Use Context7 library ID /facebook/react to find docs about hooks."
+    }
+  ],
+  "catalog": "contextgraph-external-test",
+  "conditional_edges_from_hydradb": [
+    {
+      "condition": "context7_library_id_missing",
+      "required_tool_id": "contextgraph-external-test.context7.resolve-library-id",
+      "source_tool_id": "contextgraph-external-test.context7.query-docs"
+    }
+  ],
+  "groq_called": false,
+  "hard_dependencies_from_hydradb": []
+}

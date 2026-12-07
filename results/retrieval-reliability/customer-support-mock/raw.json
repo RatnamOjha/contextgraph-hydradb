@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "strategy": "full_catalog",
+      "complete": true,
+      "selected_tool_ids": [
+        "customer-support.customers.lookup_customer",
+        "customer-support.orders.list_orders",
+        "customer-support.orders.get_order",
+        "customer-support.tickets.search_tickets",
+        "customer-support.tickets.get_ticket",
+        "customer-support.payments.get_payment",
+        "customer-support.refunds.check_eligibility",
+        "customer-support.refunds.get_refund"
+      ],
+      "retrieval_rounds": [
+        [
+          "customer-support.customers.lookup_customer",
+          "customer-support.orders.list_orders",
+          "customer-support.orders.get_order",
+          "customer-support.tickets.search_tickets",
+          "customer-support.tickets.get_ticket",
+          "customer-support.payments.get_payment",
+          "customer-support.refunds.check_eligibility",
+          "customer-support.refunds.get_refund"
+        ]
+      ],
+      "tool_definitions": 8,
+      "serialized_characters": 2130,
+      "estimated_definition_tokens": 533,
+      "agent": {
+        "success": true,
+        "calls": [
+          {
+            "tool": "customer-support.orders.get_order",
+            "arguments": {
+              "order_id": "123"
+            }
+          },
+          {
+            "tool": "customer-support.refunds.check_eligibility",
+            "arguments": {
+              "order_id": "123",
+              "order": {
+                "order_id": "123",
+                "status": "delivered",
+                "return_status": "received"
+              }
+            }
+          }
+        ],
+        "evidence": {
+          "order": {
+            "order_id": "123",
+            "status": "delivered",
+            "return_status": "received"
+          },
+          "refund_policy": {
+            "eligible": true,
+            "reason": "delivered order with a received return"
+          }
+        },
+        "missing_tools": [],
+        "answer": "Order 123 is eligible for a refund. The mock order record shows status delivered and return status received; the mock policy check returned eligible=true."
+      }
+    },
+    {
+      "strategy": "dense_only",
+      "complete": true,
+      "missing_dependencies": [],
+      "selected_tool_ids": [
+        "customer-support.refunds.check_eligibility",
+        "customer-support.refunds.get_refund"
+      ],
+      "retrieval_rounds": [
+        [
+          "customer-support.refunds.check_eligibility",
+          "customer-support.refunds.get_refund"
+        ]
+      ],
+      "tool_definitions": 2,
+      "serialized_characters": 534,
+      "estimated_definition_tokens": 134,
+      "agent": {
+        "success": false,
+        "calls": [],
+        "evidence": {},
+        "missing_tools": [
+          "customer-support.orders.get_order"
+        ],
+        "answer": null
+      }
+    },
+    {
+      "strategy": "contextgraph_static",
+      "complete": true,
+      "missing_dependencies": [],
+      "selected_tool_ids": [
+        "customer-support.refunds.check_eligibility",
+        "customer-support.orders.get_order"
+      ],
+      "retrieval_rounds": [
+        [
+          "customer-support.refunds.check_eligibility",
+          "customer-support.orders.get_order"
+        ]
+      ],
+      "tool_definitions": 2,
+      "serialized_characters": 550,
+      "estimated_definition_tokens": 138,
+      "agent": {
+        "success": true,
+        "calls": [
+          {
+            "tool": "customer-support.orders.get_order",
+            "arguments": {
+              "order_id": "123"
+            }
+          },
+          {
+            "tool": "customer-support.refunds.check_eligibility",
+            "arguments": {
+              "order_id": "123",
+              "order": {
+                "order_id": "123",
+                "status": "delivered",
+                "return_status": "received"
+              }
+            }
+          }
+        ],
+        "evidence": {
+          "order": {
+            "order_id": "123",
+            "status": "delivered",
+            "return_status": "received"
+          },
+          "refund_policy": {
+            "eligible": true,
+            "reason": "delivered order with a received return"
+          }
+        },
+        "missing_tools": [],
+        "answer": "Order 123 is eligible for a refund. The mock order record shows status delivered and return status received; the mock policy check returned eligible=true."
+      }
+    },
+    {
+      "strategy": "contextgraph_with_bounded_recovery",
+      "initial_complete": false,
+      "initial_missing_dependencies": [
+        "customer-support.orders.get_order"
+      ],
+      "complete": true,
+      "missing_dependencies": [],
+      "selected_tool_ids": [
+        "customer-support.refunds.check_eligibility",
+        "customer-support.orders.get_order"
+      ],
+      "retrieval_rounds": [
+        [
+          "customer-support.refunds.check_eligibility"
+        ],
+        [
+          "customer-support.refunds.check_eligibility",
+          "customer-support.orders.get_order"
+        ]
+      ],
+      "tool_definitions": 2,
+      "serialized_characters": 550,
+      "estimated_definition_tokens": 138,
+      "cumulative_unique_tool_definitions": 2,
+      "cumulative_unique_definition_tokens": 138,
+      "agent": {
+        "success": true,
+        "calls": [
+          {
+            "tool": "customer-support.orders.get_order",
+            "arguments": {
+              "order_id": "123"
+            }
+          },
+          {
+            "tool": "customer-support.refunds.check_eligibility",
+            "arguments": {
+              "order_id": "123",
+              "order": {
+                "order_id": "123",
+                "status": "delivered",
+                "return_status": "received"
+              }
+            }
+          }
+        ],
+        "evidence": {
+          "order": {
+            "order_id": "123",
+            "status": "delivered",
+            "return_status": "received"
+          },
+          "refund_policy": {
+            "eligible": true,
+            "reason": "delivered order with a received return"
+          }
+        },
+        "missing_tools": [],
+        "answer": "Order 123 is eligible for a refund. The mock order record shows status delivered and return status received; the mock policy check returned eligible=true."
+      }
+    }
+  ]
+}
