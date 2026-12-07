@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import secrets
 import signal
 import subprocess
 import time
@@ -21,12 +22,15 @@ def stop_children(*_: object) -> None:
             process.terminate()
 
 
-def request(path: str, payload: dict | None = None) -> dict:
+def request(path: str, payload: dict | None = None, *, bootstrap: bool = False) -> dict:
     data = json.dumps(payload).encode() if payload is not None else None
+    headers = {"Content-Type": "application/json"}
+    if bootstrap:
+        headers["Authorization"] = f"Bearer {os.environ['CONTEXTGRAPH_BOOTSTRAP_TOKEN']}"
     req = urllib.request.Request(
         f"http://127.0.0.1:{os.environ.get('PORT', '10000')}{path}",
         data=data,
-        headers={"Content-Type": "application/json"},
+        headers=headers,
         method="POST" if data is not None else "GET",
     )
     with urllib.request.urlopen(req, timeout=10) as response:
@@ -79,6 +83,9 @@ def main() -> None:
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, stop_children)
     configure()
+    # Random, process-local credential for the startup-only API bootstrap calls.
+    # Public clients cannot invoke the protected endpoints with this token.
+    os.environ["CONTEXTGRAPH_BOOTSTRAP_TOKEN"] = secrets.token_urlsafe(32)
     HYDRA_PROCESS = subprocess.Popen(["gosu", "10001:10001", "/usr/local/bin/graph-node"], env=os.environ.copy())
     API_PROCESS = subprocess.Popen(
         ["gosu", "10002:10001", "/opt/contextgraph-venv/bin/uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", os.environ.get("PORT", "10000")],
@@ -98,8 +105,8 @@ def main() -> None:
         raise TimeoutError("HydraDB/API did not become ready within 180 seconds")
 
     size = int(os.environ.get("CONTEXTGRAPH_CATALOG_SIZE", "100"))
-    request("/api/seed", {"catalog_size": size, "reset": True})
-    request("/api/evaluate", {"catalog_size": size, "iterations": 3})
+    request("/api/seed", {"catalog_size": size, "reset": True}, bootstrap=True)
+    request("/api/evaluate", {"catalog_size": size, "iterations": 3}, bootstrap=True)
     request("/api/ready")
     print(f"ContextGraph bootstrapped at catalog_size={size}", flush=True)
 

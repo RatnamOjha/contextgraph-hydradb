@@ -7,6 +7,7 @@ import re
 import time
 import asyncio
 import hashlib
+import hmac
 import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -169,6 +170,23 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="ContextGraph", version="0.1.0", lifespan=lifespan)
 WEB = Path(__file__).resolve().parents[1] / "web"
 app.mount("/assets", StaticFiles(directory=WEB), name="web-assets")
+
+
+def _is_public_preview() -> bool:
+    """Treat every Render instance as a public preview; allow local opt-in for tests."""
+    configured = os.getenv("CONTEXTGRAPH_PUBLIC_PREVIEW", "").strip().lower()
+    return configured in {"1", "true", "yes", "on"} or "RENDER" in os.environ or "RENDER_SERVICE_ID" in os.environ
+
+
+def _deny_public_preview_operation(operation: str, request: Request | None) -> None:
+    caller = request.client.host if request and request.client else ""
+    configured_token = os.getenv("CONTEXTGRAPH_BOOTSTRAP_TOKEN", "")
+    supplied = request.headers.get("authorization", "") if request else ""
+    bootstrap_authorized = bool(configured_token) and caller in {"127.0.0.1", "::1", "localhost"} \
+        and hmac.compare_digest(supplied, f"Bearer {configured_token}")
+    if _is_public_preview() and not bootstrap_authorized:
+        raise HTTPException(status_code=403,
+            detail=f"{operation} is disabled on the public preview; use an isolated local development environment.")
 
 
 @app.get("/api/demo/catalogs")
@@ -353,7 +371,8 @@ async def orders(limit: int = 50):
 
 
 @app.post("/api/seed")
-async def seed(request: SeedRequest):
+async def seed(request: SeedRequest, http_request: Request):
+    _deny_public_preview_operation("Graph seeding and reset", http_request)
     try:
         result = await seed_catalog(db, request.catalog_size, reset=request.reset, catalog_scope=request.catalog_scope)
         log.info("catalog_seeded %s", result)
@@ -671,11 +690,12 @@ async def run_dataset_task(request: RunRequest) -> dict:
     source_order = lookup_order(order_id)
     if not source_order:
         started = time.perf_counter()
-        try:
-            await record_dataset_execution(request.task, f"{request.method}:{request.execution_mode}", False,
-                candidate_skills(request.task), [], [], [], (time.perf_counter()-started)*1000, None)
-        except Exception:
-            log.exception("unknown_order_trace_write_failed")
+        if not _is_public_preview():
+            try:
+                await record_dataset_execution(request.task, f"{request.method}:{request.execution_mode}", False,
+                    candidate_skills(request.task), [], [], [], (time.perf_counter()-started)*1000, None)
+            except Exception:
+                log.exception("unknown_order_trace_write_failed")
         return {"scenario": "olist_order", "task": request.task, "method": request.method,
             "execution_mode": request.execution_mode, "selected_tools": [], "paths": [], "resolved_entities": [],
             "outcome": {"code": "BLOCKED", "explanation": "The requested Olist order ID does not resolve to a source record.", "verified_objectives": 0,
@@ -747,12 +767,13 @@ async def run_dataset_task(request: RunRequest) -> dict:
     agent_result["success"] = outcome["code"] == "SUCCESS"
     agent_result["trace"].insert(0, {"step": "task-analysis", "message": "Candidate skills: " + ", ".join(row["skill"] for row in candidates)})
     end_ms = (time.perf_counter() - started) * 1000
-    try:
-        await record_dataset_execution(request.task, f"{request.method}:{request.execution_mode}", agent_result["success"], candidates,
-            [tool.key for tool in selected], agent_result["tool_outputs"], resolved, end_ms, agent_result.get("agent"))
-    except Exception as exc:
-        log.exception("dataset_execution_trace_write_failed")
-        agent_result["trace"].append({"step": "trace-warning", "message": f"Could not persist execution evidence: {exc}"})
+    if not _is_public_preview():
+        try:
+            await record_dataset_execution(request.task, f"{request.method}:{request.execution_mode}", agent_result["success"], candidates,
+                [tool.key for tool in selected], agent_result["tool_outputs"], resolved, end_ms, agent_result.get("agent"))
+        except Exception as exc:
+            log.exception("dataset_execution_trace_write_failed")
+            agent_result["trace"].append({"step": "trace-warning", "message": f"Could not persist execution evidence: {exc}"})
     selected_json = []
     for tool in selected:
         row = tool_json(tool)
@@ -795,7 +816,9 @@ async def run_dataset_task(request: RunRequest) -> dict:
 
 
 @app.post("/api/run")
-async def run_task(request: RunRequest):
+async def run_task(request: RunRequest, http_request: Request = None):
+    if request.execution_mode == "agent":
+        _deny_public_preview_operation("Agent execution", http_request)
     if request.execution_mode == "agent" or re.search(r"\b[0-9a-f]{32}\b", request.task, re.I):
         if request.execution_mode == "agent" and request.method not in {"graph", "flat", "expanded_flat", "full"}:
             raise HTTPException(422, detail="Dataset-backed agent mode supports graph, flat, expanded_flat, or full retrieval.")
@@ -863,11 +886,12 @@ async def run_task(request: RunRequest):
     context_json = json.dumps([tool_json(tool) for tool in selected], separators=(",", ":"))
     context_tokens = max(1, len(context_json) // 4)
     end_to_end_ms = (time.perf_counter() - started) * 1000
-    try:
-        await record_execution(scenario, request.task, request.method, result["success"], [row["tool"] for row in result["tool_outputs"]], result["reused_entities"], end_to_end_ms)
-    except Exception as exc:
-        log.exception("execution_trace_write_failed")
-        result["trace"].append({"step": "trace-warning", "message": f"Could not persist execution trace: {exc}"})
+    if not _is_public_preview():
+        try:
+            await record_execution(scenario, request.task, request.method, result["success"], [row["tool"] for row in result["tool_outputs"]], result["reused_entities"], end_to_end_ms)
+        except Exception as exc:
+            log.exception("execution_trace_write_failed")
+            result["trace"].append({"step": "trace-warning", "message": f"Could not persist execution trace: {exc}"})
     end_to_end_ms = (time.perf_counter() - started) * 1000
     reused = {"customer.resolve", "orders.list"} if resolved else set()
     primary = set(fixture["required"]) - reused
@@ -913,7 +937,8 @@ async def adjust_skill_edge(scenario: str, skill: str, value: float) -> None:
 
 
 @app.post("/api/evaluate")
-async def evaluate(request: EvalRequest):
+async def evaluate(request: EvalRequest, http_request: Request = None):
+    _deny_public_preview_operation("Evaluation and graph feedback writes", http_request)
     if olist_available():
         from .evaluation import evaluate_olist
         try:
@@ -1032,8 +1057,9 @@ async def evaluate(request: EvalRequest):
 
 
 @app.post("/api/evaluate/agent")
-async def evaluate_agent(request: AgentEvalRequest):
+async def evaluate_agent(request: AgentEvalRequest, http_request: Request = None):
     """Run a sequential, budgeted same-model comparison; resume from HydraDB checkpoints."""
+    _deny_public_preview_operation("Paid model evaluation", http_request)
     if not os.getenv("GROQ_API_KEY"):
         raise HTTPException(503, detail="Set GROQ_API_KEY on the API server to run this real-agent pilot.")
     async with _agent_eval_lock:
@@ -1251,8 +1277,9 @@ async def recover_interrupted_learning_experiments() -> None:
 
 
 @app.post("/api/learning/demo")
-async def learning_demo():
+async def learning_demo(request: Request = None):
     """Withhold a prerequisite from one retrieval through an explicit filter; keep the shared edge unchanged."""
+    _deny_public_preview_operation("Learning experiments", request)
     if not olist_available(): raise HTTPException(503, detail="Import the Olist demo subset first.")
     rows = list_orders(20)
     if len(rows) < 2: raise HTTPException(503, detail="The learning demo requires two distinct source orders.")
@@ -1343,8 +1370,9 @@ async def learning_demo():
 
 
 @app.post("/api/learning/agent-demo")
-async def agent_learning_demo():
+async def agent_learning_demo(request: Request = None):
     """Use a real Groq run's observed dependency rejection as evidence to correct retrieval filtering."""
+    _deny_public_preview_operation("Paid model learning experiments", request)
     if not os.getenv("GROQ_API_KEY"):
         raise HTTPException(503, detail="Real-agent learning requires GROQ_API_KEY on this server; no fixture fallback is used.")
     if not olist_available(): raise HTTPException(503, detail="Import the Olist demo subset first.")
@@ -1513,7 +1541,8 @@ async def agent_learning_demo():
 
 
 @app.post("/api/learning/rollback/{update_id}")
-async def rollback_learning(update_id: int):
+async def rollback_learning(update_id: int, request: Request = None):
+    _deny_public_preview_operation("Learning rollback metadata writes", request)
     try:
         async with _learning_lock:
             try:
