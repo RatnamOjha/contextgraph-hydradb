@@ -75,6 +75,19 @@ $$('[data-usecase]').forEach((button,index,buttons)=>{
   button.addEventListener("click",()=>showUseCase(button.dataset.usecase));
   button.addEventListener("keydown",event=>{let next=null;if(event.key==="ArrowRight")next=(index+1)%buttons.length;else if(event.key==="ArrowLeft")next=(index+buttons.length-1)%buttons.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=buttons.length-1;if(next!==null){event.preventDefault();buttons[next].focus();showUseCase(buttons[next].dataset.usecase)}});
 });
+function setContext7LibraryState(hasLibraryId){
+  const graph=$("#conditionalGraph");graph.dataset.state=hasLibraryId?"known":"missing";
+  $("#libraryIdMissing").setAttribute("aria-pressed",String(!hasLibraryId));
+  $("#libraryIdKnown").setAttribute("aria-pressed",String(hasLibraryId));
+  $("#resolverNodeLabel").textContent=hasLibraryId?"PREREQUISITE EDGE SKIPPED":"RESOLVER REQUIRED";
+  $("#conditionalStatus").textContent=hasLibraryId?"Resolver prerequisite skipped":"Resolver needed";
+  $("#conditionalSequence").textContent=hasLibraryId
+    ?"Use /facebook/react; query documentation directly."
+    :"Resolve library ID first, then query documentation.";
+  $("#knownLibrary").hidden=!hasLibraryId;
+}
+$("#libraryIdMissing").addEventListener("click",()=>setContext7LibraryState(false));
+$("#libraryIdKnown").addEventListener("click",()=>setContext7LibraryState(true));
 
 async function loadHealth(){
   const dot=$("#healthDot"),text=$("#healthText"),apiText=$("#apiState");

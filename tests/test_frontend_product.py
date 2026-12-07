@@ -92,3 +92,38 @@ def test_public_interactions_are_keyboard_accessible_and_respect_reduced_motion(
     assert '@media (max-width: 390px)' in css and '@media (max-width: 760px)' in css
     assert '@media (prefers-reduced-motion: reduce)' in css
     assert 'body.workspace-view .site-nav' in css
+
+
+def test_final_polish_copy_and_homepage_destinations_are_accurate():
+    html = (ROOT / "web/index.html").read_text()
+    app = (ROOT / "web/app.js").read_text()
+    assert "See how it works" in html and "Watch the demo" not in html
+    assert "ContextGraph retrieves and assembles tool definitions" in html
+    assert "Your host application receives that context and executes the tools." in html
+    assert 'data-go="graph"' in html
+    assert 'data-page="docs"' in html and 'data-go="playground"' in html
+    for destination in ("product", "explainer", "how-it-works", "use-cases"):
+        assert f'id="{destination}"' in html
+        assert f'href="#{destination}"' in html
+    for tab in ("retail", "support", "developer", "finance"):
+        assert f"{tab}:{{title:" in app
+        assert f'data-usecase="{tab}"' in html
+    assert "SAMPLE WORKFLOW · NOT A LIVE INTEGRATION" in html
+    assert "$$('[data-usecase]').forEach" in app
+    assert 'button.addEventListener("click",()=>showUseCase(button.dataset.usecase))' in app
+    assert 'el.addEventListener("click",()=>navigate(el.dataset.go))' in app
+
+
+def test_context7_conditional_example_matches_registered_demo_rule():
+    html = (ROOT / "web/index.html").read_text()
+    app = (ROOT / "web/app.js").read_text()
+    css = (ROOT / "web/public.css").read_text()
+    assert "developer-tools.context7.query-docs" in html
+    assert "developer-tools.context7.resolve-library-id" in html
+    assert "context7_library_id_missing" in html
+    assert "Resolve library ID first, then query documentation." in app
+    assert "Use /facebook/react; query documentation directly." in app
+    assert '"PREREQUISITE EDGE SKIPPED"' in app
+    assert 'id="libraryIdMissing"' in html and 'id="libraryIdKnown"' in html
+    assert 'data-state="missing"' in html and 'graph.dataset.state=hasLibraryId?"known":"missing"' in app
+    assert ".known-library[hidden] { display: none; }" in css
