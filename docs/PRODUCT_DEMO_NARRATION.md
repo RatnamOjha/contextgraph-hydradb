@@ -1,19 +1,42 @@
-# ContextGraph product tour narration
+# ContextGraph product demo script
 
-**Target duration:** about 70 seconds at a calm, conversational pace.
-**Voice direction:** natural, confident, conversational founder delivery. Leave small pauses between sections. Do not use robotic system speech.
+The local product tour is a caption-led, narration-free MP4. No system TTS or
+external voice service was used. This editable narration draft can be recorded
+with a human voice later; the matching subtitle cues are in
+[`web/media/contextgraph-demo.en.srt`](../web/media/contextgraph-demo.en.srt).
 
-| Time | Visual | Narration |
+| Approx. section | Visual | Editable narration draft |
 | --- | --- | --- |
-| 0:00–0:11 | A broad tool catalog appears. | “An agent can have access to dozens or hundreds of tools. But for any one request, most of those definitions are just extra context.” |
-| 0:11–0:22 | The task card enters: “Can this order be refunded?” | “ContextGraph starts with the task and the catalog you choose. It looks for the capabilities that fit that request.” |
-| 0:22–0:34 | `check_eligibility` is highlighted. | “Here, the relevant capability is the refund eligibility check. The result also explains why that tool was selected.” |
-| 0:34–0:46 | A directed `DEPENDS_ON` edge reveals `get_order`. | “The graph adds the declared prerequisite: retrieve the order first. If a required dependency is missing, ContextGraph reports it so the host can decide what to do.” |
-| 0:46–0:57 | The focused set is compared with the full catalog. | “In one deterministic local fixture, both fixed workflows returned the same checked answer: eight definitions became two. The token figures are estimates, not model usage or production savings.” |
-| 0:57–1:10 | Retail, support, developer, and finance sample labels appear, then the SDK snippet. | “The same context-layer pattern can apply across business domains. Developers connect a catalog and retrieve tools with the Python SDK. Your agent host still executes them and owns authorization.” |
+| Intro | Homepage hero and catalog | An agent can connect to many tools, but a single request usually needs only a few. ContextGraph retrieves a focused set for the task. |
+| Walkthrough | Five-stage interactive animation | Start with a task and catalog. Retrieve the relevant capability, follow declared prerequisites, and make unresolved dependencies visible to the host. |
+| Relationship | Support refund prerequisite graph | This synthetic support catalog declares that refund eligibility depends on order details. The graph makes that relationship inspectable. |
+| Playground | API-backed support fixture | The Playground returns results from a synthetic catalog. The host application chooses arguments and executes tools. |
+| Comparison | Full catalog and retrieved set | In one deterministic synthetic fixture, both fixed workflows returned the same checked answer. The full catalog exposed eight tool definitions with an estimated 533 tokens; ContextGraph exposed two with an estimated 138. These are tool-definition estimates, not actual LLM usage or production cost savings. |
+| Use cases | Retail, support, developer, finance tabs | These are illustrative workflow examples, not live integrations. The same context-layer pattern can apply to different catalogs. |
+| SDK and close | Python example and final call to action | The SDK returns selected definitions and dependency evidence. Your host application executes tools and owns authorization. |
 
-This script is a narration aid for the accessible in-page animation. No audio was synthesized or sent to an external service.
+## Recreate the MP4
 
-## Video rendering status
+The video was assembled from browser-captured 1920×1080 screenshots of the
+local ContextGraph website. The capture set is retained in
+[`docs/visual-review/contextgraph-demo-scenes/`](visual-review/contextgraph-demo-scenes/)
+so the encoding is reproducible without backend, model, or network calls.
 
-No standalone MP4 was produced. The browser preview host was unavailable for this run, and the desktop browser window could not be controlled, so a capture of the real product interface could not be reliably verified. Although `ffmpeg` is installed, encoding a slideshow without the rendered site would not be an honest capture of the actual product. The website therefore uses the accessible SVG walkthrough instead of shipping a fabricated video file.
+```sh
+.venv/bin/python scripts/render_product_demo.py
+ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 web/media/contextgraph-demo.mp4
+```
+
+The renderer adds high-contrast captions, gentle camera movement, and brief
+crossfades, then encodes H.264 with FFmpeg. It writes the MP4, poster, and
+editable English SRT under `web/media/`. The homepage keeps the interactive
+walkthrough and provides native video controls, a transcript, and a subtitle
+download. The video does not autoplay and loads only when requested.
+
+## Evidence limits
+
+The token comparison is from one deterministic synthetic support fixture. The
+numbers estimate serialized tool-definition context only; they do not measure
+actual model input/output tokens, latency, billing, general benchmark results,
+or production savings. The video demonstrates retrieval and dependency
+assembly, not end-to-end agent execution or customer data access.

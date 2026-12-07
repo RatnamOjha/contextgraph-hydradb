@@ -127,3 +127,19 @@ def test_context7_conditional_example_matches_registered_demo_rule():
     assert 'id="libraryIdMissing"' in html and 'id="libraryIdKnown"' in html
     assert 'data-state="missing"' in html and 'graph.dataset.state=hasLibraryId?"known":"missing"' in app
     assert ".known-library[hidden] { display: none; }" in css
+
+
+def test_homepage_video_is_native_controlled_captioned_and_lazy_loaded():
+    html = (ROOT / "web/index.html").read_text()
+    assert "id=\"product-video\"" in html
+    assert '<video controls playsinline preload="none"' in html
+    assert 'aria-label="ContextGraph product tour with English captions"' in html
+    assert 'aria-describedby="productVideoCaption"' in html
+    assert 'poster="/assets/media/contextgraph-demo-poster.jpg"' in html
+    assert 'src="/assets/media/contextgraph-demo.mp4" type="video/mp4"' in html
+    assert 'href="/assets/media/contextgraph-demo.en.srt" download' in html
+    assert 'id="productVideoTranscript"' in html
+    assert "Read the video transcript" in html and "Illustrative finance workflow" in html
+    assert "autoplay" not in html
+    for asset in ("contextgraph-demo.mp4", "contextgraph-demo-poster.jpg", "contextgraph-demo.en.srt"):
+        assert (ROOT / "web/media" / asset).is_file()

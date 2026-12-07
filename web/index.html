@@ -72,6 +72,37 @@
               <div class="explainer-controls"><button class="button primary" id="explainerPlay" type="button" aria-pressed="false">Play walkthrough</button><div class="step-dots" role="group" aria-label="Walkthrough steps"><button type="button" aria-label="Step 1" aria-current="step" data-explainer-step="0"></button><button type="button" aria-label="Step 2" data-explainer-step="1"></button><button type="button" aria-label="Step 3" data-explainer-step="2"></button><button type="button" aria-label="Step 4" data-explainer-step="3"></button><button type="button" aria-label="Step 5" data-explainer-step="4"></button></div><span>Interactive animation · captions included</span></div>
             </div></div>
           </section>
+          <section class="story-section product-video-section" id="product-video" aria-labelledby="productVideoTitle">
+            <div class="section-heading"><div><div class="eyebrow">CAPTION-LED PRODUCT TOUR</div><h2 id="productVideoTitle">See ContextGraph in action.</h2></div><p>A short tour of retrieval, declared prerequisites, and the developer workflow.</p></div>
+            <figure class="product-video-card">
+              <video controls playsinline preload="none" poster="/assets/media/contextgraph-demo-poster.jpg" aria-label="ContextGraph product tour with English captions" aria-describedby="productVideoCaption">
+                <source src="/assets/media/contextgraph-demo.mp4" type="video/mp4">
+                Your browser does not support HTML video. <a href="/assets/media/contextgraph-demo.mp4">Download the ContextGraph product tour.</a>
+              </video>
+              <figcaption id="productVideoCaption">Caption-led recording of the local website. English captions are embedded in the video. Sample catalog and fixture results are labeled.</figcaption>
+            </figure>
+            <details class="product-video-transcript" id="productVideoTranscript">
+              <summary>Read the video transcript and download subtitles</summary>
+              <ol>
+                <li>For each task, an agent may need only a small part of a connected tool catalog.</li>
+                <li>Start with the task and the catalog you want to search.</li>
+                <li>Retrieve the relevant capability and explain why it was selected.</li>
+                <li>Check declared prerequisites alongside task relevance.</li>
+                <li>A required tool can add context needed to complete the task.</li>
+                <li>Report unresolved prerequisites so the host can decide what to do.</li>
+                <li>Sample support catalog: refund eligibility depends on order details.</li>
+                <li>The Playground shows API-backed results from a synthetic catalog, not live customer data.</li>
+                <li>One deterministic synthetic fixture. Same checked answer: 8 tools / 533 estimated tokens to 2 tools / 138 estimated tokens (74.1% less). Tool-definition estimate only; no actual LLM usage or production savings.</li>
+                <li>Illustrative retail workflow: investigate a sales dip.</li>
+                <li>Illustrative support workflow: inspect order and policy context.</li>
+                <li>Illustrative developer workflow: retrieve documentation capabilities.</li>
+                <li>Illustrative finance workflow: investigate a reconciliation exception.</li>
+                <li>The Python SDK returns definitions and dependency evidence. Your host executes tools and owns authorization.</li>
+                <li>Connect a catalog and try ContextGraph in the Playground.</li>
+              </ol>
+              <a href="/assets/media/contextgraph-demo.en.srt" download>Download editable English subtitles (.srt)</a>
+            </details>
+          </section>
           <section class="story-section how-section" id="how-it-works" aria-labelledby="howTitle"><div class="section-heading"><div><div class="eyebrow">HOW IT WORKS</div><h2 id="howTitle">A focused view for each task.</h2></div><p>ContextGraph retrieves and assembles tool definitions for each task. Your host application receives that context and executes the tools.</p></div>
             <div class="how-grid"><article class="how-card"><span>01</span><div class="how-icon connect-icon" aria-hidden="true"><i></i><i></i><i></i></div><h3>Connect</h3><p>Import MCP tool catalogs or register custom capabilities with schemas and declared relationships.</p><small>CATALOG METADATA IN</small></article><article class="how-card"><span>02</span><div class="how-icon retrieve-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Retrieve</h3><p>Find task-relevant capabilities inside the selected catalog, with explainable selection reasons.</p><small>RELEVANT TOOLS SELECTED</small></article><article class="how-card"><span>03</span><div class="how-icon resolve-icon" aria-hidden="true"><i></i><i></i></div><h3>Resolve</h3><p>Expand verified hard or conditional prerequisites, then report any dependency that remains missing.</p><small>DEPENDENCIES CHECKED</small></article></div>
           </section>
