@@ -86,9 +86,10 @@ def test_public_interactions_are_keyboard_accessible_and_respect_reduced_motion(
     css = (ROOT / "web/public.css").read_text()
     assert 'aria-controls="publicNavLinks"' in html
     assert 'role="tablist"' in html and 'aria-selected="true"' in html
-    assert 'data-explainer-step="0"' in html and 'aria-pressed="false"' in html
+    assert 'id="explainerPlay"' in html and 'id="productVideo"' in html
+    assert 'data-explainer-step' not in html
     assert 'event.key==="ArrowRight"' in app and 'event.key==="Home"' in app
-    assert 'data-explainer-step' in app and 'visibilitychange' in app
+    assert 'walkthroughVideo.play()' in app and 'videoPlayStatus' in app
     assert '@media (max-width: 390px)' in css and '@media (max-width: 760px)' in css
     assert '@media (prefers-reduced-motion: reduce)' in css
     assert 'body.workspace-view .site-nav' in css
@@ -132,15 +133,34 @@ def test_context7_conditional_example_matches_registered_demo_rule():
 def test_homepage_video_is_native_controlled_captioned_and_lazy_loaded():
     html = (ROOT / "web/index.html").read_text()
     assert "id=\"product-video\"" in html
-    assert '<video controls playsinline preload="none"' in html
-    assert 'aria-label="ContextGraph product tour with English captions"' in html
+    assert '<video id="productVideo" controls playsinline preload="none"' in html
+    assert 'aria-label="ContextGraph narrated product walkthrough"' in html
     assert 'aria-describedby="productVideoCaption"' in html
     assert 'poster="/assets/media/contextgraph-demo-poster.jpg"' in html
     assert 'src="/assets/media/contextgraph-demo.mp4" type="video/mp4"' in html
-    assert '<track kind="captions" src="/assets/media/contextgraph-demo.en.vtt" srclang="en" label="English" default>' in html
-    assert 'href="/assets/media/contextgraph-demo.en.srt" download' in html
-    assert 'id="productVideoTranscript"' in html
-    assert "Read the video transcript" in html and "the full catalog used eight tool definitions estimated at 533 tokens" in html
+    assert '<track kind="captions" src="/assets/media/contextgraph-demo.en.vtt" srclang="en" label="English">' in html
+    assert 'id="explainerPlay"' in html and 'id="productVideo"' in html
+    assert 'id="productVideoTranscript"' not in html
+    assert 'Read the video transcript' not in html and 'download>Download editable English subtitles' not in html
+    assert 'Watch the walkthrough.' in html
     assert "autoplay" not in html
     for asset in ("contextgraph-demo.mp4", "contextgraph-demo-poster.jpg", "contextgraph-demo.en.srt", "contextgraph-demo.en.vtt", "contextgraph-demo-silent-fallback.mp4"):
         assert (ROOT / "web/media" / asset).is_file()
+
+
+def test_mobile_catalog_and_how_it_works_cards_can_grow_without_overlap():
+    css = (ROOT / "web/public.css").read_text()
+    mobile_breakpoint = css.split('@media (max-width: 900px)', 1)[1].split('@media (max-width: 760px)', 1)[0]
+    mobile = css.split('@media (max-width: 390px)', 1)[1].split('@media (prefers-reduced-motion', 1)[0]
+    how_card = css.split('.how-card {', 1)[1].split('}', 1)[0]
+    how_footer = css.split('.how-card small {', 1)[1].split('}', 1)[0]
+    hero_copy = css.split('.hero-copy {', 1)[1].split('}', 1)[0]
+    hero_footnote = css.split('.hero-footnote {', 1)[1].split('}', 1)[0]
+    assert 'grid-template-columns: minmax(0,.78fr) minmax(48px,.55fr) minmax(0,1.2fr)' in mobile
+    assert 'min-width: 0' in how_card and 'display: flex' in how_card
+    assert 'position: absolute' not in how_footer and 'margin-top: auto' in how_footer
+    assert '.selected-tool>span { min-width: 0; }' in css
+    assert 'min-width: 0' in hero_copy and 'flex-wrap: wrap' in hero_footnote
+    assert 'grid-template-columns: minmax(0,.78fr) minmax(48px,.55fr) minmax(0,1.2fr)' in mobile_breakpoint
+    assert 'clamp(12px,4vw,16px)' in mobile_breakpoint
+    assert 'background: #f8f6ef' in mobile_breakpoint
