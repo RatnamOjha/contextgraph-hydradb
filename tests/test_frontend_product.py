@@ -156,11 +156,11 @@ def test_mobile_catalog_and_how_it_works_cards_can_grow_without_overlap():
     how_footer = css.split('.how-card small {', 1)[1].split('}', 1)[0]
     hero_copy = css.split('.hero-copy {', 1)[1].split('}', 1)[0]
     hero_footnote = css.split('.hero-footnote {', 1)[1].split('}', 1)[0]
-    assert 'grid-template-columns: minmax(0,.78fr) minmax(32px,.38fr) minmax(0,1.2fr)' in mobile
+    assert 'grid-template-columns: minmax(0,.78fr) minmax(48px,.55fr) minmax(0,1.2fr)' in mobile
     assert 'min-width: 0' in how_card and 'display: flex' in how_card
     assert 'position: absolute' not in how_footer and 'margin-top: auto' in how_footer
     assert '.selected-tool>span { min-width: 0; }' in css
     assert 'min-width: 0' in hero_copy and 'flex-wrap: wrap' in hero_footnote
-    assert 'grid-template-columns: minmax(0,.78fr) minmax(32px,.38fr) minmax(0,1.2fr)' in mobile_breakpoint
+    assert 'grid-template-columns: minmax(0,.78fr) minmax(48px,.55fr) minmax(0,1.2fr)' in mobile_breakpoint
     assert 'clamp(12px,4vw,16px)' in mobile_breakpoint
     assert 'background: #f8f6ef' in mobile_breakpoint

@@ -237,7 +237,9 @@ body:not(.workspace-view) .footer span:last-child { text-align: right; }
   .hero-copy h1 { font-size: clamp(39px,9vw,60px); }
   .hero-copy>p { font-size: 17px; }
   .catalog-visual { max-width: 620px; width: 100%; margin-inline: auto; }
-  .catalog-pipeline { grid-template-columns: minmax(0,.78fr) minmax(32px,.38fr) minmax(0,1.2fr); gap: 6px; min-height: 295px; }
+  .catalog-pipeline { grid-template-columns: minmax(0,.78fr) minmax(48px,.55fr) minmax(0,1.2fr); gap: 6px; min-height: 295px; }
+  .pipeline-route svg { width: 100%; max-width: 64px; }
+  .pipeline-route small { font-size: 9px; }
   .tool-cloud { grid-template-columns: repeat(4,clamp(12px,4vw,16px)); gap: clamp(3px,1vw,6px); }
   .tool-cloud i { width: clamp(12px,4vw,16px); height: clamp(12px,4vw,16px); }
   .proof-strip { grid-template-columns: 1fr auto 1fr; gap: 10px; padding: 20px; }
@@ -290,7 +292,7 @@ body:not(.workspace-view) .footer span:last-child { text-align: right; }
   .public-hero { padding-top: 43px; }
   .catalog-visual { padding: 12px; }
   .catalog-visual figcaption { align-items: flex-start; font-size: 9px; }
-  .catalog-pipeline { grid-template-columns: minmax(0,.78fr) minmax(32px,.38fr) minmax(0,1.2fr); gap: 4px; }
+  .catalog-pipeline { grid-template-columns: minmax(0,.78fr) minmax(48px,.55fr) minmax(0,1.2fr); gap: 4px 6px; }
   .catalog-cloud, .selected-set { padding: 10px 8px; }
   .catalog-cloud>b, .selected-set>b { font-size: 14px; }
   .catalog-cloud>small { font-size: 10px; }
