@@ -65,36 +65,17 @@
           </section>
           <section class="proof-strip" id="product" aria-label="Measured local fixture result"><div><small>LOCAL DETERMINISTIC FIXTURE</small><b>Same checked answer</b><span>Both fixed workflows completed with the same fixture evidence.</span></div><div class="proof-arrow" aria-hidden="true">→</div><div><small>FULL CATALOG</small><b>533 <i>est. tokens</i></b><span>8 tool definitions</span></div><div class="proof-arrow" aria-hidden="true">→</div><div class="proof-result"><small>CONTEXTGRAPH</small><b>138 <i>est. tokens</i></b><span>2 selected definitions</span></div><div class="proof-delta"><strong>74.1%</strong><span>less estimated<br>tool-definition context</span></div><p>Single deterministic local fixture. Estimated tokens, not actual LLM usage or production cost savings.</p></section>
           <section class="story-section explainer-section" id="explainer" aria-labelledby="explainerTitle">
-            <div class="section-heading"><div><div class="eyebrow">A 60-SECOND PRODUCT TOUR</div><h2 id="explainerTitle">See context take shape.</h2></div><p>Watch a broad catalog become a small, dependency-aware set an agent can use.</p></div>
-            <div class="explainer-card"><div class="explainer-stage" id="explainerStage" data-step="0" aria-live="polite"><div class="explainer-topline"><span>CONTEXTGRAPH · RETRIEVAL WALKTHROUGH</span><span id="explainerCounter">01 / 05</span></div>
-              <div class="explainer-visual" aria-hidden="true"><div class="explainer-orbit"></div><div class="explainer-task">“Can this order be refunded?”</div><div class="explainer-node catalog-node">MCP TOOL CATALOG <b>8 tool definitions</b></div><div class="explainer-node eligibility-node">check_eligibility</div><div class="explainer-node order-node">get_order</div><div class="explainer-node agent-node">YOUR AGENT</div><svg viewBox="0 0 900 270" preserveAspectRatio="none"><path class="exp-link exp-link-1" d="M185 142 C310 142 300 95 415 95"/><path class="exp-link exp-link-2" d="M485 106 C570 106 560 167 640 167"/><path class="exp-link exp-link-3" d="M700 167 C750 167 765 120 815 120"/><path class="exp-link exp-dependency" d="M465 119 C465 163 465 163 465 190"/></svg><span class="exp-edge-label">DEPENDS_ON</span></div>
-              <div class="explainer-caption"><span class="caption-mark">0<span id="explainerBeat">1</span></span><div><h3 id="explainerBeatTitle">A growing catalog</h3><p id="explainerBeatText">Your agent can use many connected tools. Sending every definition adds noise to its context.</p></div><span class="caption-step" id="explainerProgress">01 — CATALOG</span></div>
-              <div class="explainer-controls"><button class="button primary" id="explainerPlay" type="button" aria-pressed="false">Play walkthrough</button><div class="step-dots" role="group" aria-label="Walkthrough steps"><button type="button" aria-label="Step 1" aria-current="step" data-explainer-step="0"></button><button type="button" aria-label="Step 2" data-explainer-step="1"></button><button type="button" aria-label="Step 3" data-explainer-step="2"></button><button type="button" aria-label="Step 4" data-explainer-step="3"></button><button type="button" aria-label="Step 5" data-explainer-step="4"></button></div><span>Interactive animation · captions included</span></div>
-            </div></div>
-          </section>
-          <section class="story-section product-video-section" id="product-video" aria-labelledby="productVideoTitle">
-            <div class="section-heading"><div><div class="eyebrow">CAPTION-LED PRODUCT TOUR</div><h2 id="productVideoTitle">See ContextGraph in action.</h2></div><p>A short tour of retrieval, declared prerequisites, and the developer workflow.</p></div>
-            <figure class="product-video-card">
-              <video controls playsinline preload="none" poster="/assets/media/contextgraph-demo-poster.jpg" aria-label="ContextGraph product tour with English captions" aria-describedby="productVideoCaption">
+            <div class="section-heading"><div><div class="eyebrow">PRODUCT WALKTHROUGH</div><h2 id="explainerTitle">Watch the walkthrough.</h2></div><p>See ContextGraph retrieve task-relevant tools and declared prerequisites.</p></div>
+            <figure class="product-video-card" id="product-video">
+              <button class="button primary video-play-button" id="explainerPlay" type="button">Play walkthrough</button>
+              <video id="productVideo" controls playsinline preload="none" poster="/assets/media/contextgraph-demo-poster.jpg" aria-label="ContextGraph narrated product walkthrough" aria-describedby="productVideoCaption">
                 <source src="/assets/media/contextgraph-demo.mp4" type="video/mp4">
-                <track kind="captions" src="/assets/media/contextgraph-demo.en.vtt" srclang="en" label="English" default>
+                <track kind="captions" src="/assets/media/contextgraph-demo.en.vtt" srclang="en" label="English">
                 Your browser does not support HTML video. <a href="/assets/media/contextgraph-demo.mp4">Download the ContextGraph product tour.</a>
               </video>
-              <figcaption id="productVideoCaption">Narrated product tour with synchronized English captions in the player controls. Sample catalog and fixture results are labeled.</figcaption>
+              <figcaption id="productVideoCaption">Narrated product walkthrough. English captions are available in the player controls.</figcaption>
+              <p class="video-play-status" id="videoPlayStatus" role="status" aria-live="polite"></p>
             </figure>
-            <details class="product-video-transcript" id="productVideoTranscript">
-              <summary>Read the video transcript and download subtitles</summary>
-              <ol>
-                <li>Imagine your AI agent has access to dozens of tools, but for any single request, it probably needs only a few. That's where ContextGraph comes in. Here's how it works.</li>
-                <li>Start with a task and your existing tool catalog. ContextGraph finds relevant capabilities, follows declared dependencies, and flags anything that's missing.</li>
-                <li>Take a refund request. In this example, checking eligibility requires order details first. ContextGraph makes that relationship explicit.</li>
-                <li>Inside the Playground, you can see the selected tools and their dependencies. Your application still handles tool execution.</li>
-                <li>Now, here's the interesting part. In one synthetic test, the full catalog used eight tool definitions estimated at 533 tokens. ContextGraph selected just two at 138. That's roughly 74% less tool-definition context with the same verified fixture answer. These are estimates, not actual model usage or production savings.</li>
-                <li>And it's not limited to customer support. The same approach can work across retail, developer tools, finance, and internal operations.</li>
-                <li>With the Python SDK, you control execution while ContextGraph handles tool-context retrieval. ContextGraph: give your agents the right tools, not every tool you have.</li>
-              </ol>
-              <a href="/assets/media/contextgraph-demo.en.srt" download>Download editable English subtitles (.srt)</a>
-            </details>
           </section>
           <section class="story-section how-section" id="how-it-works" aria-labelledby="howTitle"><div class="section-heading"><div><div class="eyebrow">HOW IT WORKS</div><h2 id="howTitle">A focused view for each task.</h2></div><p>ContextGraph retrieves and assembles tool definitions for each task. Your host application receives that context and executes the tools.</p></div>
             <div class="how-grid"><article class="how-card"><span>01</span><div class="how-icon connect-icon" aria-hidden="true"><i></i><i></i><i></i></div><h3>Connect</h3><p>Import MCP tool catalogs or register custom capabilities with schemas and declared relationships.</p><small>CATALOG METADATA IN</small></article><article class="how-card"><span>02</span><div class="how-icon retrieve-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Retrieve</h3><p>Find task-relevant capabilities inside the selected catalog, with explainable selection reasons.</p><small>RELEVANT TOOLS SELECTED</small></article><article class="how-card"><span>03</span><div class="how-icon resolve-icon" aria-hidden="true"><i></i><i></i></div><h3>Resolve</h3><p>Expand verified hard or conditional prerequisites, then report any dependency that remains missing.</p><small>DEPENDENCIES CHECKED</small></article></div>

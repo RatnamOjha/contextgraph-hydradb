@@ -33,30 +33,15 @@ $("#publicMenuToggle").addEventListener("click",e=>{const open=document.body.cla
 $("#publicNavLinks").addEventListener("click",e=>{if(e.target.closest("a")){document.body.classList.remove("site-nav-open");$("#publicMenuToggle").setAttribute("aria-expanded","false")}});
 $("#themeToggle").addEventListener("click",()=>document.body.classList.toggle("night"));
 
-const explainerBeats=[
-  {title:"A growing catalog",text:"An agent may have many connected tools. Sending every definition can add irrelevant context before the task begins.",step:"01 — CATALOG"},
-  {title:"A task arrives",text:"The host sends a plain-language request and the catalog boundary to ContextGraph.",step:"02 — TASK"},
-  {title:"Relevant capabilities surface",text:"Retrieval selects a focused tool set and explains why each definition was included.",step:"03 — RETRIEVE"},
-  {title:"Declared prerequisites follow",text:"The graph adds get_order because the selected refund eligibility tool declares that prerequisite.",step:"04 — RESOLVE"},
-  {title:"The agent host stays in control",text:"The SDK returns tool metadata. The host executes it. The same integration pattern can serve retail, support, developer, and finance workflows.",step:"05 — INTEGRATE"},
-];
-let explainerTimer=null;
-function showExplainerStep(index){
-  const stage=$("#explainerStage"),step=(index+explainerBeats.length)%explainerBeats.length,beat=explainerBeats[step];
-  stage.dataset.step=String(step);$("#explainerCounter").textContent=`${String(step+1).padStart(2,"0")} / 05`;
-  $("#explainerBeat").textContent=String(step+1);$("#explainerBeatTitle").textContent=beat.title;
-  $("#explainerBeatText").textContent=beat.text;$("#explainerProgress").textContent=beat.step;
-  $$("[data-explainer-step]").forEach(button=>{if(Number(button.dataset.explainerStep)===step)button.setAttribute("aria-current","step");else button.removeAttribute("aria-current")});
-}
-function stopExplainer(){if(explainerTimer){clearInterval(explainerTimer);explainerTimer=null}const button=$("#explainerPlay");button.textContent="Play walkthrough";button.setAttribute("aria-pressed","false")}
-$("#explainerPlay").addEventListener("click",e=>{
-  if(explainerTimer){stopExplainer();return}
-  showExplainerStep(Number($("#explainerStage").dataset.step||0));
-  e.currentTarget.textContent="Pause walkthrough";e.currentTarget.setAttribute("aria-pressed","true");
-  explainerTimer=setInterval(()=>showExplainerStep(Number($("#explainerStage").dataset.step||0)+1),12000);
+const walkthroughVideo=$("#productVideo"), walkthroughStatus=$("#videoPlayStatus");
+$("#explainerPlay").addEventListener("click",()=>{
+  walkthroughStatus.textContent="";
+  // Start playback directly in the click gesture so iOS Safari preserves user activation.
+  const playback=walkthroughVideo.play();
+  walkthroughVideo.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+  playback.catch(()=>{walkthroughStatus.textContent="Playback did not start. Use the video player controls to try again."});
 });
-$$('[data-explainer-step]').forEach(button=>button.addEventListener("click",()=>{showExplainerStep(Number(button.dataset.explainerStep));stopExplainer()}));
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stopExplainer()});
+walkthroughVideo.addEventListener("ended",()=>{walkthroughStatus.textContent="Walkthrough finished."});
 
 const useCases={
   retail:{title:"Explain a sudden sales dip",description:"An analytics assistant may need a period comparison, then inventory or campaign context to investigate the change.",task:"Why did sales drop last week, and which products were affected?",tools:["compare_periods","get_revenue","get_stock"]},
