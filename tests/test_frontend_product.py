@@ -150,6 +150,7 @@ def test_homepage_video_is_native_controlled_captioned_and_lazy_loaded():
 
 def test_mobile_catalog_and_how_it_works_cards_can_grow_without_overlap():
     css = (ROOT / "web/public.css").read_text()
+    mobile_breakpoint = css.split('@media (max-width: 900px)', 1)[1].split('@media (max-width: 760px)', 1)[0]
     mobile = css.split('@media (max-width: 390px)', 1)[1].split('@media (prefers-reduced-motion', 1)[0]
     how_card = css.split('.how-card {', 1)[1].split('}', 1)[0]
     how_footer = css.split('.how-card small {', 1)[1].split('}', 1)[0]
@@ -160,3 +161,6 @@ def test_mobile_catalog_and_how_it_works_cards_can_grow_without_overlap():
     assert 'position: absolute' not in how_footer and 'margin-top: auto' in how_footer
     assert '.selected-tool>span { min-width: 0; }' in css
     assert 'min-width: 0' in hero_copy and 'flex-wrap: wrap' in hero_footnote
+    assert 'grid-template-columns: minmax(0,.78fr) minmax(32px,.38fr) minmax(0,1.2fr)' in mobile_breakpoint
+    assert 'clamp(12px,4vw,16px)' in mobile_breakpoint
+    assert 'background: #f8f6ef' in mobile_breakpoint
